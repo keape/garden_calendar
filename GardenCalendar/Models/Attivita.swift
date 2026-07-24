@@ -37,27 +37,15 @@ struct Attivita: Codable, Identifiable {
         data < Date()
     }
 
-    /// Colore SwiftUI derivato dalla stringa `color`.
+    /// Colore SwiftUI derivato dalla stringa `color`, allineato ad `AppTheme.colorForActivity`.
     var colorValue: Color {
         switch color.lowercased() {
-        case "green", "verde":
-            return .green
-        case "orange", "arancione":
-            return .orange
-        case "blue", "blu":
-            return .blue
-        case "red", "rosso":
-            return .red
-        case "gray", "grigio":
-            return .gray
-        case "purple", "viola":
-            return .purple
         case "yellow", "giallo":
             return .yellow
         case "pink", "rosa":
             return .pink
         default:
-            return .accentColor
+            return AppTheme.colorForActivity(color)
         }
     }
 }

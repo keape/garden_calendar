@@ -40,6 +40,7 @@ enum AppTheme {
     // MARK: Weather & Nature
 
     static let rainBlue = Color(red: 0.20, green: 0.47, blue: 0.73)
+    static let frostBlue = Color(red: 0.36, green: 0.68, blue: 0.82)
 
     // MARK: Surfaces
 

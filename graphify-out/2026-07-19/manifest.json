@@ -30,9 +30,9 @@
     "semantic_hash": "af84e44d5c8e2c89ab58060848ce672d"
   },
   "supabase/functions/admin-dashboard/index.ts": {
-    "mtime": 1780605413.9492412,
-    "ast_hash": "cc8c1d6cab3d3b62df933bf697ed5897",
-    "semantic_hash": "cc8c1d6cab3d3b62df933bf697ed5897"
+    "mtime": 1784490729.0115666,
+    "ast_hash": "765fccd5539efc14fbc1e157a4ed8088",
+    "semantic_hash": ""
   },
   "supabase/functions/extract-plant-care/deno.json": {
     "mtime": 1780605413.9496071,
@@ -40,9 +40,9 @@
     "semantic_hash": "451896c0afd13dc61b5724c9e683cf79"
   },
   "supabase/functions/extract-plant-care/index.ts": {
-    "mtime": 1780605413.9499307,
-    "ast_hash": "f291fe0346bd46d50e1ebe6cfd850015",
-    "semantic_hash": "f291fe0346bd46d50e1ebe6cfd850015"
+    "mtime": 1784490686.9385378,
+    "ast_hash": "6527dec09b4ddd0d7614b0f9bc101566",
+    "semantic_hash": ""
   },
   "supabase/functions/schedule-activities/deno.json": {
     "mtime": 1780605413.9501424,
@@ -105,8 +105,8 @@
     "semantic_hash": "deffa142f3879822bef898b03c015767"
   },
   "GardenCalendar/Models/PlantKnowledge.swift": {
-    "mtime": 1784015284.7753057,
-    "ast_hash": "dd2041ddf699d2f7dd6fcfed7318ae5f",
+    "mtime": 1784494335.7937274,
+    "ast_hash": "de9ad8fa9fb21684b1e21bcc53fdd318",
     "semantic_hash": ""
   },
   "GardenCalendar/Models/Orto.swift": {
@@ -175,8 +175,8 @@
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Piante/AggiungiPiantaView.swift": {
-    "mtime": 1784324708.4914303,
-    "ast_hash": "97ed1d84adfaf47526f8fe659e0748b3",
+    "mtime": 1784494789.3156521,
+    "ast_hash": "eae2be70b2438dc17a2ffebfb131871d",
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Components/WeatherIcon.swift": {
@@ -1260,8 +1260,8 @@
     "semantic_hash": ""
   },
   "GardenCalendar/Localization/Strings.swift": {
-    "mtime": 1784324545.7474074,
-    "ast_hash": "74f7d617d1942ea07ec3135cbad9c9ac",
+    "mtime": 1784494335.7929645,
+    "ast_hash": "a2cf3007db3fdce0420d5f3c2dd2014a",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-06-10-localization.md": {
@@ -1530,13 +1530,38 @@
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Piante/CatalogoView.swift": {
-    "mtime": 1784326238.2883449,
-    "ast_hash": "edbdc3691bac626d8ce8a18b6b65d157",
+    "mtime": 1784494335.7942781,
+    "ast_hash": "5dc03b2aadfd46e44854862c2a6f6af8",
     "semantic_hash": ""
   },
   "supabase/migrations/20260719000001_plant_knowledge_drift_backfill.sql": {
     "mtime": 1784464307.4097018,
     "ast_hash": "ce0377fb6c38d0e0490863276fa7f494",
+    "semantic_hash": ""
+  },
+  "supabase/functions/backfill-plant-photos/deno.json": {
+    "mtime": 1784490702.8034341,
+    "ast_hash": "451896c0afd13dc61b5724c9e683cf79",
+    "semantic_hash": ""
+  },
+  "supabase/functions/backfill-plant-photos/index.ts": {
+    "mtime": 1784490700.3588188,
+    "ast_hash": "38cc3fb26400cb5fa2087f1d97d80ec7",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-07-19-catalogo-filtri-avanzati.md": {
+    "mtime": 1784491366.384053,
+    "ast_hash": "934d104e783103192707d086a0c11aef",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-07-19-catalogo-filtri-avanzati-design.md": {
+    "mtime": 1784490974.3597324,
+    "ast_hash": "a514990f6a17f4f4a780e1c92d1d8384",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/20260719000002_plant_seeding_alberi.sql": {
+    "mtime": 1784492311.8821712,
+    "ast_hash": "317e5dba56b5151d5cc4f6c629d2aa7a",
     "semantic_hash": ""
   }
 }

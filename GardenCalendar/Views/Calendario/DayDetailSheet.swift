@@ -13,6 +13,7 @@ struct DayDetailView: View {
     @State private var rescheduleDate = Date()
     @State private var pianteLookup: [UUID: String] = [:]
     @State private var ortoLookup: [UUID: String] = [:]
+    @State private var writeError = false
 
     @Environment(SupabaseRepository.self) private var repository
     @Environment(LanguageManager.self) private var lang
@@ -119,7 +120,8 @@ struct DayDetailView: View {
                                 activity: activity,
                                 piantaNome: pianteLookup[activity.piantaId],
                                 ortoNome: ortoLookup[activity.piantaId],
-                                onToggle: { Task { await loadActivities() } }
+                                onToggle: { Task { await loadActivities() } },
+                                onError: { writeError = true }
                             )
                             .swipeActions(edge: .trailing) {
                                 Button { rescheduleActivity(activity) } label: {
@@ -166,6 +168,11 @@ struct DayDetailView: View {
         .sheet(isPresented: $showReschedulePicker) {
             rescheduleSheet
         }
+        .alert(lang.common.error, isPresented: $writeError) {
+            Button(lang.common.ok) {}
+        } message: {
+            Text(lang.calendar.loadErrorMsg)
+        }
     }
 
     private var rescheduleSheet: some View {
@@ -210,7 +217,11 @@ struct DayDetailView: View {
     private func moveActivityBack(_ activity: Attivita) {
         let newDate = calendar.date(byAdding: .day, value: -1, to: activity.data) ?? activity.data
         Task {
-            try? await repository.rescheduleAttivita(id: activity.id, date: newDate)
+            do {
+                try await repository.rescheduleAttivita(id: activity.id, date: newDate)
+            } catch {
+                writeError = true
+            }
             await loadActivities()
         }
     }
@@ -220,7 +231,11 @@ struct DayDetailView: View {
         showReschedulePicker = false
         editingActivity = nil
         Task {
-            try? await repository.rescheduleAttivita(id: activity.id, date: rescheduleDate)
+            do {
+                try await repository.rescheduleAttivita(id: activity.id, date: rescheduleDate)
+            } catch {
+                writeError = true
+            }
             await loadActivities()
         }
     }
@@ -290,6 +305,7 @@ struct NaturalistaActivityRow: View {
     var piantaNome: String?
     var ortoNome: String?
     var onToggle: (() -> Void)?
+    var onError: (() -> Void)?
 
     @Environment(SupabaseRepository.self) private var repository
 
@@ -356,10 +372,14 @@ struct NaturalistaActivityRow: View {
 
     private func toggleDone() {
         Task {
-            if activity.done {
-                try? await repository.setDone(id: activity.id, done: false)
-            } else {
-                try? await repository.completeActivity(activity)
+            do {
+                if activity.done {
+                    try await repository.setDone(id: activity.id, done: false)
+                } else {
+                    try await repository.completeActivity(activity)
+                }
+            } catch {
+                onError?()
             }
             onToggle?()
         }
@@ -387,6 +407,7 @@ struct DayActivityRow: View {
     let activity: Attivita
     var piantaNome: String? = nil
     var onToggle: (() -> Void)?
+    var onError: (() -> Void)?
     @Environment(SupabaseRepository.self) private var repository
 
     var body: some View {
@@ -404,25 +425,26 @@ struct DayActivityRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
                     Text(activity.nome.capitalized)
-                        .font(.subheadline.weight(.medium))
+                        .font(.dmSans(13, weight: .semibold))
+                        .foregroundStyle(AppTheme.textPrimary)
                         .strikethrough(activity.done)
 
                     if activity.recurrenceDays != nil {
                         Image(systemName: "repeat")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(AppTheme.textSecondary)
                     }
                 }
 
                 if let nome = piantaNome {
                     Text(nome)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.primary.opacity(0.75))
+                        .font(.dmSans(11, weight: .medium))
+                        .foregroundStyle(AppTheme.textSecondary)
                 }
 
                 Text(activity.data, style: .date)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(.dmSans(10))
+                    .foregroundStyle(AppTheme.textSecondary)
 
                 if activity.userEvent {
                     Text("Journal")
@@ -435,22 +457,31 @@ struct DayActivityRow: View {
 
             Button(action: toggleDone) {
                 Image(systemName: activity.done ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(activity.done ? .green : .secondary)
-                    .font(.title3)
+                    .foregroundStyle(activity.done ? AppTheme.primaryGreen : Color.secondary.opacity(0.4))
+                    .font(.system(size: 20))
             }
             .buttonStyle(.plain)
         }
-        .padding(.vertical, 4)
-        .opacity(activity.done ? 0.6 : 1.0)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(AppTheme.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .shadow(color: .black.opacity(0.04), radius: 4, y: 1)
+        .opacity(activity.done ? 0.7 : 1.0)
     }
 
     private func toggleDone() {
         onToggle?()
         Task {
-            if activity.done {
-                try? await repository.setDone(id: activity.id, done: false)
-            } else {
-                try? await repository.completeActivity(activity)
+            do {
+                if activity.done {
+                    try await repository.setDone(id: activity.id, done: false)
+                } else {
+                    try await repository.completeActivity(activity)
+                }
+            } catch {
+                onToggle?()
+                onError?()
             }
         }
     }

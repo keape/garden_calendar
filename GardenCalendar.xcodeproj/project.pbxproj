@@ -52,6 +52,7 @@
 		B10036 /* MagazineArticle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20036 /* MagazineArticle.swift */; };
 		B10037 /* MagazineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20037 /* MagazineView.swift */; };
 		B10038 /* ArticleDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20038 /* ArticleDetailView.swift */; };
+		BB66D185B78DDD9B03220A7E /* ConcimiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9403325FD1C8C73DCEF86EA8 /* ConcimiView.swift */; };
 		C6FBBF6B2A6C34163F7561E5 /* DMSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E8E250A4C3C3C2E48151623D /* DMSans-SemiBold.ttf */; };
 		CA10001 /* CatalogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA20001 /* CatalogoView.swift */; };
 		D10001 /* LocalCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20001 /* LocalCache.swift */; };
@@ -62,6 +63,7 @@
 		D110006 /* PlantCatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D220007 /* PlantCatalogService.swift */; };
 		D110008 /* PerenualAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D220008 /* PerenualAPIClient.swift */; };
 		D110009 /* PlantDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D220009 /* PlantDetailSheet.swift */; };
+		D1527B8C88D61183DA8396AE /* Concime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75F0B4F37254DBEC03DA69B7 /* Concime.swift */; };
 		E10001 /* GardenCalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20001 /* GardenCalendarWidget.swift */; };
 		E10002 /* LocalCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20001 /* LocalCache.swift */; };
 		E10003 /* WidgetActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20004 /* WidgetActivity.swift */; };
@@ -97,6 +99,8 @@
 /* Begin PBXFileReference section */
 		156769622ED6A6DBF2D43F19 /* WishlistItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistItem.swift; sourceTree = "<group>"; };
 		53D95104383FD531BAAB9D08 /* WishlistView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistView.swift; sourceTree = "<group>"; };
+		75F0B4F37254DBEC03DA69B7 /* Concime.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Concime.swift; sourceTree = "<group>"; };
+		9403325FD1C8C73DCEF86EA8 /* ConcimiView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConcimiView.swift; sourceTree = "<group>"; };
 		A20001 /* GardenCalendarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenCalendarApp.swift; sourceTree = "<group>"; };
 		A20014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A20015 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -237,6 +241,7 @@
 				B20007 /* WikiNote.swift */,
 				B20036 /* MagazineArticle.swift */,
 				156769622ED6A6DBF2D43F19 /* WishlistItem.swift */,
+				75F0B4F37254DBEC03DA69B7 /* Concime.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -352,6 +357,7 @@
 			isa = PBXGroup;
 			children = (
 				B20024 /* SettingsView.swift */,
+				9403325FD1C8C73DCEF86EA8 /* ConcimiView.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -565,6 +571,8 @@
 				B10038 /* ArticleDetailView.swift in Sources */,
 				EF04DB442DAEDD0EBB3CCE86 /* WishlistItem.swift in Sources */,
 				A81218755CE9655649D7A770 /* WishlistView.swift in Sources */,
+				D1527B8C88D61183DA8396AE /* Concime.swift in Sources */,
+				BB66D185B78DDD9B03220A7E /* ConcimiView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

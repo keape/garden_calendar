@@ -73,6 +73,12 @@ struct SettingsView: View {
                     .font(.dmSans(15))
                     .listRowBackground(AppTheme.cardBackground)
                     .disabled(gardenOptions.isEmpty)
+
+                    NavigationLink(destination: ConcimiView()) {
+                        Label(lang.settings.concimiSection, systemImage: "leaf.circle")
+                            .font(.dmSans(15))
+                    }
+                    .listRowBackground(AppTheme.cardBackground)
                 }
 
                 // MARK: - Meteo

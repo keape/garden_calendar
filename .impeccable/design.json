@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-24T00:00:00Z",
+  "title": "Design System: Garden Calendar",
+  "extensions": {
+    "colorMeta": {
+      "forest-green": { "role": "primary", "displayName": "Forest Green", "canonical": "#2E8C47", "tonalRamp": ["#12331A", "#1B4D27", "#246634", "#2E8C47", "#3DB369", "#5CC380", "#8AD6A8", "#C4EBD4"] },
+      "amber-accent": { "role": "secondary", "displayName": "Amber Accent", "canonical": "#FFC208", "tonalRamp": ["#4D3900", "#805E00", "#B38200", "#E6A700", "#FFC208", "#FFD34D", "#FFE185", "#FFF0C2"] },
+      "activity-green": { "role": "signage", "displayName": "Activity Green", "canonical": "#2E9E4C" },
+      "activity-orange": { "role": "signage", "displayName": "Activity Orange", "canonical": "#FF8C26" },
+      "activity-blue": { "role": "signage", "displayName": "Activity Blue", "canonical": "#1F82D6" },
+      "activity-red": { "role": "signage", "displayName": "Activity Red", "canonical": "#D12E2E" },
+      "activity-gray": { "role": "signage", "displayName": "Activity Gray", "canonical": "#8C8C94" },
+      "activity-purple": { "role": "signage", "displayName": "Activity Purple", "canonical": "#8C4DCC" },
+      "rain-blue": { "role": "signage", "displayName": "Rain Blue", "canonical": "#3378BA" },
+      "background-cream": { "role": "neutral", "displayName": "Warm Cream", "canonical": "#F8F2E8", "tonalRamp": ["#1A1C16", "#2A2C22", "#454736", "#6B6D57", "#9A9880", "#C7C2AC", "#E3DECB", "#F8F2E8"] },
+      "card-bg": { "role": "neutral", "displayName": "Card White", "canonical": "#FFFFFF" },
+      "card-secondary-warm": { "role": "neutral", "displayName": "Card Secondary Warm", "canonical": "#EDE8DC" },
+      "text-primary": { "role": "neutral", "displayName": "Deep Botanical Green", "canonical": "#1A3A1A" },
+      "text-secondary": { "role": "neutral", "displayName": "Dark Olive", "canonical": "#47512E" },
+      "cta-forest": { "role": "primary", "displayName": "CTA Dark Forest", "canonical": "#2E3D2E" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display (Lora)", "purpose": "Screen and sheet titles only, 18-28pt." },
+      "body": { "displayName": "Body (DM Sans)", "purpose": "All reading text, labels, buttons, captions." }
+    },
+    "shadows": [
+      { "name": "card-whisper", "value": "0 1px 4px rgba(0,0,0,0.03)", "purpose": "Only shadow in the system; separates cards/rows from the cream background." }
+    ],
+    "motion": [],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Primary CTA Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Full-width pill CTA, e.g. Login/Sign Up submit.",
+      "html": "<button class=\"ds-btn-primary\">Accedi</button>",
+      "css": ".ds-btn-primary { width: 100%; background: #2E8C47; color: #fff; font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 15px; padding: 14px 24px; border: none; border-radius: 28px; transition: opacity 0.15s; } .ds-btn-primary:hover { opacity: 0.92; } .ds-btn-primary:focus-visible { outline: 2px solid #2E8C47; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.6; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Text/secure field with hairline stroke, used across auth and forms.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Email\" />",
+      "css": ".ds-input { width: 100%; background: #FFFFFF; color: #1A3A1A; font-family: 'DM Sans', sans-serif; font-size: 15px; padding: 14px 16px; border: 1px solid #EDE8DC; border-radius: 12px; } .ds-input:focus-visible { outline: 2px solid #2E8C47; outline-offset: 1px; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Standard list/detail card, e.g. plant row, activity row.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-card-title\">Pomodoro San Marzano</span><p class=\"ds-card-body\">Semina: 12 mar · Raccolto stimato: 24 giu</p></div>",
+      "css": ".ds-card { background: #FFFFFF; border-radius: 16px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.03); } .ds-card-title { font-family: 'Lora', serif; font-weight: 700; font-size: 18px; color: #1A3A1A; display: block; margin-bottom: 4px; } .ds-card-body { font-family: 'DM Sans', sans-serif; font-size: 14px; color: #47512E; margin: 0; }"
+    },
+    {
+      "name": "Activity Dot",
+      "kind": "chip",
+      "refersTo": null,
+      "description": "Fixed-color calendar-day indicator dot, one per activity category.",
+      "html": "<span class=\"ds-activity-dot ds-activity-dot--green\"></span>",
+      "css": ".ds-activity-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; } .ds-activity-dot--green { background: #2E9E4C; } .ds-activity-dot--orange { background: #FF8C26; } .ds-activity-dot--blue { background: #1F82D6; } .ds-activity-dot--red { background: #D12E2E; } .ds-activity-dot--gray { background: #8C8C94; } .ds-activity-dot--purple { background: #8C4DCC; }"
+    },
+    {
+      "name": "Rain Badge",
+      "kind": "chip",
+      "refersTo": null,
+      "description": "Cloud + mm badge shown on calendar days when irrigation is auto-rescheduled by rain.",
+      "html": "<span class=\"ds-rain-badge\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M6 19a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 16.2 8.03 4.5 4.5 0 0 1 17 17H6z\" stroke=\"#3378BA\" stroke-width=\"2\"/></svg> 4mm</span>",
+      "css": ".ds-rain-badge { display: inline-flex; align-items: center; gap: 3px; font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 600; color: #3378BA; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Garden Journal",
+    "overview": "Garden Calendar reads like a well-kept field notebook, not a productivity dashboard. Warm cream paper stands in for systemBackground, deep botanical greens and a single amber accent carry all meaning, and Lora's serif weight gives section headers the feel of handwritten journal titles above the plain, legible DM Sans body copy that does the actual reporting. Nothing here strains for attention: the palette is desaturated and earthy, corners are soft, shadows are nearly imperceptible. The one place the system raises its voice is the six-color activity-dot vocabulary on the calendar — that rainbow is functional signage, not decoration, and it is the only place saturated color is allowed to run loose.\n\nDark Mode is not an inverted afterthought: every adaptive token was hand-tuned with its own dark RGB triple — dark olive backgrounds, light sage text — rather than a single hue with opacity flipped.",
+    "keyCharacteristics": [
+      "Warm, paper-toned neutrals; no pure white/black surfaces in either appearance mode.",
+      "Serif display type reserved for section titles only; body text never leaves DM Sans.",
+      "Near-flat elevation — shadows separate, they don't light.",
+      "A tightly scoped six-color activity system carries all the palette's saturation.",
+      "Pill-shaped primary CTA (28pt radius) as the one confident, high-commitment shape in an otherwise soft system."
+    ],
+    "rules": [
+      { "name": "The Signage Rule", "body": "Activity colors are fixed across light and dark mode and never carry a second meaning. If a new activity category is added, it maps to one of the existing six — the vocabulary does not grow.", "section": "colors" },
+      { "name": "The One Serif Rule", "body": "Lora appears only on screen/section titles. Every other piece of type — labels, buttons, body, captions — is DM Sans. No third typeface.", "section": "typography" },
+      { "name": "The Whisper Shadow Rule", "body": "No shadow in this system exceeds 0.04 opacity or 4pt radius. If a new component needs more visual separation than that, reach for a color-step or hairline stroke first, not a heavier shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep Lora restricted to titles (18-28pt); everything else is DM Sans.",
+      "Do keep shadows at or below 0.04 opacity, 4pt radius — reach for a color step or hairline stroke before a heavier shadow.",
+      "Do treat the six activity colors as fixed signage — same hue in light and dark mode, one meaning each.",
+      "Do use the full pill shape (28pt radius) only for the single primary CTA per screen.",
+      "Do tune dark-mode colors by hand per token (as AppTheme.adaptive does) rather than deriving them by inverting or dimming the light value."
+    ],
+    "donts": [
+      "Don't introduce a second display/serif typeface or use Lora for body copy.",
+      "Don't give cards heavy shadows, hard borders, or pure white/black surfaces — the system is warm-neutral paper, not a stark white dashboard.",
+      "Don't repurpose an activity color for decoration or a new unrelated meaning; map new categories onto the existing six.",
+      "Don't use sharp (0pt) corners anywhere; the softest element in the system is still 12pt."
+    ]
+  }
+}

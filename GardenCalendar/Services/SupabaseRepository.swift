@@ -330,6 +330,33 @@ final class SupabaseRepository {
             .execute()
     }
 
+    // MARK: - Concimi
+
+    func fetchConcimi(ortoId: UUID) async throws -> [Concime] {
+        try await client
+            .from("concimi")
+            .select()
+            .eq("orto_id", value: ortoId)
+            .order("created_at", ascending: false)
+            .execute()
+            .value
+    }
+
+    func addConcime(_ create: Concime.Create) async throws {
+        try await client
+            .from("concimi")
+            .insert(create)
+            .execute()
+    }
+
+    func removeConcime(id: UUID) async throws {
+        try await client
+            .from("concimi")
+            .delete()
+            .eq("id", value: id)
+            .execute()
+    }
+
     func fetchNextIrrigation(piantaId: UUID, nome: String, after: Date) async throws -> Attivita? {
         let results: [Attivita] = try await client
             .from("attivita")

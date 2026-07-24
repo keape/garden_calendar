@@ -25,7 +25,10 @@ Il tuo compito:
    e non risultano concimazioni fatte, sospetta carenza nutritiva; se mostra marciume radicale
    e risultano irrigazioni recenti frequenti, sospetta eccesso idrico; se un trattamento
    antiparassitario era programmato ma non risulta fatto, segnalalo come causa probabile.
-3. Tieni conto dell'età della pianta (giorni dalla semina) e del ciclo di crescita previsto.
+3. Se ricevi l'elenco dei concimi disponibili nell'orto (con relativo NPK), usalo per valutare se
+   una carenza nutritiva osservata è plausibile o meno rispetto ai prodotti che l'utente ha a
+   disposizione, e per suggerire quale concime tra quelli disponibili sia più adatto.
+4. Tieni conto dell'età della pianta (giorni dalla semina) e del ciclo di crescita previsto.
 
 Rispondi in italiano, in testo semplice (NON JSON), con questa struttura:
 - Diagnosi: cosa osservi nella foto.
@@ -115,6 +118,16 @@ Deno.serve(async (req) => {
       )
     }
 
+    // Fetch concimi registrati dall'utente per l'orto della pianta
+    const { data: concimi, error: concimiError } = await supabaseAdmin
+      .from("concimi")
+      .select("nome, tipo, npk, marca")
+      .eq("orto_id", pianta.orto_id)
+
+    if (concimiError) {
+      console.error("Errore fetch concimi:", concimiError)
+    }
+
     const dataSemina = new Date(pianta.data_semina)
     const giorniTrascorsi = Math.floor((Date.now() - dataSemina.getTime()) / (1000 * 60 * 60 * 24))
 
@@ -126,11 +139,20 @@ Deno.serve(async (req) => {
           return `${a.data} — ${a.nome} — ${stato}${nota}`
         }).join("\n")
 
+    const concimiText = (concimi ?? []).length === 0
+      ? "(nessun concime registrato per questo orto)"
+      : concimi.map((c) => {
+          const npk = c.npk ? `, NPK ${c.npk}` : ""
+          const marca = c.marca ? ` (${c.marca})` : ""
+          return `${c.nome}${marca} — ${c.tipo}${npk}`
+        }).join("\n")
+
     const nomePianta = pianta.nome_personalizzato || "pianta"
     const userText = `Pianta: ${nomePianta}. Semina: ${pianta.data_semina} (${giorniTrascorsi} giorni fa). ` +
       `Ciclo previsto: ${pianta.growth_days} giorni. Note: ${pianta.note || "nessuna"}.\n` +
       `Storico attività (data — nome — stato — note):\n${storicoText}\n\n` +
-      `Analizza la foto e diagnostica i problemi tenendo conto di questo storico.`
+      `Concimi disponibili nell'orto (nome — tipo — NPK):\n${concimiText}\n\n` +
+      `Analizza la foto e diagnostica i problemi tenendo conto di questo storico e dei concimi disponibili.`
 
     const openRouterKey = Deno.env.get("OPENROUTER_API_KEY")
     if (!openRouterKey) {

@@ -66,6 +66,7 @@ struct Strings {
         let logoutConfirmMsg: String
         let preferredGardenSection: String
         let defaultGardenPicker: String
+        let concimiSection: String
         let weatherSection: String
         let weatherPlaceholder: String
         let rainThresholdLabel: String
@@ -126,6 +127,8 @@ struct Strings {
         let loadErrorMsg: String
         let seminaSectionTitleFormat: String
         let seminaIndoorBadge: String
+        let previousMonth: String
+        let nextMonth: String
     }
 
     struct DayDetailStrings {
@@ -345,6 +348,21 @@ struct Strings {
         let errorMissingPlantOrPhoto: String
     }
 
+    struct ConcimiStrings {
+        let navTitle: String
+        let selectGarden: String
+        let noGardens: String
+        let noConcimi: String
+        let addButton: String
+        let nameField: String
+        let typeField: String
+        let typeOrganico: String
+        let typeMinerale: String
+        let npkField: String
+        let brandField: String
+        let noteField: String
+    }
+
     let common:        Common
     let auth:          Auth
     let settings:      SettingsStrings
@@ -357,6 +375,7 @@ struct Strings {
     let tabs:          TabsStrings
     let diagnosis:     DiagnosisStrings
     let magazine:      MagazineStrings
+    let concimi:       ConcimiStrings
 }
 
 // MARK: - Italian
@@ -406,6 +425,7 @@ extension Strings {
             logoutConfirmMsg: "Sei sicuro di voler uscire? Dovrai accedere nuovamente per usare l'app.",
             preferredGardenSection: "Giardino preferito",
             defaultGardenPicker: "Giardino predefinito",
+            concimiSection: "Concimi",
             weatherSection: "Meteo",
             weatherPlaceholder: "Luogo (es. Roma)",
             rainThresholdLabel: "Soglia pioggia: %.0f mm",
@@ -464,7 +484,9 @@ extension Strings {
             tomorrowLabel: "Domani",
             loadErrorMsg: "Impossibile caricare le attività. Controlla la connessione.",
             seminaSectionTitleFormat: "Da seminare a %@",
-            seminaIndoorBadge: "interno"
+            seminaIndoorBadge: "interno",
+            previousMonth: "Mese precedente",
+            nextMonth: "Mese successivo"
         ),
         dayDetail: DayDetailStrings(
             activitiesTitle: "Attività del giorno",
@@ -674,6 +696,20 @@ extension Strings {
             careSection: "Cure",
             companionsSection: "Piante compagne",
             activitiesSection: "Attività suggerite"
+        ),
+        concimi: ConcimiStrings(
+            navTitle: "Concimi",
+            selectGarden: "Seleziona giardino",
+            noGardens: "Nessun giardino disponibile",
+            noConcimi: "Nessun concime registrato",
+            addButton: "Aggiungi concime",
+            nameField: "Nome",
+            typeField: "Tipo",
+            typeOrganico: "Organico",
+            typeMinerale: "Minerale",
+            npkField: "NPK (es. 12-8-16)",
+            brandField: "Marca",
+            noteField: "Note"
         )
     )
 }
@@ -725,6 +761,7 @@ extension Strings {
             logoutConfirmMsg: "Are you sure you want to sign out? You'll need to sign in again to use the app.",
             preferredGardenSection: "Preferred garden",
             defaultGardenPicker: "Default garden",
+            concimiSection: "Fertilizers",
             weatherSection: "Weather",
             weatherPlaceholder: "Location (e.g. Rome)",
             rainThresholdLabel: "Rain threshold: %.0f mm",
@@ -783,7 +820,9 @@ extension Strings {
             tomorrowLabel: "Tomorrow",
             loadErrorMsg: "Unable to load activities. Check your connection.",
             seminaSectionTitleFormat: "Sow in %@",
-            seminaIndoorBadge: "indoor"
+            seminaIndoorBadge: "indoor",
+            previousMonth: "Previous month",
+            nextMonth: "Next month"
         ),
         dayDetail: DayDetailStrings(
             activitiesTitle: "Today's activities",
@@ -993,6 +1032,20 @@ extension Strings {
             careSection: "Care",
             companionsSection: "Companion plants",
             activitiesSection: "Suggested activities"
+        ),
+        concimi: ConcimiStrings(
+            navTitle: "Fertilizers",
+            selectGarden: "Select garden",
+            noGardens: "No gardens available",
+            noConcimi: "No fertilizer registered",
+            addButton: "Add fertilizer",
+            nameField: "Name",
+            typeField: "Type",
+            typeOrganico: "Organic",
+            typeMinerale: "Mineral",
+            npkField: "NPK (e.g. 12-8-16)",
+            brandField: "Brand",
+            noteField: "Notes"
         )
     )
 }
@@ -1023,6 +1076,7 @@ final class LanguageManager {
     var tabs:          Strings.TabsStrings          { strings.tabs }
     var diagnosis:     Strings.DiagnosisStrings     { strings.diagnosis }
     var magazine:      Strings.MagazineStrings      { strings.magazine }
+    var concimi:       Strings.ConcimiStrings       { strings.concimi }
 
     private init() {
         let saved = UserDefaults.standard.string(forKey: "appLanguage") ?? "it"

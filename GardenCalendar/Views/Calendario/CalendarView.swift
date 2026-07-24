@@ -80,6 +80,11 @@ struct CalendarGridView: View {
         return piante.filter { $0.ortoId == ortoId }
     }
 
+    private var activitiesByDay: [String: [Attivita]] {
+        let f = ISO8601DateFormatter(); f.formatOptions = [.withFullDate]
+        return Dictionary(grouping: filteredActivities) { f.string(from: $0.data) }
+    }
+
     // MARK: - Body
 
     var body: some View {
@@ -330,13 +335,15 @@ struct CalendarGridView: View {
                 withAnimation { currentMonth = calendar.date(byAdding: .month, value: -1, to: currentMonth) ?? currentMonth }
             } label: {
                 Image(systemName: "chevron.left").font(.title3)
+                    .frame(width: 44, height: 44)
             }
+            .accessibilityLabel(lang.calendar.previousMonth)
 
             Spacer()
 
             Text(monthYearString)
-                .font(.title2)
-                .fontWeight(.semibold)
+                .font(.lora(20))
+                .foregroundStyle(AppTheme.textPrimary)
 
             Spacer()
 
@@ -344,7 +351,9 @@ struct CalendarGridView: View {
                 withAnimation { currentMonth = calendar.date(byAdding: .month, value: 1, to: currentMonth) ?? currentMonth }
             } label: {
                 Image(systemName: "chevron.right").font(.title3)
+                    .frame(width: 44, height: 44)
             }
+            .accessibilityLabel(lang.calendar.nextMonth)
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
@@ -374,12 +383,13 @@ struct CalendarGridView: View {
         let daysInMonth = range.count
         let totalCells = firstWeekday + daysInMonth
         let rows = (totalCells + 6) / 7
+        let byDay = activitiesByDay
 
         return LazyVGrid(columns: columns, spacing: 0) {
             ForEach(0..<(rows * 7), id: \.self) { index in
                 let day = index - firstWeekday + 1
                 if day >= 1 && day <= daysInMonth {
-                    cellView(day: day)
+                    cellView(day: day, activitiesByDay: byDay)
                 } else {
                     Color.clear.aspectRatio(1, contentMode: .fill)
                 }
@@ -389,18 +399,18 @@ struct CalendarGridView: View {
 
     // MARK: - Day Cell
 
-    private func cellView(day: Int) -> some View {
+    private func cellView(day: Int, activitiesByDay: [String: [Attivita]]) -> some View {
         let date = calendar.date(from: DateComponents(
             year: calendar.component(.year, from: currentMonth),
             month: calendar.component(.month, from: currentMonth),
             day: day
         ))!
         let isToday = calendar.isDateInToday(date)
-        let dayActivities = filteredActivities.filter { calendar.isDate($0.data, inSameDayAs: date) }
         let dateStr: String = {
             let f = ISO8601DateFormatter(); f.formatOptions = [.withFullDate]
             return f.string(from: date)
         }()
+        let dayActivities = activitiesByDay[dateStr] ?? []
         let hasRain = dayActivities.contains { $0.rainAdjusted || $0.rainRescheduled } || rainDays[dateStr] != nil
 
         return Button {
@@ -425,7 +435,7 @@ struct CalendarGridView: View {
                         }
                         if dayActivities.count > 3 {
                             Text("+\(dayActivities.count - 3)")
-                                .font(.system(size: 7))
+                                .font(.dmSans(7, weight: .medium))
                                 .foregroundColor(.secondary)
                         }
                     }
@@ -440,7 +450,7 @@ struct CalendarGridView: View {
                                 .foregroundStyle(AppTheme.rainBlue)
                             if let mm = rainDays[dateStr] {
                                 Text(String(format: "%.0fmm", mm))
-                                    .font(.system(size: 6))
+                                    .font(.dmSans(6, weight: .medium))
                                     .foregroundStyle(AppTheme.rainBlue)
                             }
                         }
@@ -449,18 +459,30 @@ struct CalendarGridView: View {
                         VStack(spacing: 0) {
                             Image(systemName: "snowflake")
                                 .font(.system(size: 9))
-                                .foregroundStyle(.cyan)
+                                .foregroundStyle(AppTheme.frostBlue)
                             Text(String(format: "%.0f°", tMin))
-                                .font(.system(size: 6))
-                                .foregroundStyle(.cyan)
+                                .font(.dmSans(6, weight: .medium))
+                                .foregroundStyle(AppTheme.frostBlue)
                         }
                     }
                 }
             }
-            .frame(height: 52)
+            .frame(minHeight: 52)
             .frame(maxWidth: .infinity)
             .background(dateColor(date))
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(dayAccessibilityLabel(day: day, date: date, isToday: isToday, dayActivities: dayActivities, hasRain: hasRain, dateStr: dateStr))
+        .accessibilityAddTraits(selectedDate.map { calendar.isDate($0, inSameDayAs: date) } == true ? .isSelected : [])
+    }
+
+    private func dayAccessibilityLabel(day: Int, date: Date, isToday: Bool, dayActivities: [Attivita], hasRain: Bool, dateStr: String) -> String {
+        var parts: [String] = [DateFormatter.localizedString(from: date, dateStyle: .full, timeStyle: .none)]
+        if isToday { parts.append(lang.calendar.todayLabel) }
+        if !dayActivities.isEmpty { parts.append("\(dayActivities.count)") }
+        if hasRain { parts.append(lang.calendar.rainToastSingular) }
+        if let tMin = frostDays[dateStr] { parts.append(String(format: "%.0f°", tMin)) }
+        return parts.joined(separator: ", ")
     }
 
     private func dateColor(_ date: Date) -> Color {
@@ -524,7 +546,8 @@ struct CalendarGridView: View {
                                 DayActivityRow(
                                     activity: activity,
                                     piantaNome: piante.first(where: { $0.id == activity.piantaId })?.nomePersonalizzato,
-                                    onToggle: { toggleDoneLocally(activity.id) }
+                                    onToggle: { toggleDoneLocally(activity.id) },
+                                    onError: { loadError = lang.calendar.loadErrorMsg }
                                 )
                                 .swipeActions(edge: .trailing) {
                                     Button {
@@ -593,7 +616,14 @@ struct CalendarGridView: View {
             )
         }
         Task {
-            try? await repository.rescheduleAttivita(id: activity.id, date: newDate)
+            do {
+                try await repository.rescheduleAttivita(id: activity.id, date: newDate)
+            } catch {
+                if let idx = activities.firstIndex(where: { $0.id == activity.id }) {
+                    activities[idx] = activity
+                }
+                loadError = lang.calendar.loadErrorMsg
+            }
         }
     }
 
@@ -601,7 +631,7 @@ struct CalendarGridView: View {
         let isToday = calendar.isDateInToday(date)
         let isTomorrow = calendar.isDateInTomorrow(date)
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "it_IT")
+        formatter.locale = Locale(identifier: lang.dayDetail.dateLocale)
         formatter.dateFormat = "EEEE d MMMM"
         let label: String
         if isToday { label = lang.calendar.todayLabel }
@@ -620,7 +650,7 @@ struct CalendarGridView: View {
 
     private var monthYearString: String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "it_IT")
+        formatter.locale = Locale(identifier: lang.dayDetail.dateLocale)
         formatter.dateFormat = "MMMM yyyy"
         return formatter.string(from: currentMonth).capitalized
     }
