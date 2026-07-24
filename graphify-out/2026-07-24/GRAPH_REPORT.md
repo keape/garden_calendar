@@ -1,16 +1,16 @@
 # Graph Report - garden-calendar-ios  (2026-07-24)
 
 ## Corpus Check
-- 149 files · ~156,763 words
+- 149 files · ~156,743 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1354 nodes · 1945 edges · 275 communities (126 shown, 149 thin omitted)
+- 1355 nodes · 1949 edges · 281 communities (133 shown, 148 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 68 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ff7cd5bb`
+- Built from commit: `f9f2c7a5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -76,6 +76,7 @@
 - GardenCalendarWidget.swift
 - SuggerimentiSeminaView
 - ActivityColorDot
+- SignUpView
 - Filtri calendario per orto, tipologia e pianta
 - Miglioramenti UX vista Calendario
 - Product
@@ -84,11 +85,13 @@
 - Community 76
 - Community 78
 - Community 79
+- CodingKeys
 - Implementazione icona app Garden Calendar
 - MonthlyClimateNormals
 - CodingKeys
 - GardenCalendarApp
 - Community 85
+- Concime
 - Community 87
 - Community 88
 - Ripristino badge pioggia in DayDetailView
@@ -107,11 +110,14 @@
 - Rifiuto App Store 5.1.2(i) — Privacy Tracking ATT
 - Dark mode, fix palette contrasto, upload ASC v1.1
 - Community 104
+- WishlistView
 - Community 106
 - Fix bug: attività salvata nel giorno precedente
 - Filtri calendario propagati a DayDetailView
+- PlantEmoji.swift
 - Community 110
 - Feature foto giardino nelle impostazioni orto
+- WeatherIcon
 - Identifiable
 - PlantType
 - Debug simulatore iOS su disco esterno Lexar
@@ -278,7 +284,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (275 total, 149 thin omitted)
+## Communities (281 total, 148 thin omitted)
 
 ### Community 0 - "Orto Data Model"
 Cohesion: 0.08
@@ -289,12 +295,12 @@ Cohesion: 0.06
 Nodes (33): CodingKeys, annaffiatura, attivitaSuggerite, color, createdAt, descrizione, difficolta, esposizione (+25 more)
 
 ### Community 2 - "Day Detail & Activity"
-Cohesion: 0.08
-Nodes (27): Data, Encodable, CodingKeys, color, dataSemina, growthDays, imageBase64, nome (+19 more)
+Cohesion: 0.07
+Nodes (30): Data, Encodable, PlantCatalogService, Bool, String, CodingKeys, color, dataSemina (+22 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.07
-Nodes (40): CodingKey, CodingKeys, createdAt, id, markdownContent, processed, slug, updatedAt (+32 more)
+Cohesion: 0.10
+Nodes (30): CodingKey, CacheEntry, CodingKeys, precipitationSum, temperatureMin, time, Daily, DailyWeather (+22 more)
 
 ### Community 5 - "Core Data Models"
 Cohesion: 0.15
@@ -313,32 +319,32 @@ Cohesion: 0.18
 Nodes (10): Approccio scelto: OAuth via browser (Supabase `signInWithOAuth`), Contesto, Error handling, Flusso, Fuori scope, Google Sign-In — garden-calendar-ios, Modifiche codice, Obiettivo (+2 more)
 
 ### Community 13 - "Settings & Theme Mode"
-Cohesion: 0.10
-Nodes (22): Codable, CodingKeys, createdAt, id, marca, nome, note, npk (+14 more)
+Cohesion: 0.22
+Nodes (5): AddConcimeSheet, ConcimiView, IndexSet, String, Void
 
 ### Community 14 - "App Entry & Navigation"
 Cohesion: 0.13
 Nodes (14): Localizzazione IT/EN — Implementation Plan, Nota architetturale, Task 10: Aggiornare `QuickJournalView.swift` e `NotificationManager.swift`, Task 11: Aggiornare i `#Preview` con `LanguageManager`, Task 1: Creare `GardenCalendar/Localization/Strings.swift`, Task 2: Iniettare `LanguageManager` in root + aggiornare `ContentView`, Task 3: Aggiornare `SettingsView.swift`, Task 4: Aggiornare `LoginView.swift` e `SignUpView.swift` (+6 more)
 
 ### Community 15 - "Add Plant View"
-Cohesion: 0.19
-Nodes (10): Any, CameraPicker, Coordinator, Context, UIImage, Void, UIImagePickerController, UIImagePickerControllerDelegate (+2 more)
+Cohesion: 0.18
+Nodes (11): Any, CameraPicker, Coordinator, Context, UIImage, Void, NSObject, UIImagePickerController (+3 more)
 
 ### Community 17 - "Global Constraints"
 Cohesion: 0.25
 Nodes (7): Global Constraints, Google Sign-In (garden-calendar-ios) Implementation Plan, Task 1: External setup (Google Cloud Console + Supabase Dashboard), Task 2: Add localized string `Auth.googleSignIn`, Task 3: `AuthManager.signInWithGoogle()`, Task 4: Google button in `LoginView`, Task 5: End-to-end manual verification
 
 ### Community 18 - "Supabase Project Config"
-Cohesion: 0.07
-Nodes (38): Decodable, ArchiveResponse, CacheEntry, ClimateError, apiError, invalidURL, ClimateNormalsClient, CodingKeys (+30 more)
+Cohesion: 0.08
+Nodes (37): Decodable, ArchiveResponse, CacheEntry, ClimateError, apiError, invalidURL, ClimateNormalsClient, CodingKeys (+29 more)
 
 ### Community 19 - "Asset Catalog Metadata"
-Cohesion: 0.15
-Nodes (6): CoreLocation, OrtoCardRow, OrtoListView, CLLocation, Double, String
+Cohesion: 0.22
+Nodes (4): OrtoListView, CLLocation, Double, String
 
 ### Community 21 - "OrtoListView.swift"
-Cohesion: 0.16
-Nodes (14): MagazineArticle, MagazineGenerator, PlantRelevance, fioritura, raccolta, semina, Int, String (+6 more)
+Cohesion: 0.17
+Nodes (13): MagazineArticle, MagazineGenerator, PlantRelevance, fioritura, raccolta, semina, Int, String (+5 more)
 
 ### Community 24 - "App Entry Point"
 Cohesion: 0.14
@@ -350,7 +356,7 @@ Nodes (12): File Map, Global Constraints, Libreria Piante — Implementation Pla
 
 ### Community 37 - "Community 37"
 Cohesion: 0.11
-Nodes (17): ASAuthorization, ASAuthorizationController, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding, ASPresentationAnchor, AuthenticationServices, CheckedContinuation, CryptoKit (+9 more)
+Nodes (16): ASAuthorization, ASAuthorizationController, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding, ASPresentationAnchor, AuthenticationServices, CheckedContinuation, CryptoKit (+8 more)
 
 ### Community 38 - "2026-07-24T20-06-48Z__gardencalendar-views-calendario-calendarview-swift.md"
 Cohesion: 0.22
@@ -358,7 +364,7 @@ Nodes (8): Design Health Score, Design Specificity Verdict, Minor Observations, 
 
 ### Community 40 - "Community 40"
 Cohesion: 0.27
-Nodes (11): AttivitaSuggerita, PhBucket, acido, alcalino, neutro, PlantKnowledge, Decoder, Double (+3 more)
+Nodes (9): AttivitaSuggerita, PlantKnowledge, Decoder, Double, Int, UUID, AddPiantaContext, CatalogoCardView (+1 more)
 
 ### Community 41 - "Community 41"
 Cohesion: 0.09
@@ -370,11 +376,11 @@ Nodes (17): LocalCache, String, URL, activities, Attivita, CalendarGridView, Att
 
 ### Community 44 - "PiantaColtivata"
 Cohesion: 0.18
-Nodes (9): DayActivityRow, DayDetailView, NaturalistaActivityRow, Attivita, Double, Set, String, UUID (+1 more)
+Nodes (10): DayActivityRow, DayDetailView, NaturalistaActivityRow, Attivita, Bool, Double, Set, String (+2 more)
 
 ### Community 45 - "PlantCatalogService"
-Cohesion: 0.08
-Nodes (16): Foundation, NotificationManager, Attivita, Bool, Int, PlantCatalogService, Bool, String (+8 more)
+Cohesion: 0.06
+Nodes (32): Foundation, NotificationManager, Attivita, Bool, Int, SowingCalculator, SowingWindow, Int (+24 more)
 
 ### Community 46 - "SignUpView"
 Cohesion: 0.40
@@ -385,12 +391,12 @@ Cohesion: 0.18
 Nodes (11): CodingKeys, createdAt, fotoUrl, id, interno, latitudine, longitudine, luogo (+3 more)
 
 ### Community 49 - "PhBucket"
-Cohesion: 0.29
-Nodes (6): CLLocationManager, CLLocationManagerDelegate, LocationHelper, CLLocation, Error, NSObject
+Cohesion: 0.33
+Nodes (5): CLLocationManager, CLLocationManagerDelegate, LocationHelper, CLLocation, Error
 
 ### Community 52 - "WeatherIcon"
-Cohesion: 0.40
-Nodes (4): CGFloat, Int, String, WeatherIcon
+Cohesion: 0.22
+Nodes (9): CaseIterable, EsposizioneBucket, mezzaOmbra, ombra, sole, PhBucket, acido, alcalino (+1 more)
 
 ### Community 53 - "Orto"
 Cohesion: 0.38
@@ -400,13 +406,17 @@ Nodes (8): Create, Orto, Bool, Decoder, Double, String, UUID, Update
 Cohesion: 0.25
 Nodes (4): Attivita, corsHeaders, ScheduleRequest, TemplateActivity
 
+### Community 57 - "Coordinator"
+Cohesion: 0.53
+Nodes (3): ArticleDetailView, String, View
+
 ### Community 58 - "PlantEmoji.swift"
-Cohesion: 0.40
-Nodes (4): emojiForPlant(), PlantIconView, CGFloat, String
+Cohesion: 0.25
+Nodes (4): CoreLocation, PiantaRowView, OrtoCardRow, PhotosUI
 
 ### Community 59 - ".categoryChip"
-Cohesion: 0.12
-Nodes (10): App, ContentView, GardenCalendarApp, SignUpView, Bool, String, PiantaRowView, PhotosUI (+2 more)
+Cohesion: 0.17
+Nodes (6): App, ContentView, GardenCalendarApp, Scene, SwiftUI, UIKit
 
 ### Community 60 - "Community 60"
 Cohesion: 0.29
@@ -425,8 +435,8 @@ Cohesion: 0.26
 Nodes (7): AggiungiPiantaView, Bool, Int, String, UUID, TemplateActivity, TemplateActivity
 
 ### Community 67 - "GardenCalendarWidget.swift"
-Cohesion: 0.12
-Nodes (19): Bool, String, UUID, WidgetActivity, ActivitiesEntry, ActivitiesProvider, GardenCalendarWidget, GardenCalendarWidgetBundle (+11 more)
+Cohesion: 0.20
+Nodes (11): CodingKeys, createdAt, id, markdownContent, processed, slug, updatedAt, Bool (+3 more)
 
 ### Community 68 - "SuggerimentiSeminaView"
 Cohesion: 0.50
@@ -435,6 +445,10 @@ Nodes (3): imports, @supabase/functions-js, @supabase/supabase-js
 ### Community 69 - "ActivityColorDot"
 Cohesion: 0.47
 Nodes (4): ActivityColorDot, AppTheme, CGFloat, String
+
+### Community 70 - "SignUpView"
+Cohesion: 0.40
+Nodes (3): SignUpView, Bool, String
 
 ### Community 71 - "Filtri calendario per orto, tipologia e pianta"
 Cohesion: 0.33
@@ -468,21 +482,29 @@ Nodes (5): Contesto tecnico rilevante, Cosa abbiamo fatto, Decisioni prese, Fix 
 Cohesion: 0.33
 Nodes (5): Contesto tecnico rilevante, Cosa abbiamo fatto, Creazione Orto con GPS e Geocoding, Decisioni prese, Prossimi passi
 
+### Community 80 - "CodingKeys"
+Cohesion: 0.20
+Nodes (10): CodingKeys, createdAt, id, marca, nome, note, npk, ortoId (+2 more)
+
 ### Community 81 - "Implementazione icona app Garden Calendar"
 Cohesion: 0.33
 Nodes (5): Contesto tecnico rilevante, Cosa abbiamo fatto, Decisioni prese, Implementazione icona app Garden Calendar, Prossimi passi
 
 ### Community 82 - "MonthlyClimateNormals"
-Cohesion: 0.19
-Nodes (8): AddPiantaContext, CatalogoCardView, CatalogoView, Bool, GridItem, Int, String, Void
+Cohesion: 0.26
+Nodes (6): CatalogoView, Bool, GridItem, Int, String, Void
 
 ### Community 83 - "CodingKeys"
-Cohesion: 0.14
-Nodes (12): CodingKeys, createdAt, id, plantKnowledge, plantKnowledgeId, userId, UUID, WishlistItem (+4 more)
+Cohesion: 0.22
+Nodes (9): CodingKeys, createdAt, id, plantKnowledge, plantKnowledgeId, userId, UUID, WishlistItem (+1 more)
 
 ### Community 84 - "GardenCalendarApp"
 Cohesion: 0.15
 Nodes (6): OrtoDetailView, CLLocation, Double, IndexSet, PhotosPickerItem, String
+
+### Community 86 - "Concime"
+Cohesion: 0.39
+Nodes (7): Codable, Concime, Create, UUID, TipoConcime, minerale, organico
 
 ### Community 87 - "Community 87"
 Cohesion: 0.33
@@ -513,7 +535,7 @@ Cohesion: 0.33
 Nodes (5): Contesto tecnico rilevante, Cosa abbiamo fatto, Decisioni prese, Prossimi passi, Upload build su App Store Connect via CLI
 
 ### Community 94 - "Community 94"
-Cohesion: 0.28
+Cohesion: 0.29
 Nodes (4): AppTheme, Font, CGFloat, String
 
 ### Community 95 - "App Store rejection fix — ATT, deep link email, demo account"
@@ -556,6 +578,10 @@ Nodes (5): Contesto tecnico rilevante, Cosa abbiamo fatto, Dark mode, fix palett
 Cohesion: 0.33
 Nodes (5): 7 feature GardenCalendar: giardino interno, foto piante, suggerimenti semina, cleanup, Contesto tecnico rilevante, Cosa abbiamo fatto, Decisioni prese, Prossimi passi
 
+### Community 105 - "WishlistView"
+Cohesion: 0.29
+Nodes (4): IndexSet, String, WishlistRow, WishlistView
+
 ### Community 106 - "Community 106"
 Cohesion: 0.14
 Nodes (9): AuthManager, Bool, String, Task, URL, Void, Never, Session (+1 more)
@@ -568,6 +594,10 @@ Nodes (5): Contesto tecnico rilevante, Cosa abbiamo fatto, Decisioni prese, Fix 
 Cohesion: 0.33
 Nodes (5): Contesto tecnico rilevante, Cosa abbiamo fatto, Decisioni prese, Filtri calendario propagati a DayDetailView, Prossimi passi
 
+### Community 109 - "PlantEmoji.swift"
+Cohesion: 0.40
+Nodes (4): emojiForPlant(), PlantIconView, CGFloat, String
+
 ### Community 110 - "Community 110"
 Cohesion: 0.13
 Nodes (14): Features, Feedback & Issues, Filters, 🌱 Garden Calendar, Garden Journal, Getting Started, Multiple Garden Plots, Plant Tracking (+6 more)
@@ -575,6 +605,10 @@ Nodes (14): Features, Feedback & Issues, Filters, 🌱 Garden Calendar, Garden J
 ### Community 111 - "Feature foto giardino nelle impostazioni orto"
 Cohesion: 0.33
 Nodes (5): Contesto tecnico rilevante, Cosa abbiamo fatto, Decisioni prese, Feature foto giardino nelle impostazioni orto, Prossimi passi
+
+### Community 112 - "WeatherIcon"
+Cohesion: 0.40
+Nodes (4): CGFloat, Int, String, WeatherIcon
 
 ### Community 115 - "PlantType"
 Cohesion: 0.22
@@ -601,8 +635,8 @@ Cohesion: 0.50
 Nodes (3): imports, @supabase/functions-js, @supabase/supabase-js
 
 ### Community 125 - "Community 125"
-Cohesion: 0.31
-Nodes (6): Color, PlantDetailSheet, Int, String, Void, View
+Cohesion: 0.28
+Nodes (5): Color, PlantDetailSheet, Int, String, Void
 
 ### Community 126 - "Community 126"
 Cohesion: 0.50
@@ -613,8 +647,8 @@ Cohesion: 0.18
 Nodes (10): Contesto, Design, Filtri avanzati Catalogo Piante, Filtro mese raccolta, Fuori scope, Localizzazione, Matching esposizione, Obiettivo (+2 more)
 
 ### Community 133 - "PortamentoBucket"
-Cohesion: 0.18
-Nodes (11): CaseIterable, EsposizioneBucket, mezzaOmbra, ombra, sole, PortamentoBucket, cespuglioso, eretto (+3 more)
+Cohesion: 0.33
+Nodes (6): PortamentoBucket, cespuglioso, eretto, rampicante, ricadente, tappezzante
 
 ### Community 134 - "Global Constraints"
 Cohesion: 0.29
@@ -627,17 +661,17 @@ Nodes (5): SuggerimentiSeminaView, Bool, Int, String, UUID
 ## Knowledge Gaps
 - **547 isolated node(s):** `it`, `en`, `id`, `piantaId`, `nome` (+542 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **149 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **148 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Date` connect `Community 3` to `Day Detail & Activity`, `GardenCalendarWidget.swift`, `Core Data Models`, `Community 7`, `Community 40`, `Community 41`, `ThemeMode`, `PiantaColtivata`, `Settings & Theme Mode`, `Supabase Project Config`, `CodingKeys`, `Orto`, `Community 63`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
-- **Why does `PiantaColtivata` connect `Community 7` to `PiantaColtivata`, `Day Detail & Activity`, `Community 3`, `Community 41`, `ThemeMode`, `Settings & Theme Mode`, `SignUpView`, `GardenCalendarApp`, `OrtoListView.swift`, `DiagnosiView`, `PlantEmoji.swift`, `.categoryChip`, `Community 63`?**
+- **Why does `Date` connect `Community 3` to `Day Detail & Activity`, `GardenCalendarWidget.swift`, `Core Data Models`, `Community 7`, `Community 40`, `Community 41`, `ThemeMode`, `PiantaColtivata`, `PlantCatalogService`, `Supabase Project Config`, `CodingKeys`, `Orto`, `Concime`, `Community 63`?**
+  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+- **Why does `PiantaColtivata` connect `Community 7` to `PiantaColtivata`, `Day Detail & Activity`, `Community 3`, `Community 41`, `ThemeMode`, `PlantEmoji.swift`, `SignUpView`, `CodingKeys`, `GardenCalendarApp`, `OrtoListView.swift`, `Concime`, `DiagnosiView`, `PlantEmoji.swift`, `Community 63`?**
   _High betweenness centrality (0.048) - this node is a cross-community bridge._
-- **Why does `PlantKnowledge` connect `Community 40` to `Community 1`, `Day Detail & Activity`, `Community 3`, `PiantaColtivata`, `Community 7`, `SuggerimentiSeminaView`, `Settings & Theme Mode`, `PlantCatalogService`, `Supabase Project Config`, `PlantType`, `CodingKeys`, `OrtoListView.swift`, `MonthlyClimateNormals`, `Coordinator`, `Community 125`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
+- **Why does `PlantKnowledge` connect `Community 40` to `Community 1`, `Day Detail & Activity`, `Community 3`, `PiantaColtivata`, `Community 7`, `SuggerimentiSeminaView`, `WishlistView`, `PlantCatalogService`, `Supabase Project Config`, `PlantType`, `CodingKeys`, `OrtoListView.swift`, `Concime`, `MonthlyClimateNormals`, `Coordinator`, `Community 125`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Are the 43 inferred relationships involving `SupabaseConfig` (e.g. with `.handleDeepLink()` and `.resetPassword()`) actually correct?**
   _`SupabaseConfig` has 43 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `it`, `en`, `id` to the rest of the system?**

@@ -4,6 +4,7 @@ struct DayDetailView: View {
     let selectedDate: Date
     let filterPiantaIds: Set<UUID>?
     let filterTipologia: String?
+    let filterShowCompleted: Bool
     @State private var activities: [Attivita]
     @State private var rainMm: Double = 0
     @State private var frostTemp: Double?
@@ -18,11 +19,12 @@ struct DayDetailView: View {
     @Environment(SupabaseRepository.self) private var repository
     @Environment(LanguageManager.self) private var lang
 
-    init(selectedDate: Date, activities: [Attivita] = [], filterPiantaIds: Set<UUID>? = nil, filterTipologia: String? = nil) {
+    init(selectedDate: Date, activities: [Attivita] = [], filterPiantaIds: Set<UUID>? = nil, filterTipologia: String? = nil, filterShowCompleted: Bool = true) {
         self.selectedDate = selectedDate
         self._activities = State(initialValue: activities)
         self.filterPiantaIds = filterPiantaIds
         self.filterTipologia = filterTipologia
+        self.filterShowCompleted = filterShowCompleted
     }
 
     private let calendar = Calendar.current
@@ -251,6 +253,7 @@ struct DayDetailView: View {
             guard calendar.isDate(att.data, inSameDayAs: selectedDate) else { return false }
             if let ids = filterPiantaIds, !ids.contains(att.piantaId) { return false }
             if let tipo = filterTipologia, att.color.lowercased() != tipo { return false }
+            if !filterShowCompleted && att.done { return false }
             return true
         }
 
@@ -339,12 +342,6 @@ struct NaturalistaActivityRow: View {
 
             Spacer()
 
-            if !formattedTime.isEmpty {
-                Text(formattedTime)
-                    .font(.dmSans(11))
-                    .foregroundStyle(AppTheme.textSecondary)
-            }
-
             Button(action: toggleDone) {
                 Image(systemName: activity.done ? "checkmark.circle.fill" : "circle")
                     .foregroundStyle(activity.done ? AppTheme.primaryGreen : Color.secondary.opacity(0.4))
@@ -358,16 +355,6 @@ struct NaturalistaActivityRow: View {
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .shadow(color: .black.opacity(0.04), radius: 4, y: 1)
         .opacity(activity.done ? 0.7 : 1.0)
-    }
-
-    private var formattedTime: String {
-        let cal = Calendar.current
-        let h = cal.component(.hour, from: activity.data)
-        let m = cal.component(.minute, from: activity.data)
-        guard h != 0 || m != 0 else { return "" }
-        let f = DateFormatter()
-        f.dateFormat = "HH:mm"
-        return f.string(from: activity.data)
     }
 
     private func toggleDone() {
@@ -471,7 +458,6 @@ struct DayActivityRow: View {
     }
 
     private func toggleDone() {
-        onToggle?()
         Task {
             do {
                 if activity.done {
@@ -479,8 +465,8 @@ struct DayActivityRow: View {
                 } else {
                     try await repository.completeActivity(activity)
                 }
-            } catch {
                 onToggle?()
+            } catch {
                 onError?()
             }
         }

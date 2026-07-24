@@ -125,13 +125,13 @@
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Calendario/DayDetailSheet.swift": {
-    "mtime": 1784924379.6820598,
-    "ast_hash": "96d243b6ded03ce04354fbe45ce1523a",
+    "mtime": 1784929076.6397915,
+    "ast_hash": "bb38795a885975f7f069aa0f14501287",
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Calendario/CalendarView.swift": {
-    "mtime": 1784925691.9393504,
-    "ast_hash": "2de657d75a12ce0eb8c43d14de7d9209",
+    "mtime": 1784929061.3214626,
+    "ast_hash": "684d96b1c29ca70f0317cb4223cb074b",
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Settings/SettingsView.swift": {
@@ -185,8 +185,8 @@
     "semantic_hash": ""
   },
   "GardenCalendar/Services/SupabaseRepository.swift": {
-    "mtime": 1784899511.2567859,
-    "ast_hash": "ba453e53970a8a852c3f07ee2c07b6ea",
+    "mtime": 1784929023.269796,
+    "ast_hash": "44d497f98c1db564309ec67c0eafabe9",
     "semantic_hash": ""
   },
   "GardenCalendar/Services/AuthManager.swift": {

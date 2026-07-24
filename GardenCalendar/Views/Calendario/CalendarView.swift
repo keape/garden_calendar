@@ -173,7 +173,8 @@ struct CalendarGridView: View {
                             if let a = byOrto, let b = byPianta { return a.intersection(b) }
                             return byOrto ?? byPianta
                         }(),
-                        filterTipologia: filterTipologia
+                        filterTipologia: filterTipologia,
+                        filterShowCompleted: filterShowCompleted
                     )
                 }
             }
@@ -406,10 +407,12 @@ struct CalendarGridView: View {
             day: day
         ))!
         let isToday = calendar.isDateInToday(date)
-        let dateStr: String = {
-            let f = ISO8601DateFormatter(); f.formatOptions = [.withFullDate]
-            return f.string(from: date)
-        }()
+        let dateStr = String(
+            format: "%04d-%02d-%02d",
+            calendar.component(.year, from: currentMonth),
+            calendar.component(.month, from: currentMonth),
+            day
+        )
         let dayActivities = activitiesByDay[dateStr] ?? []
         let hasRain = dayActivities.contains { $0.rainAdjusted || $0.rainRescheduled } || rainDays[dateStr] != nil
 
@@ -682,7 +685,7 @@ struct CalendarGridView: View {
         var successCount = 0
         for action in actions {
             var nextActivity: Attivita? = activities
-                .filter { $0.piantaId == action.piantaId && $0.nome == action.nome && $0.data > action.absorbedDate }
+                .filter { !$0.done && $0.piantaId == action.piantaId && $0.nome == action.nome && $0.data > action.absorbedDate }
                 .sorted { $0.data < $1.data }
                 .first
             if nextActivity == nil {

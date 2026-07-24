@@ -512,7 +512,7 @@ final class SupabaseRepository {
         guard !toInsert.isEmpty else { return }
         try await client
             .from("attivita")
-            .insert(toInsert, returning: .minimal)
+            .upsert(toInsert, onConflict: "pianta_id,nome,data", returning: .minimal, ignoreDuplicates: true)
             .execute()
     }
 
