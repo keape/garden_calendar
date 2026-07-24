@@ -283,6 +283,53 @@ final class SupabaseRepository {
             .execute()
     }
 
+    // MARK: - Wishlist
+
+    func fetchWishlist(userId: UUID) async throws -> [WishlistItem] {
+        try await client
+            .from("wishlist_items")
+            .select("*, plant_knowledge(*)")
+            .eq("user_id", value: userId)
+            .order("created_at", ascending: false)
+            .execute()
+            .value
+    }
+
+    func isInWishlist(userId: UUID, plantKnowledgeId: UUID) async throws -> Bool {
+        struct Row: Decodable { let id: UUID }
+        let rows: [Row] = try await client
+            .from("wishlist_items")
+            .select("id")
+            .eq("user_id", value: userId)
+            .eq("plant_knowledge_id", value: plantKnowledgeId)
+            .execute()
+            .value
+        return !rows.isEmpty
+    }
+
+    func addToWishlist(userId: UUID, plantKnowledgeId: UUID) async throws {
+        struct Body: Encodable {
+            let userId: UUID
+            let plantKnowledgeId: UUID
+            enum CodingKeys: String, CodingKey {
+                case userId = "user_id"; case plantKnowledgeId = "plant_knowledge_id"
+            }
+        }
+        try await client
+            .from("wishlist_items")
+            .upsert(Body(userId: userId, plantKnowledgeId: plantKnowledgeId), onConflict: "user_id,plant_knowledge_id")
+            .execute()
+    }
+
+    func removeFromWishlist(userId: UUID, plantKnowledgeId: UUID) async throws {
+        try await client
+            .from("wishlist_items")
+            .delete()
+            .eq("user_id", value: userId)
+            .eq("plant_knowledge_id", value: plantKnowledgeId)
+            .execute()
+    }
+
     func fetchNextIrrigation(piantaId: UUID, nome: String, after: Date) async throws -> Attivita? {
         let results: [Attivita] = try await client
             .from("attivita")

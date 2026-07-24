@@ -20,6 +20,7 @@ struct CalendarGridView: View {
     @State private var filterOrtoId: UUID? = nil
     @State private var filterTipologia: String? = nil
     @State private var filterPiantaId: UUID? = nil
+    @State private var filterShowCompleted: Bool = false
 
     // Meteo
     @State private var rainDays: [String: Double] = [:]
@@ -66,6 +67,9 @@ struct CalendarGridView: View {
             }
             if let piantaId = filterPiantaId {
                 guard att.piantaId == piantaId else { return false }
+            }
+            if !filterShowCompleted && att.done {
+                return false
             }
             return true
         }
@@ -267,6 +271,16 @@ struct CalendarGridView: View {
                     filterChip(
                         label: piante.first(where: { $0.id == filterPiantaId })?.nomePersonalizzato ?? lang.calendar.filterPlantDefault,
                         isActive: filterPiantaId != nil
+                    )
+                }
+
+                Menu {
+                    Button(lang.calendar.filterHideCompleted) { filterShowCompleted = false }
+                    Button(lang.calendar.filterShowCompleted) { filterShowCompleted = true }
+                } label: {
+                    filterChip(
+                        label: filterShowCompleted ? lang.calendar.filterShowCompleted : lang.calendar.filterCompletedDefault,
+                        isActive: filterShowCompleted
                     )
                 }
             }

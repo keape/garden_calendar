@@ -4,6 +4,7 @@ struct PlantDetailSheet: View {
     @Environment(LanguageManager.self) private var lang
     @Environment(\.dismiss) private var dismiss
     @Environment(SupabaseRepository.self) private var repository
+    @Environment(AuthManager.self) private var authManager
 
     let knowledge: PlantKnowledge
     let onAdd: ((PlantKnowledge) -> Void)?
@@ -12,6 +13,8 @@ struct PlantDetailSheet: View {
 
     @State private var normals: MonthlyClimateNormals?
     @State private var selectedCompanion: PlantKnowledge?
+    @State private var isInWishlist = false
+    @State private var wishlistBusy = false
 
     /// Finestra semina/raccolta effettiva: calcolata sul clima dell'orto se disponibile, altrimenti baseline.
     private var window: SowingWindow {
@@ -49,8 +52,9 @@ struct PlantDetailSheet: View {
                         Divider().padding(.horizontal)
                     }
                     if let onAdd {
-                        ctaSection(onAdd: onAdd)
+                        addToGardenSection(onAdd: onAdd)
                     }
+                    wishlistSection
                 }
             }
             .background(AppTheme.backgroundCream)
@@ -68,6 +72,10 @@ struct PlantDetailSheet: View {
         .task {
             guard let lat = orto?.latitudine, let lon = orto?.longitudine else { return }
             normals = try? await ClimateNormalsClient.shared.fetchNormals(latitude: lat, longitude: lon)
+        }
+        .task {
+            guard let userId = authManager.user?.id else { return }
+            isInWishlist = (try? await repository.isInWishlist(userId: userId, plantKnowledgeId: knowledge.id)) ?? false
         }
         .sheet(item: $selectedCompanion) { companion in
             PlantDetailSheet(knowledge: companion, onAdd: onAdd, orto: orto)
@@ -333,7 +341,7 @@ struct PlantDetailSheet: View {
 
     // MARK: - CTA
 
-    private func ctaSection(onAdd: @escaping (PlantKnowledge) -> Void) -> some View {
+    private func addToGardenSection(onAdd: @escaping (PlantKnowledge) -> Void) -> some View {
         Button {
             onAdd(knowledge)
             dismiss()
@@ -347,7 +355,45 @@ struct PlantDetailSheet: View {
                 .clipShape(RoundedRectangle(cornerRadius: 14))
         }
         .padding(.horizontal)
-        .padding(.vertical, 20)
+        .padding(.top, 20)
+    }
+
+    private var wishlistSection: some View {
+        Button {
+            toggleWishlist()
+        } label: {
+            Label(
+                isInWishlist ? lang.plants.inWishlistButton : lang.plants.addToWishlistButton,
+                systemImage: isInWishlist ? "heart.fill" : "heart"
+            )
+            .font(.dmSans(16, weight: .semibold))
+            .foregroundStyle(isInWishlist ? .white : AppTheme.primaryGreen)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 16)
+            .background(isInWishlist ? AppTheme.primaryGreen : AppTheme.primaryGreen.opacity(0.1))
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+        }
+        .disabled(wishlistBusy)
+        .padding(.horizontal)
+        .padding(.top, onAdd == nil ? 20 : 10)
+        .padding(.bottom, 20)
+    }
+
+    private func toggleWishlist() {
+        guard let userId = authManager.user?.id, !wishlistBusy else { return }
+        wishlistBusy = true
+        Task {
+            do {
+                if isInWishlist {
+                    try await repository.removeFromWishlist(userId: userId, plantKnowledgeId: knowledge.id)
+                    isInWishlist = false
+                } else {
+                    try await repository.addToWishlist(userId: userId, plantKnowledgeId: knowledge.id)
+                    isInWishlist = true
+                }
+            } catch {}
+            wishlistBusy = false
+        }
     }
 
     // MARK: - Helpers

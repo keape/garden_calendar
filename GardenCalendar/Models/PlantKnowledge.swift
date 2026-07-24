@@ -1,7 +1,7 @@
 import Foundation
 
 enum PlantType: String, Codable, CaseIterable, Sendable {
-    case ortaggio, aromatica, frutto, fiore, albero, appartamento, altro
+    case ortaggio, aromatica, frutto, fiore, albero, appartamento, officinale, arbusto
 
     var displayName: String {
         switch self {
@@ -11,7 +11,8 @@ enum PlantType: String, Codable, CaseIterable, Sendable {
         case .fiore: return "Fiore"
         case .albero: return "Albero"
         case .appartamento: return "Appartamento"
-        case .altro: return "Altro"
+        case .officinale: return "Officinale"
+        case .arbusto: return "Arbusto"
         }
     }
 
@@ -23,7 +24,8 @@ enum PlantType: String, Codable, CaseIterable, Sendable {
         case .fiore: return "🌸"
         case .albero: return "🌳"
         case .appartamento: return "🪴"
-        case .altro: return "🌱"
+        case .officinale: return "🌱"
+        case .arbusto: return "🌲"
         }
     }
 }

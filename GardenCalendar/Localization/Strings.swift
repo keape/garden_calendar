@@ -108,6 +108,9 @@ struct Strings {
         let filterGardenDefault: String
         let filterTypeDefault: String
         let filterPlantDefault: String
+        let filterCompletedDefault: String
+        let filterShowCompleted: String
+        let filterHideCompleted: String
         let offlineBanner: String
         let rainToastSingular: String
         let rainToastPlural: String
@@ -197,6 +200,8 @@ struct Strings {
         let detailActivitiesSection: String
         let companionsSection: String
         let addToGardenButton: String
+        let addToWishlistButton: String
+        let inWishlistButton: String
         let wateringLabel: String
         let exposureLabel: String
         let harvestMonthsLabel: String
@@ -276,6 +281,10 @@ struct Strings {
         let indoorToggle: String
         let indoorFooter: String
         let photoSection: String
+        let wishlistButton: String
+        let wishlistNavTitle: String
+        let wishlistEmptyTitle: String
+        let wishlistEmptyDesc: String
     }
 
     struct JournalStrings {
@@ -438,6 +447,9 @@ extension Strings {
             filterGardenDefault: "Giardino",
             filterTypeDefault: "Tipologia",
             filterPlantDefault: "Pianta",
+            filterCompletedDefault: "Completate",
+            filterShowCompleted: "Mostra completate",
+            filterHideCompleted: "Nascondi completate",
             offlineBanner: "Sei offline: dati salvati sul dispositivo",
             rainToastSingular: "1 irrigazione spostata per pioggia",
             rainToastPlural: "%d irrigazioni spostate per pioggia",
@@ -525,6 +537,8 @@ extension Strings {
             detailActivitiesSection: "Attività generate",
             companionsSection: "Piante compagne",
             addToGardenButton: "Aggiungi al giardino",
+            addToWishlistButton: "Aggiungi alla lista desideri",
+            inWishlistButton: "Nella lista desideri",
             wateringLabel: "Annaffiatura",
             exposureLabel: "Esposizione",
             harvestMonthsLabel: "Mesi raccolta",
@@ -602,7 +616,11 @@ extension Strings {
             plantsCountFormat: "%d piante",
             indoorToggle: "Giardino interno",
             indoorFooter: "Per i giardini interni la riprogrammazione automatica dell'irrigazione in base alla pioggia è disattivata.",
-            photoSection: "Foto del giardino"
+            photoSection: "Foto del giardino",
+            wishlistButton: "Lista desideri",
+            wishlistNavTitle: "Lista desideri",
+            wishlistEmptyTitle: "Nessuna pianta desiderata",
+            wishlistEmptyDesc: "Aggiungi piante alla lista desideri dalla scheda pianta nel catalogo."
         ),
         journal: JournalStrings(
             navTitle: "Nuovo Journal Entry",
@@ -748,6 +766,9 @@ extension Strings {
             filterGardenDefault: "Garden",
             filterTypeDefault: "Type",
             filterPlantDefault: "Plant",
+            filterCompletedDefault: "Completed",
+            filterShowCompleted: "Show completed",
+            filterHideCompleted: "Hide completed",
             offlineBanner: "Offline: showing cached data",
             rainToastSingular: "1 watering moved due to rain",
             rainToastPlural: "%d waterings moved due to rain",
@@ -835,6 +856,8 @@ extension Strings {
             detailActivitiesSection: "Suggested Activities",
             companionsSection: "Companion Plants",
             addToGardenButton: "Add to Garden",
+            addToWishlistButton: "Add to Wishlist",
+            inWishlistButton: "In your Wishlist",
             wateringLabel: "Watering",
             exposureLabel: "Exposure",
             harvestMonthsLabel: "Harvest months",
@@ -912,7 +935,11 @@ extension Strings {
             plantsCountFormat: "%d plants",
             indoorToggle: "Indoor garden",
             indoorFooter: "For indoor gardens, automatic rain-based irrigation rescheduling is disabled.",
-            photoSection: "Garden photo"
+            photoSection: "Garden photo",
+            wishlistButton: "Wishlist",
+            wishlistNavTitle: "Wishlist",
+            wishlistEmptyTitle: "No plants in your wishlist",
+            wishlistEmptyDesc: "Add plants to your wishlist from the plant detail in the catalog."
         ),
         journal: JournalStrings(
             navTitle: "New Journal Entry",

@@ -12,6 +12,7 @@
 		A10001 /* GardenCalendarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20001 /* GardenCalendarApp.swift */; };
 		A10014 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20014 /* Assets.xcassets */; };
 		A10015 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A20015 /* LaunchScreen.storyboard */; };
+		A81218755CE9655649D7A770 /* WishlistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53D95104383FD531BAAB9D08 /* WishlistView.swift */; };
 		AAEACCE49BACBCA3541F14AA /* Lora-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B52618805B7B31974D9A1A0C /* Lora-Bold.ttf */; };
 		B10001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20001 /* ContentView.swift */; };
 		B10002 /* SupabaseConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20002 /* SupabaseConfig.swift */; };
@@ -21,13 +22,7 @@
 		B10006 /* PlantKnowledge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20006 /* PlantKnowledge.swift */; };
 		B10007 /* WikiNote.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20007 /* WikiNote.swift */; };
 		B10008 /* AuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20008 /* AuthManager.swift */; };
-		B10031 /* AppleSignInCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20031 /* AppleSignInCoordinator.swift */; };
 		B10009 /* RainAdjuster.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20009 /* RainAdjuster.swift */; };
-		B10034 /* ClimateNormalsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20034 /* ClimateNormalsClient.swift */; };
-		B10035 /* SowingCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20035 /* SowingCalculator.swift */; };
-		B10036 /* MagazineArticle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20036 /* MagazineArticle.swift */; };
-		B10037 /* MagazineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20037 /* MagazineView.swift */; };
-		B10038 /* ArticleDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20038 /* ArticleDetailView.swift */; };
 		B10010 /* SupabaseRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20010 /* SupabaseRepository.swift */; };
 		B10011 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20011 /* AppTheme.swift */; };
 		B10012 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20012 /* LoginView.swift */; };
@@ -36,10 +31,6 @@
 		B10015 /* DayDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20015 /* DayDetailSheet.swift */; };
 		B10016 /* ActivityColorDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20016 /* ActivityColorDot.swift */; };
 		B10017 /* WeatherIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20017 /* WeatherIcon.swift */; };
-		B10029 /* PlantEmoji.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20029 /* PlantEmoji.swift */; };
-		B10030 /* SuggerimentiSeminaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20030 /* SuggerimentiSeminaView.swift */; };
-		B10032 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20032 /* CameraPicker.swift */; };
-		B10033 /* DiagnosiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20033 /* DiagnosiView.swift */; };
 		B10018 /* QuickJournalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20018 /* QuickJournalView.swift */; };
 		B10019 /* OrtoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20019 /* OrtoDetailView.swift */; };
 		B10020 /* OrtoListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20020 /* OrtoListView.swift */; };
@@ -51,28 +42,61 @@
 		B10026 /* ModificaIntervalloSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20026 /* ModificaIntervalloSheet.swift */; };
 		B10027 /* NuovaAttivitaSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20027 /* NuovaAttivitaSheet.swift */; };
 		B10028 /* ModificaPiantaSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20028 /* ModificaPiantaSheet.swift */; };
+		B10029 /* PlantEmoji.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20029 /* PlantEmoji.swift */; };
+		B10030 /* SuggerimentiSeminaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20030 /* SuggerimentiSeminaView.swift */; };
+		B10031 /* AppleSignInCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20031 /* AppleSignInCoordinator.swift */; };
+		B10032 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20032 /* CameraPicker.swift */; };
+		B10033 /* DiagnosiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20033 /* DiagnosiView.swift */; };
+		B10034 /* ClimateNormalsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20034 /* ClimateNormalsClient.swift */; };
+		B10035 /* SowingCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20035 /* SowingCalculator.swift */; };
+		B10036 /* MagazineArticle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20036 /* MagazineArticle.swift */; };
+		B10037 /* MagazineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20037 /* MagazineView.swift */; };
+		B10038 /* ArticleDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20038 /* ArticleDetailView.swift */; };
 		C6FBBF6B2A6C34163F7561E5 /* DMSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E8E250A4C3C3C2E48151623D /* DMSans-SemiBold.ttf */; };
+		CA10001 /* CatalogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA20001 /* CatalogoView.swift */; };
 		D10001 /* LocalCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20001 /* LocalCache.swift */; };
 		D10002 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20002 /* NotificationManager.swift */; };
 		D10003 /* WidgetDataExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20003 /* WidgetDataExporter.swift */; };
+		D10004 /* WidgetActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20004 /* WidgetActivity.swift */; };
+		D10005 /* Raccolto.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20005 /* Raccolto.swift */; };
 		D110006 /* PlantCatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D220007 /* PlantCatalogService.swift */; };
 		D110008 /* PerenualAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D220008 /* PerenualAPIClient.swift */; };
 		D110009 /* PlantDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D220009 /* PlantDetailSheet.swift */; };
-		CA10001 /* CatalogoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA20001 /* CatalogoView.swift */; };
-		D10004 /* WidgetActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20004 /* WidgetActivity.swift */; };
-		D220007 /* PlantCatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantCatalogService.swift; sourceTree = "<group>"; };
-		D220008 /* PerenualAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerenualAPIClient.swift; sourceTree = "<group>"; };
-		D220009 /* PlantDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantDetailSheet.swift; sourceTree = "<group>"; };
-		CA20001 /* CatalogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogoView.swift; sourceTree = "<group>"; };
-		D10005 /* Raccolto.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20005 /* Raccolto.swift */; };
-		F10001 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20001 /* Strings.swift */; };
 		E10001 /* GardenCalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20001 /* GardenCalendarWidget.swift */; };
 		E10002 /* LocalCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20001 /* LocalCache.swift */; };
 		E10003 /* WidgetActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20004 /* WidgetActivity.swift */; };
 		E10004 /* GardenCalendarWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E20003 /* GardenCalendarWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		EF04DB442DAEDD0EBB3CCE86 /* WishlistItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 156769622ED6A6DBF2D43F19 /* WishlistItem.swift */; };
+		F10001 /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20001 /* Strings.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		E80001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A80001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E50001;
+			remoteInfo = GardenCalendarWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E60003 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E10004 /* GardenCalendarWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		156769622ED6A6DBF2D43F19 /* WishlistItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistItem.swift; sourceTree = "<group>"; };
+		53D95104383FD531BAAB9D08 /* WishlistView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistView.swift; sourceTree = "<group>"; };
 		A20001 /* GardenCalendarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenCalendarApp.swift; sourceTree = "<group>"; };
 		A20014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A20015 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -86,13 +110,7 @@
 		B20006 /* PlantKnowledge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantKnowledge.swift; sourceTree = "<group>"; };
 		B20007 /* WikiNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WikiNote.swift; sourceTree = "<group>"; };
 		B20008 /* AuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthManager.swift; sourceTree = "<group>"; };
-		B20031 /* AppleSignInCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInCoordinator.swift; sourceTree = "<group>"; };
 		B20009 /* RainAdjuster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RainAdjuster.swift; sourceTree = "<group>"; };
-		B20034 /* ClimateNormalsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClimateNormalsClient.swift; sourceTree = "<group>"; };
-		B20035 /* SowingCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SowingCalculator.swift; sourceTree = "<group>"; };
-		B20036 /* MagazineArticle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagazineArticle.swift; sourceTree = "<group>"; };
-		B20037 /* MagazineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagazineView.swift; sourceTree = "<group>"; };
-		B20038 /* ArticleDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArticleDetailView.swift; sourceTree = "<group>"; };
 		B20010 /* SupabaseRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseRepository.swift; sourceTree = "<group>"; };
 		B20011 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 		B20012 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
@@ -101,10 +119,6 @@
 		B20015 /* DayDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailSheet.swift; sourceTree = "<group>"; };
 		B20016 /* ActivityColorDot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityColorDot.swift; sourceTree = "<group>"; };
 		B20017 /* WeatherIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherIcon.swift; sourceTree = "<group>"; };
-		B20029 /* PlantEmoji.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantEmoji.swift; sourceTree = "<group>"; };
-		B20030 /* SuggerimentiSeminaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggerimentiSeminaView.swift; sourceTree = "<group>"; };
-		B20032 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
-		B20033 /* DiagnosiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosiView.swift; sourceTree = "<group>"; };
 		B20018 /* QuickJournalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickJournalView.swift; sourceTree = "<group>"; };
 		B20019 /* OrtoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrtoDetailView.swift; sourceTree = "<group>"; };
 		B20020 /* OrtoListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrtoListView.swift; sourceTree = "<group>"; };
@@ -116,21 +130,35 @@
 		B20026 /* ModificaIntervalloSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModificaIntervalloSheet.swift; sourceTree = "<group>"; };
 		B20027 /* NuovaAttivitaSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuovaAttivitaSheet.swift; sourceTree = "<group>"; };
 		B20028 /* ModificaPiantaSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModificaPiantaSheet.swift; sourceTree = "<group>"; };
+		B20029 /* PlantEmoji.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantEmoji.swift; sourceTree = "<group>"; };
+		B20030 /* SuggerimentiSeminaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuggerimentiSeminaView.swift; sourceTree = "<group>"; };
+		B20031 /* AppleSignInCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInCoordinator.swift; sourceTree = "<group>"; };
+		B20032 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
+		B20033 /* DiagnosiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosiView.swift; sourceTree = "<group>"; };
+		B20034 /* ClimateNormalsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClimateNormalsClient.swift; sourceTree = "<group>"; };
+		B20035 /* SowingCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SowingCalculator.swift; sourceTree = "<group>"; };
+		B20036 /* MagazineArticle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagazineArticle.swift; sourceTree = "<group>"; };
+		B20037 /* MagazineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagazineView.swift; sourceTree = "<group>"; };
+		B20038 /* ArticleDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArticleDetailView.swift; sourceTree = "<group>"; };
 		B52618805B7B31974D9A1A0C /* Lora-Bold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = "Lora-Bold.ttf"; sourceTree = "<group>"; };
+		CA20001 /* CatalogoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogoView.swift; sourceTree = "<group>"; };
 		CCB1C669D027C317AA1B723A /* DMSans-Medium.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = "DMSans-Medium.ttf"; sourceTree = "<group>"; };
-		E8E250A4C3C3C2E48151623D /* DMSans-SemiBold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = "DMSans-SemiBold.ttf"; sourceTree = "<group>"; };
-		F1BD4D0A099C3E1981DC5927 /* DMSans-Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = "DMSans-Regular.ttf"; sourceTree = "<group>"; };
 		D20001 /* LocalCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCache.swift; sourceTree = "<group>"; };
 		D20002 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		D20003 /* WidgetDataExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDataExporter.swift; sourceTree = "<group>"; };
 		D20004 /* WidgetActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetActivity.swift; sourceTree = "<group>"; };
 		D20005 /* Raccolto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Raccolto.swift; sourceTree = "<group>"; };
-		F20001 /* Strings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
 		D20006 /* GardenCalendar.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GardenCalendar.entitlements; sourceTree = "<group>"; };
+		D220007 /* PlantCatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantCatalogService.swift; sourceTree = "<group>"; };
+		D220008 /* PerenualAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerenualAPIClient.swift; sourceTree = "<group>"; };
+		D220009 /* PlantDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantDetailSheet.swift; sourceTree = "<group>"; };
 		E20001 /* GardenCalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenCalendarWidget.swift; sourceTree = "<group>"; };
 		E20002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		E20003 /* GardenCalendarWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GardenCalendarWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		E20004 /* GardenCalendarWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GardenCalendarWidget.entitlements; sourceTree = "<group>"; };
+		E8E250A4C3C3C2E48151623D /* DMSans-SemiBold.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = "DMSans-SemiBold.ttf"; sourceTree = "<group>"; };
+		F1BD4D0A099C3E1981DC5927 /* DMSans-Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file; path = "DMSans-Regular.ttf"; sourceTree = "<group>"; };
+		F20001 /* Strings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -149,38 +177,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		E60003 /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				E10004 /* GardenCalendarWidgetExtension.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
-/* Begin PBXContainerItemProxy section */
-		E80001 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = A80001 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = E50001;
-			remoteInfo = GardenCalendarWidgetExtension;
-		};
-/* End PBXContainerItemProxy section */
-
-/* Begin PBXTargetDependency section */
-		E70001 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = E50001 /* GardenCalendarWidgetExtension */;
-			targetProxy = E80001 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
 
 /* Begin PBXGroup section */
 		4CD2A98A7578BB225F45C5AC /* Resources */ = {
@@ -240,6 +236,7 @@
 				B20006 /* PlantKnowledge.swift */,
 				B20007 /* WikiNote.swift */,
 				B20036 /* MagazineArticle.swift */,
+				156769622ED6A6DBF2D43F19 /* WishlistItem.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -272,14 +269,6 @@
 			path = Theme;
 			sourceTree = "<group>";
 		};
-		F40001 /* Localization */ = {
-			isa = PBXGroup;
-			children = (
-				F20001 /* Strings.swift */,
-			);
-			path = Localization;
-			sourceTree = "<group>";
-		};
 		B40007 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -294,15 +283,6 @@
 				B40016 /* Magazine */,
 			);
 			path = Views;
-			sourceTree = "<group>";
-		};
-		B40016 /* Magazine */ = {
-			isa = PBXGroup;
-			children = (
-				B20037 /* MagazineView.swift */,
-				B20038 /* ArticleDetailView.swift */,
-			);
-			path = Magazine;
 			sourceTree = "<group>";
 		};
 		B40008 /* Auth */ = {
@@ -335,14 +315,6 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
-		B40015 /* Diagnosi */ = {
-			isa = PBXGroup;
-			children = (
-				B20033 /* DiagnosiView.swift */,
-			);
-			path = Diagnosi;
-			sourceTree = "<group>";
-		};
 		B40011 /* Journal */ = {
 			isa = PBXGroup;
 			children = (
@@ -356,6 +328,7 @@
 			children = (
 				B20019 /* OrtoDetailView.swift */,
 				B20020 /* OrtoListView.swift */,
+				53D95104383FD531BAAB9D08 /* WishlistView.swift */,
 			);
 			path = Orto;
 			sourceTree = "<group>";
@@ -383,6 +356,23 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
+		B40015 /* Diagnosi */ = {
+			isa = PBXGroup;
+			children = (
+				B20033 /* DiagnosiView.swift */,
+			);
+			path = Diagnosi;
+			sourceTree = "<group>";
+		};
+		B40016 /* Magazine */ = {
+			isa = PBXGroup;
+			children = (
+				B20037 /* MagazineView.swift */,
+				B20038 /* ArticleDetailView.swift */,
+			);
+			path = Magazine;
+			sourceTree = "<group>";
+		};
 		B9DFE7986B377592E7838BF4 /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
@@ -403,6 +393,14 @@
 				E20004 /* GardenCalendarWidget.entitlements */,
 			);
 			path = GardenCalendarWidget;
+			sourceTree = "<group>";
+		};
+		F40001 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				F20001 /* Strings.swift */,
+			);
+			path = Localization;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -565,6 +563,8 @@
 				B10036 /* MagazineArticle.swift in Sources */,
 				B10037 /* MagazineView.swift in Sources */,
 				B10038 /* ArticleDetailView.swift in Sources */,
+				EF04DB442DAEDD0EBB3CCE86 /* WishlistItem.swift in Sources */,
+				A81218755CE9655649D7A770 /* WishlistView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -579,6 +579,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E70001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E50001 /* GardenCalendarWidgetExtension */;
+			targetProxy = E80001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A90001 /* Debug */ = {
@@ -706,12 +714,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = GardenCalendar/GardenCalendar.entitlements;
-				CODE_SIGN_STYLE = Manual;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution: Alessandro Capobianco (4A5H2U7Q42)";
-				DEVELOPMENT_TEAM = 4A5H2U7Q42;
-				PROVISIONING_PROFILE_SPECIFIER = "GardenCalendar AppStore";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"GardenCalendar/Preview Content\"";
+				DEVELOPMENT_TEAM = 4A5H2U7Q42;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GardenCalendar/Info.plist;
@@ -728,6 +735,7 @@
 				MARKETING_VERSION = 1.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gardencalendar.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "GardenCalendar AppStore";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -743,9 +751,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = GardenCalendar/GardenCalendar.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 4A5H2U7Q42;
 				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"GardenCalendar/Preview Content\"";
+				DEVELOPMENT_TEAM = 4A5H2U7Q42;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GardenCalendar/Info.plist;
@@ -776,11 +784,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = GardenCalendarWidget/GardenCalendarWidget.entitlements;
-				CODE_SIGN_STYLE = Manual;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "Apple Distribution: Alessandro Capobianco (4A5H2U7Q42)";
-				DEVELOPMENT_TEAM = 4A5H2U7Q42;
-				PROVISIONING_PROFILE_SPECIFIER = "GardenCalendarWidget AppStore";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 4A5H2U7Q42;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GardenCalendarWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Garden Calendar";
@@ -793,6 +800,7 @@
 				MARKETING_VERSION = 1.6;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gardencalendar.app.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "GardenCalendarWidget AppStore";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -809,8 +817,8 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = GardenCalendarWidget/GardenCalendarWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = 4A5H2U7Q42;
 				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = 4A5H2U7Q42;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GardenCalendarWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Garden Calendar";

@@ -8,6 +8,7 @@ struct OrtoListView: View {
 
     @State private var orti: [Orto] = []
     @State private var showNewOrto = false
+    @State private var showWishlist = false
     @State private var newNome = ""
     @State private var newLuogo = ""
     @State private var newInterno = false
@@ -51,6 +52,11 @@ struct OrtoListView: View {
             .navigationTitle(lang.garden.navTitle)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: { showWishlist = true }) {
+                        Image(systemName: "heart")
+                    }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     Button(action: { showNewOrto = true }) {
                         Image(systemName: "plus")
                     }
@@ -58,6 +64,9 @@ struct OrtoListView: View {
             }
             .navigationDestination(for: Orto.self) { orto in
                 OrtoDetailView(orto: orto)
+            }
+            .navigationDestination(isPresented: $showWishlist) {
+                WishlistView()
             }
             .sheet(isPresented: $showNewOrto) {
                 newOrtoSheet
@@ -70,6 +79,7 @@ struct OrtoListView: View {
             } message: { orto in
                 Text(String(format: lang.garden.deleteConfirmMsgFormat, orto.nome))
             }
+            .onAppear { showWishlist = false }
             .task { await loadOrti() }
             .refreshable { await loadOrti() }
             .alert(lang.common.error, isPresented: Binding(
