@@ -316,16 +316,35 @@ struct CalendarGridView: View {
     // MARK: - Calendar Content
 
     private var calendarContent: some View {
-        VStack(spacing: 0) {
+        GeometryReader { geo in
             VStack(spacing: 0) {
                 monthNavigator
                 weekDayHeader
-                calendarGrid
+                calendarGrid(rowHeight: rowHeight(in: geo.size.height))
                 legendView
             }
             .background(AppTheme.cardSecondaryWarm)
-            Spacer()
         }
+    }
+
+    /// Numero di righe della griglia per il mese corrente (usato per dimensionare le celle).
+    private var gridRowCount: Int {
+        let firstDay = calendar.date(from: calendar.dateComponents([.year, .month], from: currentMonth))!
+        let range = calendar.range(of: .day, in: .month, for: currentMonth)!
+        let firstWeekday = (calendar.component(.weekday, from: firstDay) - 2 + 7) % 7
+        let daysInMonth = range.count
+        return (firstWeekday + daysInMonth + 6) / 7
+    }
+
+    /// Altezza cella calcolata per riempire lo spazio verticale disponibile invece di lasciarlo vuoto sotto la legenda.
+    private func rowHeight(in containerHeight: CGFloat) -> CGFloat {
+        let navigatorHeight: CGFloat = 60
+        let weekdayHeaderHeight: CGFloat = 24
+        let legendHeight: CGFloat = 80
+        let available = containerHeight - navigatorHeight - weekdayHeaderHeight - legendHeight
+        let rows = CGFloat(gridRowCount)
+        guard rows > 0, available > 0 else { return 52 }
+        return min(92, max(52, available / rows))
     }
 
     // MARK: - Month Navigator
@@ -377,7 +396,7 @@ struct CalendarGridView: View {
 
     // MARK: - Calendar Grid
 
-    private var calendarGrid: some View {
+    private func calendarGrid(rowHeight: CGFloat) -> some View {
         let firstDay = calendar.date(from: calendar.dateComponents([.year, .month], from: currentMonth))!
         let range = calendar.range(of: .day, in: .month, for: currentMonth)!
         let firstWeekday = (calendar.component(.weekday, from: firstDay) - 2 + 7) % 7
@@ -390,9 +409,9 @@ struct CalendarGridView: View {
             ForEach(0..<(rows * 7), id: \.self) { index in
                 let day = index - firstWeekday + 1
                 if day >= 1 && day <= daysInMonth {
-                    cellView(day: day, activitiesByDay: byDay)
+                    cellView(day: day, activitiesByDay: byDay, rowHeight: rowHeight)
                 } else {
-                    Color.clear.aspectRatio(1, contentMode: .fill)
+                    Color.clear.frame(height: rowHeight)
                 }
             }
         }
@@ -400,7 +419,7 @@ struct CalendarGridView: View {
 
     // MARK: - Day Cell
 
-    private func cellView(day: Int, activitiesByDay: [String: [Attivita]]) -> some View {
+    private func cellView(day: Int, activitiesByDay: [String: [Attivita]], rowHeight: CGFloat) -> some View {
         let date = calendar.date(from: DateComponents(
             year: calendar.component(.year, from: currentMonth),
             month: calendar.component(.month, from: currentMonth),
@@ -420,21 +439,25 @@ struct CalendarGridView: View {
             selectedDate = date
             showDayDetail = true
         } label: {
-            VStack(spacing: 2) {
+            VStack(spacing: 0) {
+                Spacer(minLength: 4)
+
                 Text("\(day)")
                     .font(.callout)
                     .fontWeight(isToday ? .bold : .regular)
                     .foregroundColor(isToday ? .white : .primary)
-                    .frame(width: 28, height: 28)
+                    .frame(width: 30, height: 30)
                     .background(isToday ? AppTheme.primaryGreen : Color.clear)
                     .clipShape(Circle())
 
+                Spacer(minLength: 6)
+
                 if !dayActivities.isEmpty {
-                    HStack(spacing: 2) {
+                    HStack(spacing: 3) {
                         ForEach(Array(dayActivities.prefix(3)), id: \.id) { activity in
                             Circle()
                                 .fill(activity.colorValue)
-                                .frame(width: 5, height: 5)
+                                .frame(width: 6, height: 6)
                         }
                         if dayActivities.count > 3 {
                             Text("+\(dayActivities.count - 3)")
@@ -442,37 +465,49 @@ struct CalendarGridView: View {
                                 .foregroundColor(.secondary)
                         }
                     }
+                    .frame(height: 8)
                 }
 
-                HStack(spacing: 3) {
-                    if hasRain {
-                        VStack(spacing: 0) {
-                            Image(systemName: "cloud.rain.fill")
-                                .font(.system(size: 9))
-                                .symbolRenderingMode(.monochrome)
-                                .foregroundStyle(AppTheme.rainBlue)
-                            if let mm = rainDays[dateStr] {
-                                Text(String(format: "%.0fmm", mm))
-                                    .font(.dmSans(6, weight: .medium))
+                if hasRain || frostDays[dateStr] != nil {
+                    Spacer(minLength: 4)
+                    HStack(spacing: 3) {
+                        if hasRain {
+                            VStack(spacing: 0) {
+                                Image(systemName: "cloud.rain.fill")
+                                    .font(.system(size: 9))
+                                    .symbolRenderingMode(.monochrome)
                                     .foregroundStyle(AppTheme.rainBlue)
+                                if let mm = rainDays[dateStr] {
+                                    Text(String(format: "%.0fmm", mm))
+                                        .font(.dmSans(6, weight: .medium))
+                                        .foregroundStyle(AppTheme.rainBlue)
+                                }
+                            }
+                        }
+                        if let tMin = frostDays[dateStr] {
+                            VStack(spacing: 0) {
+                                Image(systemName: "snowflake")
+                                    .font(.system(size: 9))
+                                    .foregroundStyle(AppTheme.frostBlue)
+                                Text(String(format: "%.0f°", tMin))
+                                    .font(.dmSans(6, weight: .medium))
+                                    .foregroundStyle(AppTheme.frostBlue)
                             }
                         }
                     }
-                    if let tMin = frostDays[dateStr] {
-                        VStack(spacing: 0) {
-                            Image(systemName: "snowflake")
-                                .font(.system(size: 9))
-                                .foregroundStyle(AppTheme.frostBlue)
-                            Text(String(format: "%.0f°", tMin))
-                                .font(.dmSans(6, weight: .medium))
-                                .foregroundStyle(AppTheme.frostBlue)
-                        }
-                    }
                 }
+
+                Spacer(minLength: 6)
             }
-            .frame(minHeight: 52)
+            .frame(height: rowHeight)
             .frame(maxWidth: .infinity)
             .background(dateColor(date))
+            .overlay(alignment: .top) {
+                Rectangle().fill(AppTheme.textSecondary.opacity(0.1)).frame(height: 0.5)
+            }
+            .overlay(alignment: .leading) {
+                Rectangle().fill(AppTheme.textSecondary.opacity(0.1)).frame(width: 0.5)
+            }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(dayAccessibilityLabel(day: day, date: date, isToday: isToday, dayActivities: dayActivities, hasRain: hasRain, dateStr: dateStr))

@@ -44,8 +44,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "view",
-      "community": 57,
-      "community_name": "Coordinator",
+      "community": 125,
+      "community_name": "Community 125",
       "norm_label": "view"
     },
     {
@@ -375,8 +375,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "codable",
-      "community": 86,
-      "community_name": "Concime",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "codable"
     },
     {
@@ -386,8 +386,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "identifiable",
-      "community": 83,
-      "community_name": "CodingKeys",
+      "community": 40,
+      "community_name": "Community 40",
       "norm_label": "identifiable"
     },
     {
@@ -452,8 +452,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "codingkey",
-      "community": 3,
-      "community_name": "Community 3",
+      "community": 18,
+      "community_name": "Supabase Project Config",
       "norm_label": "codingkey"
     },
     {
@@ -617,8 +617,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "encodable",
-      "community": 2,
-      "community_name": "Day Detail & Activity",
+      "community": 5,
+      "community_name": "Core Data Models",
       "norm_label": "encodable"
     },
     {
@@ -639,8 +639,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_models_concime",
-      "community": 86,
-      "community_name": "Concime",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "concime.swift"
     },
     {
@@ -650,8 +650,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_tipoconcime",
-      "community": 86,
-      "community_name": "Concime",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "tipoconcime"
     },
     {
@@ -661,8 +661,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_tipoconcime_organico",
-      "community": 86,
-      "community_name": "Concime",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "organico"
     },
     {
@@ -672,8 +672,8 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_tipoconcime_minerale",
-      "community": 86,
-      "community_name": "Concime",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "minerale"
     },
     {
@@ -683,8 +683,8 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_concime",
-      "community": 86,
-      "community_name": "Concime",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "concime"
     },
     {
@@ -705,8 +705,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_swift_uuid",
-      "community": 86,
-      "community_name": "Concime",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "uuid"
     },
     {
@@ -716,8 +716,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_codingkeys",
-      "community": 80,
-      "community_name": "CodingKeys",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "codingkeys"
     },
     {
@@ -727,8 +727,8 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_codingkeys_id",
-      "community": 80,
-      "community_name": "CodingKeys",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "id"
     },
     {
@@ -738,8 +738,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_codingkeys_userid",
-      "community": 80,
-      "community_name": "CodingKeys",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "userid"
     },
     {
@@ -749,8 +749,8 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_codingkeys_ortoid",
-      "community": 80,
-      "community_name": "CodingKeys",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "ortoid"
     },
     {
@@ -760,8 +760,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_codingkeys_nome",
-      "community": 80,
-      "community_name": "CodingKeys",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "nome"
     },
     {
@@ -771,8 +771,8 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_codingkeys_tipo",
-      "community": 80,
-      "community_name": "CodingKeys",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "tipo"
     },
     {
@@ -782,8 +782,8 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_codingkeys_npk",
-      "community": 80,
-      "community_name": "CodingKeys",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "npk"
     },
     {
@@ -793,8 +793,8 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_codingkeys_marca",
-      "community": 80,
-      "community_name": "CodingKeys",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "marca"
     },
     {
@@ -804,8 +804,8 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_codingkeys_note",
-      "community": 80,
-      "community_name": "CodingKeys",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "note"
     },
     {
@@ -815,8 +815,8 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_codingkeys_createdat",
-      "community": 80,
-      "community_name": "CodingKeys",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "createdat"
     },
     {
@@ -826,8 +826,8 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "gardencalendar_models_concime_create",
-      "community": 86,
-      "community_name": "Concime",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "create"
     },
     {
@@ -1233,8 +1233,8 @@
       "source_location": "L9",
       "_origin": "ast",
       "id": "gardencalendar_models_piantacoltivata_piantacoltivata",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": "piantacoltivata"
     },
     {
@@ -1431,8 +1431,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_models_piantacoltivata_swift_double",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": "double"
     },
     {
@@ -2410,8 +2410,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "wikinote.swift"
     },
     {
@@ -2421,8 +2421,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_wikinote",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "wikinote"
     },
     {
@@ -2432,8 +2432,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_swift_uuid",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "uuid"
     },
     {
@@ -2443,8 +2443,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_swift_string",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "string"
     },
     {
@@ -2454,8 +2454,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_swift_bool",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "bool"
     },
     {
@@ -2465,8 +2465,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_codingkeys",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "codingkeys"
     },
     {
@@ -2476,8 +2476,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_codingkeys_id",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "id"
     },
     {
@@ -2487,8 +2487,8 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_codingkeys_slug",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "slug"
     },
     {
@@ -2498,8 +2498,8 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_codingkeys_markdowncontent",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "markdowncontent"
     },
     {
@@ -2509,8 +2509,8 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_codingkeys_processed",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "processed"
     },
     {
@@ -2520,8 +2520,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_codingkeys_createdat",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "createdat"
     },
     {
@@ -2531,8 +2531,8 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "gardencalendar_models_wikinote_codingkeys_updatedat",
-      "community": 67,
-      "community_name": "GardenCalendarWidget.swift",
+      "community": 13,
+      "community_name": "Settings & Theme Mode",
       "norm_label": "updatedat"
     },
     {
@@ -2677,8 +2677,8 @@
       "source_location": "L2",
       "_origin": "ast",
       "id": "uikit",
-      "community": 59,
-      "community_name": ".categoryChip",
+      "community": 15,
+      "community_name": "Add Plant View",
       "norm_label": "uikit"
     },
     {
@@ -2699,8 +2699,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "nsobject",
-      "community": 15,
-      "community_name": "Add Plant View",
+      "community": 49,
+      "community_name": "PhBucket",
       "norm_label": "nsobject"
     },
     {
@@ -3416,8 +3416,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "localizederror",
-      "community": 3,
-      "community_name": "Community 3",
+      "community": 18,
+      "community_name": "Supabase Project Config",
       "norm_label": "localizederror"
     },
     {
@@ -4012,8 +4012,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "gardencalendar_services_plantcatalogservice_plantcatalogservice",
-      "community": 2,
-      "community_name": "Day Detail & Activity",
+      "community": 45,
+      "community_name": "PlantCatalogService",
       "norm_label": "plantcatalogservice"
     },
     {
@@ -4023,8 +4023,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_services_plantcatalogservice_swift_string",
-      "community": 2,
-      "community_name": "Day Detail & Activity",
+      "community": 45,
+      "community_name": "PlantCatalogService",
       "norm_label": "string"
     },
     {
@@ -4034,8 +4034,8 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "gardencalendar_services_plantcatalogservice_plantcatalogservice_init",
-      "community": 2,
-      "community_name": "Day Detail & Activity",
+      "community": 45,
+      "community_name": "PlantCatalogService",
       "norm_label": ".init()"
     },
     {
@@ -4045,8 +4045,8 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "gardencalendar_services_plantcatalogservice_plantcatalogservice_search",
-      "community": 2,
-      "community_name": "Day Detail & Activity",
+      "community": 45,
+      "community_name": "PlantCatalogService",
       "norm_label": ".search()"
     },
     {
@@ -4067,8 +4067,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "gardencalendar_services_plantcatalogservice_plantcatalogservice_fetchexternal",
-      "community": 2,
-      "community_name": "Day Detail & Activity",
+      "community": 45,
+      "community_name": "PlantCatalogService",
       "norm_label": ".fetchexternal()"
     },
     {
@@ -4078,8 +4078,8 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "gardencalendar_services_plantcatalogservice_plantcatalogservice_isexternalsource",
-      "community": 2,
-      "community_name": "Day Detail & Activity",
+      "community": 45,
+      "community_name": "PlantCatalogService",
       "norm_label": ".isexternalsource()"
     },
     {
@@ -4089,8 +4089,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_services_plantcatalogservice_swift_bool",
-      "community": 2,
-      "community_name": "Day Detail & Activity",
+      "community": 45,
+      "community_name": "PlantCatalogService",
       "norm_label": "bool"
     },
     {
@@ -5288,8 +5288,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_services_widgetactivity",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "widgetactivity.swift"
     },
     {
@@ -5299,8 +5299,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "gardencalendar_services_widgetactivity_widgetactivity",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "widgetactivity"
     },
     {
@@ -5310,8 +5310,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_services_widgetactivity_swift_uuid",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "uuid"
     },
     {
@@ -5321,8 +5321,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_services_widgetactivity_swift_string",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "string"
     },
     {
@@ -5332,8 +5332,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_services_widgetactivity_swift_bool",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "bool"
     },
     {
@@ -5343,8 +5343,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_services_widgetdataexporter",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "widgetdataexporter.swift"
     },
     {
@@ -5355,8 +5355,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "widgetkit",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "widgetkit"
     },
     {
@@ -5366,8 +5366,8 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "gardencalendar_services_widgetdataexporter_widgetdataexporter",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "widgetdataexporter"
     },
     {
@@ -5432,8 +5432,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_theme_apptheme",
-      "community": 59,
-      "community_name": ".categoryChip",
+      "community": 94,
+      "community_name": "Community 94",
       "norm_label": "apptheme.swift"
     },
     {
@@ -5498,8 +5498,8 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "gardencalendar_theme_apptheme_color",
-      "community": 125,
-      "community_name": "Community 125",
+      "community": 94,
+      "community_name": "Community 94",
       "norm_label": "color"
     },
     {
@@ -5789,17 +5789,6 @@
       "norm_label": ".filterchip()"
     },
     {
-      "label": ".cellView()",
-      "file_type": "code",
-      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L403",
-      "_origin": "ast",
-      "id": "gardencalendar_views_calendario_calendarview_calendargridview_cellview",
-      "community": 42,
-      "community_name": "ThemeMode",
-      "norm_label": ".cellview()"
-    },
-    {
       "label": "Int",
       "file_type": "code",
       "source_file": "",
@@ -5811,10 +5800,54 @@
       "norm_label": "int"
     },
     {
+      "label": ".rowHeight()",
+      "file_type": "code",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L340",
+      "_origin": "ast",
+      "id": "gardencalendar_views_calendario_calendarview_calendargridview_rowheight",
+      "community": 42,
+      "community_name": "ThemeMode",
+      "norm_label": ".rowheight()"
+    },
+    {
+      "label": "CGFloat",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast",
+      "id": "gardencalendar_views_calendario_calendarview_swift_cgfloat",
+      "community": 42,
+      "community_name": "ThemeMode",
+      "norm_label": "cgfloat"
+    },
+    {
+      "label": ".calendarGrid()",
+      "file_type": "code",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L399",
+      "_origin": "ast",
+      "id": "gardencalendar_views_calendario_calendarview_calendargridview_calendargrid",
+      "community": 42,
+      "community_name": "ThemeMode",
+      "norm_label": ".calendargrid()"
+    },
+    {
+      "label": ".cellView()",
+      "file_type": "code",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L422",
+      "_origin": "ast",
+      "id": "gardencalendar_views_calendario_calendarview_calendargridview_cellview",
+      "community": 42,
+      "community_name": "ThemeMode",
+      "norm_label": ".cellview()"
+    },
+    {
       "label": ".dayAccessibilityLabel()",
       "file_type": "code",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L480",
+      "source_location": "L501",
       "_origin": "ast",
       "id": "gardencalendar_views_calendario_calendarview_calendargridview_dayaccessibilitylabel",
       "community": 42,
@@ -5825,7 +5858,7 @@
       "label": ".dateColor()",
       "file_type": "code",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L489",
+      "source_location": "L510",
       "_origin": "ast",
       "id": "gardencalendar_views_calendario_calendarview_calendargridview_datecolor",
       "community": 42,
@@ -5836,7 +5869,7 @@
       "label": ".toggleDoneLocally()",
       "file_type": "code",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L599",
+      "source_location": "L620",
       "_origin": "ast",
       "id": "gardencalendar_views_calendario_calendarview_calendargridview_toggledonelocally",
       "community": 42,
@@ -5847,7 +5880,7 @@
       "label": ".confirmAgendaReschedule()",
       "file_type": "code",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L605",
+      "source_location": "L626",
       "_origin": "ast",
       "id": "gardencalendar_views_calendario_calendarview_calendargridview_confirmagendareschedule",
       "community": 42,
@@ -5858,18 +5891,18 @@
       "label": ".agendaDateHeader()",
       "file_type": "code",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L631",
+      "source_location": "L652",
       "_origin": "ast",
       "id": "gardencalendar_views_calendario_calendarview_calendargridview_agendadateheader",
-      "community": 42,
-      "community_name": "ThemeMode",
+      "community": 3,
+      "community_name": "Community 3",
       "norm_label": ".agendadateheader()"
     },
     {
       "label": ".applyRainRescheduling()",
       "file_type": "code",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L659",
+      "source_location": "L680",
       "_origin": "ast",
       "id": "gardencalendar_views_calendario_calendarview_calendargridview_applyrainrescheduling",
       "community": 42,
@@ -5880,7 +5913,7 @@
       "label": ".loadAllActivities()",
       "file_type": "code",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L720",
+      "source_location": "L741",
       "_origin": "ast",
       "id": "gardencalendar_views_calendario_calendarview_calendargridview_loadallactivities",
       "community": 42,
@@ -5891,7 +5924,7 @@
       "label": ".loadFiltersData()",
       "file_type": "code",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L733",
+      "source_location": "L754",
       "_origin": "ast",
       "id": "gardencalendar_views_calendario_calendarview_calendargridview_loadfiltersdata",
       "community": 42,
@@ -5902,7 +5935,7 @@
       "label": ".loadMonth()",
       "file_type": "code",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L749",
+      "source_location": "L770",
       "_origin": "ast",
       "id": "gardencalendar_views_calendario_calendarview_calendargridview_loadmonth",
       "community": 42,
@@ -6213,8 +6246,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_views_components_camerapicker",
-      "community": 59,
-      "community_name": ".categoryChip",
+      "community": 15,
+      "community_name": "Add Plant View",
       "norm_label": "camerapicker.swift"
     },
     {
@@ -6400,8 +6433,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_views_components_plantemoji",
-      "community": 109,
-      "community_name": "PlantEmoji.swift",
+      "community": 65,
+      "community_name": "PiantaColtivata",
       "norm_label": "plantemoji.swift"
     },
     {
@@ -6411,8 +6444,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "gardencalendar_views_components_plantemoji_emojiforplant",
-      "community": 109,
-      "community_name": "PlantEmoji.swift",
+      "community": 65,
+      "community_name": "PiantaColtivata",
       "norm_label": "emojiforplant()"
     },
     {
@@ -6422,8 +6455,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_components_plantemoji_swift_string",
-      "community": 109,
-      "community_name": "PlantEmoji.swift",
+      "community": 65,
+      "community_name": "PiantaColtivata",
       "norm_label": "string"
     },
     {
@@ -6433,8 +6466,8 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "gardencalendar_views_components_plantemoji_planticonview",
-      "community": 109,
-      "community_name": "PlantEmoji.swift",
+      "community": 65,
+      "community_name": "PiantaColtivata",
       "norm_label": "planticonview"
     },
     {
@@ -6444,8 +6477,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_components_plantemoji_swift_cgfloat",
-      "community": 109,
-      "community_name": "PlantEmoji.swift",
+      "community": 65,
+      "community_name": "PiantaColtivata",
       "norm_label": "cgfloat"
     },
     {
@@ -6521,8 +6554,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_views_components_weathericon",
-      "community": 112,
-      "community_name": "WeatherIcon",
+      "community": 59,
+      "community_name": ".categoryChip",
       "norm_label": "weathericon.swift"
     },
     {
@@ -6532,8 +6565,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "gardencalendar_views_components_weathericon_weathericon",
-      "community": 112,
-      "community_name": "WeatherIcon",
+      "community": 59,
+      "community_name": ".categoryChip",
       "norm_label": "weathericon"
     },
     {
@@ -6543,8 +6576,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_components_weathericon_swift_int",
-      "community": 112,
-      "community_name": "WeatherIcon",
+      "community": 59,
+      "community_name": ".categoryChip",
       "norm_label": "int"
     },
     {
@@ -6554,8 +6587,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_components_weathericon_swift_cgfloat",
-      "community": 112,
-      "community_name": "WeatherIcon",
+      "community": 59,
+      "community_name": ".categoryChip",
       "norm_label": "cgfloat"
     },
     {
@@ -6565,8 +6598,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_components_weathericon_swift_string",
-      "community": 112,
-      "community_name": "WeatherIcon",
+      "community": 59,
+      "community_name": ".categoryChip",
       "norm_label": "string"
     },
     {
@@ -6687,8 +6720,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_views_journal_quickjournalview",
-      "community": 63,
-      "community_name": "Community 63",
+      "community": 59,
+      "community_name": ".categoryChip",
       "norm_label": "quickjournalview.swift"
     },
     {
@@ -7270,8 +7303,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_views_orto_wishlistview",
-      "community": 105,
-      "community_name": "WishlistView",
+      "community": 83,
+      "community_name": "CodingKeys",
       "norm_label": "wishlistview.swift"
     },
     {
@@ -7281,8 +7314,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "gardencalendar_views_orto_wishlistview_wishlistview",
-      "community": 105,
-      "community_name": "WishlistView",
+      "community": 83,
+      "community_name": "CodingKeys",
       "norm_label": "wishlistview"
     },
     {
@@ -7292,8 +7325,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_orto_wishlistview_swift_string",
-      "community": 105,
-      "community_name": "WishlistView",
+      "community": 83,
+      "community_name": "CodingKeys",
       "norm_label": "string"
     },
     {
@@ -7303,8 +7336,8 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "gardencalendar_views_orto_wishlistview_wishlistview_loadwishlist",
-      "community": 105,
-      "community_name": "WishlistView",
+      "community": 83,
+      "community_name": "CodingKeys",
       "norm_label": ".loadwishlist()"
     },
     {
@@ -7314,8 +7347,8 @@
       "source_location": "L65",
       "_origin": "ast",
       "id": "gardencalendar_views_orto_wishlistview_wishlistview_deleteitems",
-      "community": 105,
-      "community_name": "WishlistView",
+      "community": 83,
+      "community_name": "CodingKeys",
       "norm_label": ".deleteitems()"
     },
     {
@@ -7325,8 +7358,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_orto_wishlistview_swift_indexset",
-      "community": 105,
-      "community_name": "WishlistView",
+      "community": 83,
+      "community_name": "CodingKeys",
       "norm_label": "indexset"
     },
     {
@@ -7336,8 +7369,8 @@
       "source_location": "L79",
       "_origin": "ast",
       "id": "gardencalendar_views_orto_wishlistview_wishlistrow",
-      "community": 105,
-      "community_name": "WishlistView",
+      "community": 83,
+      "community_name": "CodingKeys",
       "norm_label": "wishlistrow"
     },
     {
@@ -7446,8 +7479,8 @@
       "source_location": "L320",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_aggiungipiantaview_aggiungipiantaview_savepianta",
-      "community": 65,
-      "community_name": "PiantaColtivata",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": ".savepianta()"
     },
     {
@@ -7655,8 +7688,8 @@
       "source_location": "L398",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_catalogoview_catalogoview_loaddata",
-      "community": 82,
-      "community_name": "MonthlyClimateNormals",
+      "community": 18,
+      "community_name": "Supabase Project Config",
       "norm_label": ".loaddata()"
     },
     {
@@ -7677,8 +7710,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificaintervallosheet",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 80,
+      "community_name": "ModificaIntervalloSheet",
       "norm_label": "modificaintervallosheet.swift"
     },
     {
@@ -7688,8 +7721,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificaintervallosheet_modificaintervallosheet",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 80,
+      "community_name": "ModificaIntervalloSheet",
       "norm_label": "modificaintervallosheet"
     },
     {
@@ -7699,8 +7732,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificaintervallosheet_swift_attivita",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 80,
+      "community_name": "ModificaIntervalloSheet",
       "norm_label": "attivita"
     },
     {
@@ -7710,8 +7743,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificaintervallosheet_swift_int",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 80,
+      "community_name": "ModificaIntervalloSheet",
       "norm_label": "int"
     },
     {
@@ -7721,8 +7754,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificaintervallosheet_swift_bool",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 80,
+      "community_name": "ModificaIntervalloSheet",
       "norm_label": "bool"
     },
     {
@@ -7732,8 +7765,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificaintervallosheet_modificaintervallosheet_init",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 80,
+      "community_name": "ModificaIntervalloSheet",
       "norm_label": ".init()"
     },
     {
@@ -7743,8 +7776,8 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificaintervallosheet_modificaintervallosheet_currentoffsetdays",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 80,
+      "community_name": "ModificaIntervalloSheet",
       "norm_label": ".currentoffsetdays()"
     },
     {
@@ -7754,8 +7787,8 @@
       "source_location": "L94",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificaintervallosheet_modificaintervallosheet_buildactivity",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 80,
+      "community_name": "ModificaIntervalloSheet",
       "norm_label": ".buildactivity()"
     },
     {
@@ -7765,8 +7798,8 @@
       "source_location": "L105",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificaintervallosheet_modificaintervallosheet_salva",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 80,
+      "community_name": "ModificaIntervalloSheet",
       "norm_label": ".salva()"
     },
     {
@@ -7776,8 +7809,8 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificaintervallosheet_modificaintervallosheet_ripristinadefault",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 80,
+      "community_name": "ModificaIntervalloSheet",
       "norm_label": ".ripristinadefault()"
     },
     {
@@ -7787,8 +7820,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificapiantasheet",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": "modificapiantasheet.swift"
     },
     {
@@ -7798,8 +7831,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificapiantasheet_modificapiantasheet",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": "modificapiantasheet"
     },
     {
@@ -7809,8 +7842,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificapiantasheet_swift_attivita",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": "attivita"
     },
     {
@@ -7820,8 +7853,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificapiantasheet_swift_string",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": "string"
     },
     {
@@ -7831,8 +7864,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificapiantasheet_swift_int",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": "int"
     },
     {
@@ -7842,8 +7875,8 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificapiantasheet_modificapiantasheet_init",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": ".init()"
     },
     {
@@ -7853,8 +7886,8 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_modificapiantasheet_modificapiantasheet_salva",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": ".salva()"
     },
     {
@@ -7875,8 +7908,8 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_nuovaattivitasheet_nuovaattivitasheet",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": "nuovaattivitasheet"
     },
     {
@@ -7886,8 +7919,8 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "gardencalendar_views_piante_nuovaattivitasheet_nuovaattivitasheet_aggiungi",
-      "community": 7,
-      "community_name": "Community 7",
+      "community": 2,
+      "community_name": "Day Detail & Activity",
       "norm_label": ".aggiungi()"
     },
     {
@@ -8590,8 +8623,8 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "gardencalendarwidget.swift"
     },
     {
@@ -8601,8 +8634,8 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_activitiesentry",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "activitiesentry"
     },
     {
@@ -8612,8 +8645,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "timelineentry",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "timelineentry"
     },
     {
@@ -8623,8 +8656,8 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_activitiesprovider",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "activitiesprovider"
     },
     {
@@ -8634,8 +8667,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "timelineprovider",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "timelineprovider"
     },
     {
@@ -8645,8 +8678,8 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_activitiesprovider_placeholder",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": ".placeholder()"
     },
     {
@@ -8656,8 +8689,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_swift_context",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "context"
     },
     {
@@ -8667,8 +8700,8 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_activitiesprovider_getsnapshot",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": ".getsnapshot()"
     },
     {
@@ -8678,8 +8711,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_swift_void",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "void"
     },
     {
@@ -8689,8 +8722,8 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_activitiesprovider_gettimeline",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": ".gettimeline()"
     },
     {
@@ -8700,8 +8733,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "timeline",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "timeline"
     },
     {
@@ -8711,8 +8744,8 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_activitiesprovider_todayactivities",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": ".todayactivities()"
     },
     {
@@ -8722,8 +8755,8 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_gardencalendarwidgetview",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "gardencalendarwidgetview"
     },
     {
@@ -8733,8 +8766,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_swift_int",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "int"
     },
     {
@@ -8744,8 +8777,8 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_gardencalendarwidgetview_color",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": ".color()"
     },
     {
@@ -8755,8 +8788,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_swift_string",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "string"
     },
     {
@@ -8766,8 +8799,8 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_gardencalendarwidget",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "gardencalendarwidget"
     },
     {
@@ -8777,8 +8810,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "widget",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "widget"
     },
     {
@@ -8788,8 +8821,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "widgetconfiguration",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "widgetconfiguration"
     },
     {
@@ -8799,8 +8832,8 @@
       "source_location": "L125",
       "_origin": "ast",
       "id": "gardencalendarwidget_gardencalendarwidget_gardencalendarwidgetbundle",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "gardencalendarwidgetbundle"
     },
     {
@@ -8810,8 +8843,8 @@
       "source_location": "",
       "_origin": "ast",
       "id": "widgetbundle",
-      "community": 45,
-      "community_name": "PlantCatalogService",
+      "community": 67,
+      "community_name": "GardenCalendarWidget.swift",
       "norm_label": "widgetbundle"
     },
     {
@@ -15434,7 +15467,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L572",
+      "source_location": "L593",
       "weight": 1.0,
       "_origin": "ast",
       "context": "field",
@@ -15446,7 +15479,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L631",
+      "source_location": "L652",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -15458,7 +15491,19 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L403",
+      "source_location": "L399",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview_calendargrid",
+      "target": "view",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L422",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -24434,7 +24479,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L707",
+      "source_location": "L728",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_applyrainrescheduling",
@@ -24446,7 +24491,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L737",
+      "source_location": "L758",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_loadfiltersdata",
@@ -24458,7 +24503,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L755",
+      "source_location": "L776",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_loadmonth",
@@ -24494,7 +24539,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L739",
+      "source_location": "L760",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_loadfiltersdata",
@@ -24506,7 +24551,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L759",
+      "source_location": "L780",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_loadmonth",
@@ -24554,7 +24599,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L707",
+      "source_location": "L728",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_applyrainrescheduling",
@@ -24566,7 +24611,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L752",
+      "source_location": "L773",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_loadmonth",
@@ -24927,7 +24972,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L773",
+      "source_location": "L794",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_loadmonth",
@@ -25622,7 +25667,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L673",
+      "source_location": "L694",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_applyrainrescheduling",
@@ -25990,7 +26035,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L672",
+      "source_location": "L693",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_applyrainrescheduling",
@@ -26214,7 +26259,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L680",
+      "source_location": "L701",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_applyrainrescheduling",
@@ -26456,7 +26501,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L631",
+      "source_location": "L652",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -26468,7 +26513,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L489",
+      "source_location": "L510",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -26480,7 +26525,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L480",
+      "source_location": "L501",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -28615,7 +28660,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L611",
+      "source_location": "L632",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_confirmagendareschedule",
@@ -28627,7 +28672,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.8,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L601",
+      "source_location": "L622",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_toggledonelocally",
@@ -28898,7 +28943,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L774",
+      "source_location": "L795",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_loadmonth",
@@ -29069,9 +29114,21 @@
     },
     {
       "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L414",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview_calendargrid",
+      "target": "gardencalendar_theme_apptheme_color"
+    },
+    {
+      "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L489",
+      "source_location": "L510",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
@@ -29446,7 +29503,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L631",
+      "source_location": "L652",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview",
@@ -29457,7 +29514,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L659",
+      "source_location": "L680",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview",
@@ -29468,7 +29525,18 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L403",
+      "source_location": "L399",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview",
+      "target": "gardencalendar_views_calendario_calendarview_calendargridview_calendargrid",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L422",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview",
@@ -29479,7 +29547,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L605",
+      "source_location": "L626",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview",
@@ -29490,7 +29558,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L489",
+      "source_location": "L510",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview",
@@ -29501,7 +29569,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L480",
+      "source_location": "L501",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview",
@@ -29523,7 +29591,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L720",
+      "source_location": "L741",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview",
@@ -29534,7 +29602,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L733",
+      "source_location": "L754",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview",
@@ -29545,7 +29613,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L749",
+      "source_location": "L770",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview",
@@ -29567,7 +29635,18 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L599",
+      "source_location": "L340",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview",
+      "target": "gardencalendar_views_calendario_calendarview_calendargridview_rowheight",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L620",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview",
@@ -29614,7 +29693,19 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L652",
+      "source_location": "L331",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview",
+      "target": "gardencalendar_views_calendario_calendarview_swift_int",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L673",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
@@ -29650,7 +29741,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L403",
+      "source_location": "L422",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -29663,7 +29754,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L611",
+      "source_location": "L632",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_confirmagendareschedule",
@@ -29674,7 +29765,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L480",
+      "source_location": "L501",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -29686,7 +29777,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L599",
+      "source_location": "L620",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -29698,7 +29789,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L403",
+      "source_location": "L422",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -29710,7 +29801,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L480",
+      "source_location": "L501",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -29745,7 +29836,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L480",
+      "source_location": "L501",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
@@ -29800,11 +29891,83 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L422",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview_cellview",
+      "target": "gardencalendar_views_calendario_calendarview_swift_int",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L501",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview_dayaccessibilitylabel",
+      "target": "gardencalendar_views_calendario_calendarview_swift_int",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L340",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview_rowheight",
+      "target": "gardencalendar_views_calendario_calendarview_swift_cgfloat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L399",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview_calendargrid",
+      "target": "gardencalendar_views_calendario_calendarview_swift_cgfloat",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L422",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview_cellview",
+      "target": "gardencalendar_views_calendario_calendarview_swift_cgfloat",
+      "confidence_score": 1.0
+    },
+    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L473",
+      "source_location": "L412",
+      "weight": 1.0,
+      "_origin": "ast",
+      "source": "gardencalendar_views_calendario_calendarview_calendargridview_calendargrid",
+      "target": "gardencalendar_views_calendario_calendarview_calendargridview_cellview",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
+      "source_location": "L494",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_cellview",
@@ -29816,7 +29979,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L476",
+      "source_location": "L497",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_cellview",
@@ -29824,35 +29987,11 @@
       "confidence_score": 1.0
     },
     {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L403",
-      "weight": 1.0,
-      "context": "parameter_type",
-      "_origin": "ast",
-      "source": "gardencalendar_views_calendario_calendarview_calendargridview_cellview",
-      "target": "gardencalendar_views_calendario_calendarview_swift_int",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L480",
-      "weight": 1.0,
-      "context": "parameter_type",
-      "_origin": "ast",
-      "source": "gardencalendar_views_calendario_calendarview_calendargridview_dayaccessibilitylabel",
-      "target": "gardencalendar_views_calendario_calendarview_swift_int",
-      "confidence_score": 1.0
-    },
-    {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L768",
+      "source_location": "L789",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_loadmonth",
@@ -29864,7 +30003,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L722",
+      "source_location": "L743",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_loadallactivities",
@@ -29876,7 +30015,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "GardenCalendar/Views/Calendario/CalendarView.swift",
-      "source_location": "L751",
+      "source_location": "L772",
       "weight": 1.0,
       "_origin": "ast",
       "source": "gardencalendar_views_calendario_calendarview_calendargridview_loadmonth",
@@ -37360,5 +37499,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "f9f2c7a561bd678ab473154d764bd74a45921944"
+  "built_at_commit": "f1c9505c044cc7a8ad8e7ea1d9af135be2708702"
 }
