@@ -42,11 +42,6 @@ struct ContentView: View {
                 .tabItem {
                     Label(lang.tabs.plants, systemImage: "book")
                 }
-
-            SettingsView()
-                .tabItem {
-                    Label(lang.tabs.settings, systemImage: "gearshape")
-                }
         }
         .tint(AppTheme.primaryGreen)
     }

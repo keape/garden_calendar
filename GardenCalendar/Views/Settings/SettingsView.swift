@@ -7,6 +7,7 @@ struct SettingsView: View {
     @Environment(AuthManager.self) private var authManager
     @Environment(LanguageManager.self) private var lang
     @Environment(ThemeManager.self) private var themeManager
+    @Environment(\.dismiss) private var dismiss
 
     // Profilo
     @State private var email = ""
@@ -236,6 +237,11 @@ struct SettingsView: View {
             .scrollContentBackground(.hidden)
             .background(AppTheme.backgroundCream)
             .navigationTitle(lang.settings.navTitle)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(lang.common.done) { dismiss() }
+                }
+            }
             .alert(lang.settings.logoutConfirmTitle, isPresented: $showLogoutConfirm) {
                 Button(lang.settings.logoutButton, role: .destructive) {
                     Task { await authManager.signOut() }

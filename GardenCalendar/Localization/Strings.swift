@@ -25,7 +25,7 @@ enum AppLanguage: String, CaseIterable {
 
 struct Strings {
     struct Common {
-        let cancel, save, confirm, delete, edit, add, error, ok, next, retry, loading: String
+        let cancel, save, confirm, delete, edit, add, error, ok, next, retry, loading, done: String
     }
 
     struct Auth {
@@ -346,6 +346,13 @@ struct Strings {
         let analyzing: String
         let resultTitle: String
         let errorMissingPlantOrPhoto: String
+        let step1Title: String
+        let step2Title: String
+        let step3Title: String
+        let step4Title: String
+        let selectConcime: String
+        let noConcimeOption: String
+        let noConcimiConfigured: String
     }
 
     struct ConcimiStrings {
@@ -386,7 +393,7 @@ extension Strings {
             cancel: "Annulla", save: "Salva", confirm: "Conferma",
             delete: "Elimina", edit: "Modifica", add: "Aggiungi",
             error: "Errore", ok: "OK", next: "Avanti", retry: "Riprova",
-            loading: "Caricamento…"
+            loading: "Caricamento…", done: "Fine"
         ),
         auth: Auth(
             appSubtitle: "Il tuo diario di giardinaggio intelligente",
@@ -681,7 +688,14 @@ extension Strings {
             analyzeButton: "Analizza",
             analyzing: "Analisi in corso…",
             resultTitle: "Diagnosi",
-            errorMissingPlantOrPhoto: "Seleziona una pianta e una foto prima di analizzare"
+            errorMissingPlantOrPhoto: "Seleziona una pianta e una foto prima di analizzare",
+            step1Title: "1. Seleziona la pianta",
+            step2Title: "2. Seleziona il concime usato",
+            step3Title: "3. Scatta o scegli una foto",
+            step4Title: "4. Avvia l'analisi",
+            selectConcime: "Concime",
+            noConcimeOption: "Nessun concime usato",
+            noConcimiConfigured: "Nessun concime configurato. Aggiungilo in Impostazioni > Concimi."
         ),
         magazine: MagazineStrings(
             navTitle: "Magazine",
@@ -722,7 +736,7 @@ extension Strings {
             cancel: "Cancel", save: "Save", confirm: "Confirm",
             delete: "Delete", edit: "Edit", add: "Add",
             error: "Error", ok: "OK", next: "Next", retry: "Retry",
-            loading: "Loading…"
+            loading: "Loading…", done: "Done"
         ),
         auth: Auth(
             appSubtitle: "Your smart gardening journal",
@@ -1017,7 +1031,14 @@ extension Strings {
             analyzeButton: "Analyze",
             analyzing: "Analyzing…",
             resultTitle: "Diagnosis",
-            errorMissingPlantOrPhoto: "Select a plant and a photo before analyzing"
+            errorMissingPlantOrPhoto: "Select a plant and a photo before analyzing",
+            step1Title: "1. Select the plant",
+            step2Title: "2. Select the fertilizer used",
+            step3Title: "3. Take or choose a photo",
+            step4Title: "4. Start the analysis",
+            selectConcime: "Fertilizer",
+            noConcimeOption: "No fertilizer used",
+            noConcimiConfigured: "No fertilizer configured. Add one in Settings > Fertilizers."
         ),
         magazine: MagazineStrings(
             navTitle: "Magazine",

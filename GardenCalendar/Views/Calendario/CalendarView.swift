@@ -8,6 +8,7 @@ struct CalendarGridView: View {
     @State private var currentMonth = Date()
     @State private var selectedDate: Date?
     @State private var showDayDetail = false
+    @State private var showSettings = false
     @State private var activities: [Attivita] = []
     @State private var isLoading = true
     @State private var viewMode: ViewMode = .calendar
@@ -34,6 +35,7 @@ struct CalendarGridView: View {
     @State private var reschedulingActivity: Attivita?
     @State private var showReschedulePicker = false
     @State private var rescheduleDate = Date()
+    @State private var agendaScrollProxy: ScrollViewProxy?
 
     private let calendar = Calendar.current
     private var weekDays: [String] { lang.calendar.weekDays }
@@ -83,6 +85,11 @@ struct CalendarGridView: View {
     private var activitiesByDay: [String: [Attivita]] {
         let f = ISO8601DateFormatter(); f.formatOptions = [.withFullDate]
         return Dictionary(grouping: filteredActivities) { f.string(from: $0.data) }
+    }
+
+    private var agendaSortedDates: [Date] {
+        let grouped = Dictionary(grouping: filteredActivities) { calendar.startOfDay(for: $0.data) }
+        return grouped.keys.sorted()
     }
 
     // MARK: - Body
@@ -156,10 +163,26 @@ struct CalendarGridView: View {
                             currentMonth = Date()
                             selectedDate = Date()
                         }
+                        if viewMode == .agenda, let proxy = agendaScrollProxy {
+                            let today = calendar.startOfDay(for: Date())
+                            let dates = agendaSortedDates
+                            if let target = dates.first(where: { $0 >= today }) ?? dates.last {
+                                withAnimation { proxy.scrollTo(target, anchor: .top) }
+                            }
+                        }
                     }
                     .font(.dmSans(14, weight: .semibold))
                     .foregroundStyle(AppTheme.primaryGreen)
-                    .disabled(calendar.isDate(currentMonth, equalTo: Date(), toGranularity: .month))
+                    .disabled(viewMode == .calendar && calendar.isDate(currentMonth, equalTo: Date(), toGranularity: .month))
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .foregroundStyle(AppTheme.primaryGreen)
+                    .accessibilityLabel(lang.tabs.settings)
                 }
             }
             .navigationDestination(isPresented: $showDayDetail) {
@@ -185,6 +208,9 @@ struct CalendarGridView: View {
         .onChange(of: viewMode) { _, mode in Task { mode == .agenda ? await loadAllActivities() : await loadMonth() } }
         .onChange(of: showDayDetail) { _, isShowing in
             if !isShowing { Task { await loadMonth() } }
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
         }
         .sheet(isPresented: $showReschedulePicker) {
             agendaRescheduleSheet
@@ -562,7 +588,7 @@ struct CalendarGridView: View {
             .sorted { $0.data < $1.data }
 
         let grouped = Dictionary(grouping: upcoming) { calendar.startOfDay(for: $0.data) }
-        let sortedDates = grouped.keys.sorted()
+        let sortedDates = agendaSortedDates
 
         return Group {
             if upcoming.isEmpty {
@@ -577,31 +603,35 @@ struct CalendarGridView: View {
                     Spacer()
                 }
             } else {
-                List {
-                    ForEach(sortedDates, id: \.self) { date in
-                        Section(header: agendaDateHeader(date)) {
-                            ForEach(grouped[date] ?? []) { activity in
-                                DayActivityRow(
-                                    activity: activity,
-                                    piantaNome: piante.first(where: { $0.id == activity.piantaId })?.nomePersonalizzato,
-                                    onToggle: { toggleDoneLocally(activity.id) },
-                                    onError: { loadError = lang.calendar.loadErrorMsg }
-                                )
-                                .swipeActions(edge: .trailing) {
-                                    Button {
-                                        reschedulingActivity = activity
-                                        rescheduleDate = activity.data
-                                        showReschedulePicker = true
-                                    } label: {
-                                        Label(lang.dayDetail.rescheduleTitle, systemImage: "calendar")
+                ScrollViewReader { proxy in
+                    List {
+                        ForEach(sortedDates, id: \.self) { date in
+                            Section(header: agendaDateHeader(date)) {
+                                ForEach(grouped[date] ?? []) { activity in
+                                    DayActivityRow(
+                                        activity: activity,
+                                        piantaNome: piante.first(where: { $0.id == activity.piantaId })?.nomePersonalizzato,
+                                        onToggle: { toggleDoneLocally(activity.id) },
+                                        onError: { loadError = lang.calendar.loadErrorMsg }
+                                    )
+                                    .swipeActions(edge: .trailing) {
+                                        Button {
+                                            reschedulingActivity = activity
+                                            rescheduleDate = activity.data
+                                            showReschedulePicker = true
+                                        } label: {
+                                            Label(lang.dayDetail.rescheduleTitle, systemImage: "calendar")
+                                        }
+                                        .tint(.blue)
                                     }
-                                    .tint(.blue)
                                 }
                             }
+                            .id(date)
                         }
                     }
+                    .listStyle(.plain)
+                    .onAppear { agendaScrollProxy = proxy }
                 }
-                .listStyle(.plain)
             }
         }
     }

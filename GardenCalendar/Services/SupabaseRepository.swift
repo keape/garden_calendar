@@ -580,10 +580,14 @@ final class SupabaseRepository {
     struct DiagnoseRequest: Encodable {
         let piantaId: UUID
         let imageBase64: String
+        let concimeId: UUID?
+        let language: String
 
         enum CodingKeys: String, CodingKey {
             case piantaId = "pianta_id"
             case imageBase64 = "image_base64"
+            case concimeId = "concime_id"
+            case language
         }
     }
 
@@ -591,8 +595,8 @@ final class SupabaseRepository {
         let diagnosis: String
     }
 
-    func diagnosePlant(piantaId: UUID, imageBase64: String) async throws -> DiagnoseResponse {
-        let request = DiagnoseRequest(piantaId: piantaId, imageBase64: imageBase64)
+    func diagnosePlant(piantaId: UUID, imageBase64: String, concimeId: UUID? = nil, language: String) async throws -> DiagnoseResponse {
+        let request = DiagnoseRequest(piantaId: piantaId, imageBase64: imageBase64, concimeId: concimeId, language: language)
         return try await client.functions.invoke(
             "diagnose-plant",
             options: FunctionInvokeOptions(body: request)

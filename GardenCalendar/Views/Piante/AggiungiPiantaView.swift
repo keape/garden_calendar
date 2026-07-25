@@ -295,7 +295,7 @@ struct AggiungiPiantaView: View {
     }
 
     private func addFromKnowledge(_ knowledge: PlantKnowledge) {
-        categoria = .raccolto
+        categoria = knowledge.tipo == .appartamento ? .ornamentale : .raccolto
         customName = knowledge.specieNome
         customGrowthDays = knowledge.growthDays
         customFotoUrl = knowledge.imageUrl
@@ -344,6 +344,17 @@ struct AggiungiPiantaView: View {
 
         Task {
             do {
+                // Se il nome digitato manualmente coincide con una voce del catalogo,
+                // recupera la sua foto invece di lasciare fotoUrl nullo.
+                var fotoUrl = customFotoUrl
+                if fotoUrl == nil {
+                    if let match = try? await repository.searchCatalogo(query: nome).first(where: {
+                        $0.specieNome.caseInsensitiveCompare(nome) == .orderedSame
+                    }) {
+                        fotoUrl = match.imageUrl
+                    }
+                }
+
                 let nuovaPianta = try await repository.createPianta(pianta: PiantaColtivata.Create(
                     ortoId: ortoId,
                     specieId: nil,
@@ -352,7 +363,7 @@ struct AggiungiPiantaView: View {
                     growthDays: effectiveGrowthDays,
                     tipo: categoria,
                     note: nil,
-                    fotoUrl: customFotoUrl
+                    fotoUrl: fotoUrl
                 ))
 
                 if !activitiesToSchedule.isEmpty {

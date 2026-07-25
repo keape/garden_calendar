@@ -8,6 +8,8 @@ struct DiagnosiView: View {
 
     @State private var piante: [PiantaColtivata] = []
     @State private var selectedPianta: PiantaColtivata?
+    @State private var concimi: [Concime] = []
+    @State private var selectedConcime: Concime?
     @State private var selectedImage: UIImage?
     @State private var photoItem: PhotosPickerItem?
     @State private var showCamera = false
@@ -20,6 +22,8 @@ struct DiagnosiView: View {
             ScrollView {
                 VStack(spacing: 20) {
                     plantPicker
+
+                    concimePicker
 
                     photoSection
 
@@ -40,6 +44,10 @@ struct DiagnosiView: View {
             .navigationTitle(lang.diagnosis.navTitle)
             .navigationBarTitleDisplayMode(.large)
             .task { await loadPiante() }
+            .onChange(of: selectedPianta) { _, newPianta in
+                selectedConcime = nil
+                Task { await loadConcimi(for: newPianta) }
+            }
             .sheet(isPresented: $showCamera) {
                 CameraPicker { image in
                     selectedImage = image
@@ -65,9 +73,9 @@ struct DiagnosiView: View {
 
     private var plantPicker: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(lang.diagnosis.selectPlant)
-                .font(.dmSans(15, weight: .medium))
-                .foregroundStyle(AppTheme.textSecondary)
+            Text(lang.diagnosis.step1Title)
+                .font(.dmSans(15, weight: .semibold))
+                .foregroundStyle(AppTheme.textPrimary)
 
             if piante.isEmpty {
                 Text(lang.diagnosis.noPlants)
@@ -90,8 +98,43 @@ struct DiagnosiView: View {
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
+    private var concimePicker: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(lang.diagnosis.step2Title)
+                .font(.dmSans(15, weight: .semibold))
+                .foregroundStyle(AppTheme.textPrimary)
+
+            if selectedPianta == nil {
+                Text(lang.diagnosis.selectPlant)
+                    .font(.dmSans(15))
+                    .foregroundStyle(AppTheme.textSecondary)
+            } else if concimi.isEmpty {
+                Text(lang.diagnosis.noConcimiConfigured)
+                    .font(.dmSans(15))
+                    .foregroundStyle(AppTheme.textSecondary)
+            } else {
+                Picker(lang.diagnosis.selectConcime, selection: $selectedConcime) {
+                    Text(lang.diagnosis.noConcimeOption).tag(Concime?.none)
+                    ForEach(concimi) { concime in
+                        Text(concime.nome).tag(Concime?.some(concime))
+                    }
+                }
+                .pickerStyle(.menu)
+                .tint(AppTheme.primaryGreen)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(AppTheme.cardBackground)
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+
     private var photoSection: some View {
-        VStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(lang.diagnosis.step3Title)
+                .font(.dmSans(15, weight: .semibold))
+                .foregroundStyle(AppTheme.textPrimary)
+
             if let selectedImage {
                 Image(uiImage: selectedImage)
                     .resizable()
@@ -120,15 +163,22 @@ struct DiagnosiView: View {
     }
 
     private var analyzeButton: some View {
-        Button {
-            Task { await analyze() }
-        } label: {
-            Text(lang.diagnosis.analyzeButton)
-                .frame(maxWidth: .infinity)
+        VStack(alignment: .leading, spacing: 8) {
+            Text(lang.diagnosis.step4Title)
+                .font(.dmSans(15, weight: .semibold))
+                .foregroundStyle(AppTheme.textPrimary)
+
+            Button {
+                Task { await analyze() }
+            } label: {
+                Text(lang.diagnosis.analyzeButton)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(AppTheme.ctaDarkGreen)
+            .disabled(selectedPianta == nil || selectedImage == nil || isLoading)
         }
-        .buttonStyle(.borderedProminent)
-        .tint(AppTheme.ctaDarkGreen)
-        .disabled(selectedPianta == nil || selectedImage == nil || isLoading)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func resultCard(_ text: String) -> some View {
@@ -157,6 +207,18 @@ struct DiagnosiView: View {
         }
     }
 
+    private func loadConcimi(for pianta: PiantaColtivata?) async {
+        guard let pianta else {
+            concimi = []
+            return
+        }
+        do {
+            concimi = try await repository.fetchConcimi(ortoId: pianta.ortoId)
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
     private func loadPickedPhoto(_ item: PhotosPickerItem) async {
         do {
             guard let data = try await item.loadTransferable(type: Data.self),
@@ -172,7 +234,7 @@ struct DiagnosiView: View {
             errorMessage = lang.diagnosis.errorMissingPlantOrPhoto
             return
         }
-        guard let jpeg = image.jpegData(compressionQuality: 0.6) else { return }
+        guard let jpeg = image.resized(maxDimension: 1024).jpegData(compressionQuality: 0.6) else { return }
 
         isLoading = true
         diagnosis = nil
@@ -180,10 +242,21 @@ struct DiagnosiView: View {
 
         do {
             let base64 = "data:image/jpeg;base64,\(jpeg.base64EncodedString())"
-            let response = try await repository.diagnosePlant(piantaId: pianta.id, imageBase64: base64)
+            let response = try await repository.diagnosePlant(piantaId: pianta.id, imageBase64: base64, concimeId: selectedConcime?.id, language: lang.language.rawValue)
             diagnosis = response.diagnosis
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+}
+
+private extension UIImage {
+    func resized(maxDimension: CGFloat) -> UIImage {
+        let largestSide = max(size.width, size.height)
+        guard largestSide > maxDimension else { return self }
+        let scale = maxDimension / largestSide
+        let newSize = CGSize(width: size.width * scale, height: size.height * scale)
+        let renderer = UIGraphicsImageRenderer(size: newSize)
+        return renderer.image { _ in draw(in: CGRect(origin: .zero, size: newSize)) }
     }
 }

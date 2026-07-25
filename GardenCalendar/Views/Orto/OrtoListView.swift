@@ -7,6 +7,7 @@ struct OrtoListView: View {
     @Environment(LanguageManager.self) private var lang
 
     @State private var orti: [Orto] = []
+    @State private var fotoPerOrto: [UUID: [String]] = [:]
     @State private var showNewOrto = false
     @State private var showWishlist = false
     @State private var newNome = ""
@@ -27,10 +28,10 @@ struct OrtoListView: View {
                     emptyState
                 } else {
                     ScrollView {
-                        LazyVStack(spacing: 10) {
+                        LazyVStack(spacing: 14) {
                             ForEach(orti) { orto in
                                 NavigationLink(value: orto) {
-                                    OrtoCardRow(orto: orto)
+                                    OrtoCardRow(orto: orto, foto: fotoPerOrto[orto.id] ?? [])
                                 }
                                 .buttonStyle(.plain)
                                 .contextMenu {
@@ -189,6 +190,9 @@ struct OrtoListView: View {
         guard let userId = authManager.user?.id else { return }
         do {
             orti = try await repository.fetchOrti(userId: userId)
+            let piante = try await repository.fetchAllPiante(userId: userId)
+            fotoPerOrto = Dictionary(grouping: piante.filter { $0.fotoUrl != nil }, by: \.ortoId)
+                .mapValues { $0.compactMap(\.fotoUrl) }
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -271,54 +275,115 @@ struct OrtoListView: View {
 
 struct OrtoCardRow: View {
     let orto: Orto
+    let foto: [String]
 
     var body: some View {
-        HStack(spacing: 14) {
-            ZStack {
-                if let fotoUrl = orto.fotoUrl, let url = URL(string: fotoUrl) {
-                    AsyncImage(url: url) { image in
-                        image
-                            .resizable()
-                            .scaledToFill()
-                    } placeholder: {
-                        Circle()
-                            .fill(AppTheme.primaryGreen.opacity(0.12))
+        ZStack(alignment: .bottomLeading) {
+            if foto.isEmpty {
+                Rectangle()
+                    .fill(AppTheme.primaryGreen.opacity(0.12))
+                    .overlay {
+                        Image(systemName: "tree.fill")
+                            .font(.system(size: 40))
+                            .foregroundStyle(AppTheme.primaryGreen)
                     }
-                    .frame(width: 44, height: 44)
-                    .clipShape(Circle())
-                } else {
-                    Circle()
-                        .fill(AppTheme.primaryGreen.opacity(0.12))
-                        .frame(width: 44, height: 44)
-                    Image(systemName: "tree.fill")
-                        .font(.system(size: 20))
-                        .foregroundStyle(AppTheme.primaryGreen)
-                }
+            } else {
+                MosaicView(urls: foto)
             }
+
+            LinearGradient(
+                colors: [.clear, .black.opacity(0.55)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .frame(height: 70)
+            .frame(maxWidth: .infinity, alignment: .bottom)
+            .frame(maxHeight: .infinity, alignment: .bottom)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(orto.nome)
-                    .font(.dmSans(15, weight: .semibold))
-                    .foregroundStyle(AppTheme.textPrimary)
+                    .font(.dmSans(17, weight: .semibold))
+                    .foregroundStyle(.white)
 
                 if let luogo = orto.luogo, !luogo.isEmpty {
                     Label(luogo, systemImage: "mappin")
                         .font(.dmSans(12))
-                        .foregroundStyle(AppTheme.textSecondary)
+                        .foregroundStyle(.white.opacity(0.85))
                 }
             }
-
-            Spacer()
-
-            Image(systemName: "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(AppTheme.textSecondary.opacity(0.5))
+            .padding(14)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .background(AppTheme.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
-        .shadow(color: .black.opacity(0.04), radius: 4, y: 1)
+        .frame(height: 180)
+        .frame(maxWidth: .infinity)
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
+    }
+}
+
+private extension Array {
+    func chunked(into size: Int) -> [[Element]] {
+        guard size > 0 else { return [self] }
+        return stride(from: 0, to: count, by: size).map {
+            Array(self[$0..<Swift.min($0 + size, count)])
+        }
+    }
+}
+
+// MARK: - Mosaico foto piante
+
+private struct MosaicView: View {
+    let urls: [String]
+
+    private static let maxTiles = 9
+
+    private var capped: [String] { Array(urls.prefix(Self.maxTiles)) }
+    private var overflow: Int { max(0, urls.count - Self.maxTiles) }
+
+    /// Numero di colonne che tiene il mosaico il più possibile quadrato per il numero di tasselli presenti.
+    private var columns: Int {
+        let n = capped.count
+        if n <= 1 { return 1 }
+        return Int(ceil(sqrt(Double(n))))
+    }
+
+    private var rows: [[String]] {
+        capped.chunked(into: columns)
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            VStack(spacing: 2) {
+                ForEach(Array(rows.enumerated()), id: \.offset) { rowIndex, rowUrls in
+                    HStack(spacing: 2) {
+                        ForEach(Array(rowUrls.enumerated()), id: \.offset) { colIndex, url in
+                            let isLastTile = rowIndex == rows.count - 1 && colIndex == rowUrls.count - 1
+                            tile(url, width: geo.size.width / CGFloat(rowUrls.count), height: geo.size.height / CGFloat(rows.count))
+                                .overlay {
+                                    if isLastTile && overflow > 0 {
+                                        Color.black.opacity(0.4)
+                                        Text("+\(overflow)")
+                                            .font(.dmSans(16, weight: .bold))
+                                            .foregroundStyle(.white)
+                                    }
+                                }
+                        }
+                    }
+                }
+            }
+        }
+        .clipped()
+    }
+
+    private func tile(_ urlString: String, width: CGFloat, height: CGFloat) -> some View {
+        AsyncImage(url: URL(string: urlString)) { image in
+            image
+                .resizable()
+                .scaledToFill()
+        } placeholder: {
+            AppTheme.primaryGreen.opacity(0.12)
+        }
+        .frame(width: width, height: height)
+        .clipped()
     }
 }
 
