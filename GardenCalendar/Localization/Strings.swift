@@ -353,6 +353,7 @@ struct Strings {
         let selectConcime: String
         let noConcimeOption: String
         let noConcimiConfigured: String
+        let selectPlantFirst: String
     }
 
     struct ConcimiStrings {
@@ -695,7 +696,8 @@ extension Strings {
             step4Title: "4. Avvia l'analisi",
             selectConcime: "Concime",
             noConcimeOption: "Nessun concime usato",
-            noConcimiConfigured: "Nessun concime configurato. Aggiungilo in Impostazioni > Concimi."
+            noConcimiConfigured: "Nessun concime configurato. Aggiungilo in Impostazioni > Concimi.",
+            selectPlantFirst: "Seleziona prima una pianta"
         ),
         magazine: MagazineStrings(
             navTitle: "Magazine",
@@ -1038,7 +1040,8 @@ extension Strings {
             step4Title: "4. Start the analysis",
             selectConcime: "Fertilizer",
             noConcimeOption: "No fertilizer used",
-            noConcimiConfigured: "No fertilizer configured. Add one in Settings > Fertilizers."
+            noConcimiConfigured: "No fertilizer configured. Add one in Settings > Fertilizers.",
+            selectPlantFirst: "Select a plant first"
         ),
         magazine: MagazineStrings(
             navTitle: "Magazine",

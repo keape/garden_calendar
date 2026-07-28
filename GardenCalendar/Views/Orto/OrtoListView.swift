@@ -10,6 +10,7 @@ struct OrtoListView: View {
     @State private var fotoPerOrto: [UUID: [String]] = [:]
     @State private var showNewOrto = false
     @State private var showWishlist = false
+    @State private var showSettings = false
     @State private var newNome = ""
     @State private var newLuogo = ""
     @State private var newInterno = false
@@ -62,6 +63,14 @@ struct OrtoListView: View {
                         Image(systemName: "plus")
                     }
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel(lang.tabs.settings)
+                }
             }
             .navigationDestination(for: Orto.self) { orto in
                 OrtoDetailView(orto: orto)
@@ -71,6 +80,9 @@ struct OrtoListView: View {
             }
             .sheet(isPresented: $showNewOrto) {
                 newOrtoSheet
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
             }
             .alert(lang.garden.deleteTitle, isPresented: $showDeleteConfirm, presenting: ortoToDelete) { orto in
                 Button(lang.garden.deleteButton, role: .destructive) {

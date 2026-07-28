@@ -1,5 +1,6 @@
 import SwiftUI
 import PhotosUI
+import Functions
 
 struct DiagnosiView: View {
     @Environment(SupabaseRepository.self) private var repository
@@ -13,6 +14,7 @@ struct DiagnosiView: View {
     @State private var selectedImage: UIImage?
     @State private var photoItem: PhotosPickerItem?
     @State private var showCamera = false
+    @State private var showSettings = false
     @State private var isLoading = false
     @State private var diagnosis: String?
     @State private var errorMessage: String?
@@ -43,6 +45,19 @@ struct DiagnosiView: View {
             .background(AppTheme.backgroundCream)
             .navigationTitle(lang.diagnosis.navTitle)
             .navigationBarTitleDisplayMode(.large)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel(lang.tabs.settings)
+                }
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
+            }
             .task { await loadPiante() }
             .onChange(of: selectedPianta) { _, newPianta in
                 selectedConcime = nil
@@ -105,7 +120,7 @@ struct DiagnosiView: View {
                 .foregroundStyle(AppTheme.textPrimary)
 
             if selectedPianta == nil {
-                Text(lang.diagnosis.selectPlant)
+                Text(lang.diagnosis.selectPlantFirst)
                     .font(.dmSans(15))
                     .foregroundStyle(AppTheme.textSecondary)
             } else if concimi.isEmpty {
@@ -245,8 +260,18 @@ struct DiagnosiView: View {
             let response = try await repository.diagnosePlant(piantaId: pianta.id, imageBase64: base64, concimeId: selectedConcime?.id, language: lang.language.rawValue)
             diagnosis = response.diagnosis
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = Self.describeError(error)
         }
+    }
+
+    private static func describeError(_ error: Error) -> String {
+        if case FunctionsError.httpError(_, let data) = error,
+           let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            let message = json["error"] as? String
+            let details = json["details"] as? String
+            return [message, details].compactMap { $0 }.joined(separator: " — ")
+        }
+        return error.localizedDescription
     }
 }
 

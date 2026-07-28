@@ -26,6 +26,7 @@ struct CatalogoView: View {
     @State private var pendingKnowledge: PlantKnowledge? = nil
     @State private var showChooseOrto = false
     @State private var addPiantaContext: AddPiantaContext? = nil
+    @State private var showSettings = false
 
     private struct AddPiantaContext: Identifiable {
         let id = UUID()
@@ -138,6 +139,19 @@ struct CatalogoView: View {
             }
             .background(AppTheme.backgroundCream)
             .navigationTitle(lang.plants.catalogNavTitle)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape")
+                    }
+                    .accessibilityLabel(lang.tabs.settings)
+                }
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
+            }
             .sheet(item: $detailKnowledge) { knowledge in
                 PlantDetailSheet(knowledge: knowledge, onAdd: { k in
                     handleAdd(k)

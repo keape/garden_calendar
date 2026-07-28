@@ -150,8 +150,8 @@
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Orto/OrtoListView.swift": {
-    "mtime": 1784988545.97546,
-    "ast_hash": "afb246987bf4a03669bd0542ef60143b",
+    "mtime": 1784988554.261737,
+    "ast_hash": "de741028a06eba784b2916a3bc0d1f6b",
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Orto/OrtoDetailView.swift": {
@@ -170,8 +170,8 @@
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Piante/AggiungiPiantaView.swift": {
-    "mtime": 1784988448.4300559,
-    "ast_hash": "ebbc94ce99373c1cc287eef741793e65",
+    "mtime": 1784989250.8419452,
+    "ast_hash": "e7f522cf2ecea09952d9e49150cd8dbe",
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Components/WeatherIcon.swift": {
@@ -440,8 +440,8 @@
     "semantic_hash": ""
   },
   "GardenCalendar/Localization/Strings.swift": {
-    "mtime": 1784987349.7613585,
-    "ast_hash": "9787919964280e17f12426e8d581e2d1",
+    "mtime": 1784989964.9529846,
+    "ast_hash": "b60ffe6b5eac0fd5f1e588957ae3f371",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-06-10-localization.md": {
@@ -610,8 +610,8 @@
     "semantic_hash": ""
   },
   "GardenCalendar/Views/Diagnosi/DiagnosiView.swift": {
-    "mtime": 1784988063.4101522,
-    "ast_hash": "9c3f67f893650b0da1932771e09bc430",
+    "mtime": 1784989855.217669,
+    "ast_hash": "eabf46f4c5fc75f9ec1b5cb066aec4af",
     "semantic_hash": ""
   },
   "GardenCalendar/Services/ClimateNormalsClient.swift": {
