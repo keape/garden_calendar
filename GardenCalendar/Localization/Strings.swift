@@ -202,6 +202,7 @@ struct Strings {
         let careSection: String
         let detailActivitiesSection: String
         let companionsSection: String
+        let incompatibleSection: String
         let addToGardenButton: String
         let addToWishlistButton: String
         let inWishlistButton: String
@@ -211,6 +212,8 @@ struct Strings {
         let bloomMonthsLabel: String
         let seminaOutdoorLabel: String
         let seminaIndoorLabel: String
+        let climateBasedFormat: String
+        let climateFallbackLabel: String
         let difficultyLabel: String
         let phLabel: String
         let toleranceTempLabel: String
@@ -333,6 +336,7 @@ struct Strings {
         let descriptionSection: String
         let careSection: String
         let companionsSection: String
+        let incompatibleSection: String
         let activitiesSection: String
     }
 
@@ -482,11 +486,11 @@ extension Strings {
             rainToastSingular: "1 irrigazione spostata per pioggia",
             rainToastPlural: "%d irrigazioni spostate per pioggia",
             noActivitiesAgenda: "Nessuna attività in programma",
-            legendSeedTransplant: "Semina / Trapianto",
+            legendSeedTransplant: "Concimazione",
             legendHarvest: "Raccolta",
             legendWatering: "Irrigazione",
             legendTreatment: "Trattamento",
-            legendPruning: "Potatura / Sarchiatura",
+            legendPruning: "Semina / Potatura / Sarchiatura",
             legendReminder: "Promemoria",
             todayLabel: "Oggi",
             tomorrowLabel: "Domani",
@@ -565,7 +569,8 @@ extension Strings {
             seedingSection: "Quando seminare",
             careSection: "Cure",
             detailActivitiesSection: "Attività generate",
-            companionsSection: "Piante compagne",
+            companionsSection: "Consociazioni",
+            incompatibleSection: "Piante incompatibili",
             addToGardenButton: "Aggiungi al giardino",
             addToWishlistButton: "Aggiungi alla lista desideri",
             inWishlistButton: "Nella lista desideri",
@@ -575,6 +580,8 @@ extension Strings {
             bloomMonthsLabel: "Mesi fioritura",
             seminaOutdoorLabel: "Semina esterno",
             seminaIndoorLabel: "Semina interno/protetta",
+            climateBasedFormat: "📍 Basato sul clima di %@",
+            climateFallbackLabel: "Stima generica (clima italiano medio) — imposta la posizione dell'orto per un calcolo preciso",
             difficultyLabel: "Difficoltà",
             phLabel: "pH terreno",
             toleranceTempLabel: "Temperatura minima tollerata",
@@ -710,7 +717,8 @@ extension Strings {
             whySection: "Perché questo mese",
             descriptionSection: "Descrizione",
             careSection: "Cure",
-            companionsSection: "Piante compagne",
+            companionsSection: "Consociazioni",
+            incompatibleSection: "Piante incompatibili",
             activitiesSection: "Attività suggerite"
         ),
         concimi: ConcimiStrings(
@@ -826,11 +834,11 @@ extension Strings {
             rainToastSingular: "1 watering moved due to rain",
             rainToastPlural: "%d waterings moved due to rain",
             noActivitiesAgenda: "No activities scheduled",
-            legendSeedTransplant: "Sowing / Transplant",
+            legendSeedTransplant: "Fertilizing",
             legendHarvest: "Harvest",
             legendWatering: "Watering",
             legendTreatment: "Treatment",
-            legendPruning: "Pruning / Weeding",
+            legendPruning: "Sowing / Pruning / Weeding",
             legendReminder: "Reminder",
             todayLabel: "Today",
             tomorrowLabel: "Tomorrow",
@@ -910,6 +918,7 @@ extension Strings {
             careSection: "Care",
             detailActivitiesSection: "Suggested Activities",
             companionsSection: "Companion Plants",
+            incompatibleSection: "Incompatible Plants",
             addToGardenButton: "Add to Garden",
             addToWishlistButton: "Add to Wishlist",
             inWishlistButton: "In your Wishlist",
@@ -919,6 +928,8 @@ extension Strings {
             bloomMonthsLabel: "Bloom months",
             seminaOutdoorLabel: "Outdoor sowing",
             seminaIndoorLabel: "Indoor sowing",
+            climateBasedFormat: "📍 Based on the climate of %@",
+            climateFallbackLabel: "Generic estimate (average Italian climate) — set your garden's location for an accurate calculation",
             difficultyLabel: "Difficulty",
             phLabel: "Soil pH",
             toleranceTempLabel: "Minimum tolerated temperature",
@@ -1055,6 +1066,7 @@ extension Strings {
             descriptionSection: "Description",
             careSection: "Care",
             companionsSection: "Companion plants",
+            incompatibleSection: "Incompatible plants",
             activitiesSection: "Suggested activities"
         ),
         concimi: ConcimiStrings(

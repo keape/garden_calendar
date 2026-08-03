@@ -103,11 +103,12 @@ enum AppTheme {
         case "rosso", "red":                                         return activityRed
         case "grigio", "gray":                                       return activityGray
         case "viola", "purple":                                      return activityPurple
-        case "piantare", "seminare", "semina", "piantagione":        return activityGreen
+        case "concimare", "concimazione", "fertilizzare", "fertilizzazione": return activityGreen
         case "raccogliere", "raccolta", "trapiantare", "trapianto":  return activityOrange
         case "irrigazione", "acqua", "bagnare", "manutenzione":      return activityBlue
         case "emergenza", "fitosanitario", "malattia", "parassiti":  return activityRed
         case "completato", "fatto", "neutro":                        return activityGray
+        case "piantare", "seminare", "semina", "piantagione", "potatura", "sarchiatura": return activityGray
         case "promemoria", "nota", "personale":                      return activityPurple
         default:                                                     return activityGray
         }

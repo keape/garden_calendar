@@ -74,7 +74,10 @@ struct CatalogoView: View {
             }
         }
         if let meseFiorituraFiltro {
-            risultato = risultato.filter { $0.mesiFioritura?.contains(meseFiorituraFiltro) ?? false }
+            risultato = risultato.filter { pk in
+                let window = SowingCalculator.compute(for: pk, normals: normals)
+                return window.fioritura.contains(meseFiorituraFiltro)
+            }
         }
         if let phFiltro {
             risultato = risultato.filter { phBucket(min: $0.phMin, max: $0.phMax) == phFiltro }

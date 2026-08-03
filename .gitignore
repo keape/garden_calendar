@@ -77,3 +77,6 @@ Package.resolved
 build/
 supabase/.temp/
 .worktrees/
+
+## graphify generated knowledge graph (regenerable, slow to track on iCloud)
+graphify-out/

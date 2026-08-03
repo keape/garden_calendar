@@ -47,8 +47,12 @@ struct PlantDetailSheet: View {
                         activitiesSection
                         Divider().padding(.horizontal)
                     }
-                    if !(knowledge.pianteCompagne ?? []).isEmpty || !(knowledge.pianteIncompatibili ?? []).isEmpty {
+                    if !(knowledge.pianteCompagne ?? []).isEmpty {
                         companionsSection
+                        Divider().padding(.horizontal)
+                    }
+                    if !(knowledge.pianteIncompatibili ?? []).isEmpty {
+                        incompatibleSection
                         Divider().padding(.horizontal)
                     }
                     if let onAdd {
@@ -152,9 +156,21 @@ struct PlantDetailSheet: View {
         ].filter { !$0.months.isEmpty }
     }
 
+    private var climateBasisLabel: String {
+        if let nome = orto?.nome, normals != nil {
+            String(format: lang.plants.climateBasedFormat, nome)
+        } else {
+            lang.plants.climateFallbackLabel
+        }
+    }
+
     private var sowingSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             sectionHeader(lang.plants.seedingSection)
+            Text(climateBasisLabel)
+                .font(.dmSans(11))
+                .foregroundStyle(AppTheme.textSecondary)
+                .padding(.horizontal)
             VStack(alignment: .leading, spacing: 10) {
                 ganttTimeline
                 VStack(spacing: 6) {
@@ -306,6 +322,18 @@ struct PlantDetailSheet: View {
                     ForEach(knowledge.pianteCompagne ?? [], id: \.self) { p in
                         chipView(p, color: AppTheme.primaryGreen)
                     }
+                }
+                .padding(.horizontal)
+            }
+            .padding(.bottom, 16)
+        }
+    }
+
+    private var incompatibleSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            sectionHeader(lang.plants.incompatibleSection)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
                     ForEach(knowledge.pianteIncompatibili ?? [], id: \.self) { p in
                         chipView(p, color: AppTheme.activityRed)
                     }

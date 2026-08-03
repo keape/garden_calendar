@@ -26,8 +26,11 @@ struct ArticleDetailView: View {
                     activitiesSection
                     Divider().padding(.horizontal)
                 }
-                if !(pianta.pianteCompagne ?? []).isEmpty || !(pianta.pianteIncompatibili ?? []).isEmpty {
+                if !(pianta.pianteCompagne ?? []).isEmpty {
                     companionsSection
+                }
+                if !(pianta.pianteIncompatibili ?? []).isEmpty {
+                    incompatibleSection
                 }
             }
         }
@@ -167,6 +170,18 @@ struct ArticleDetailView: View {
                     ForEach(pianta.pianteCompagne ?? [], id: \.self) { p in
                         chipView(p, color: AppTheme.primaryGreen)
                     }
+                }
+                .padding(.horizontal)
+            }
+            .padding(.bottom, 16)
+        }
+    }
+
+    private var incompatibleSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            sectionHeader(lang.magazine.incompatibleSection)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
                     ForEach(pianta.pianteIncompatibili ?? [], id: \.self) { p in
                         chipView(p, color: AppTheme.activityRed)
                     }

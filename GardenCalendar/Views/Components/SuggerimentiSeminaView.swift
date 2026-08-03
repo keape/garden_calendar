@@ -37,6 +37,14 @@ struct SuggerimentiSeminaView: View {
         }
     }
 
+    private var climateBasisLabel: String {
+        if let nome = ortoRiferimento?.nome, normals != nil {
+            String(format: lang.plants.climateBasedFormat, nome)
+        } else {
+            lang.plants.climateFallbackLabel
+        }
+    }
+
     private var titolo: String {
         let f = DateFormatter()
         f.locale = Locale(identifier: lang.language == .it ? "it_IT" : "en_US")
@@ -77,6 +85,11 @@ struct SuggerimentiSeminaView: View {
                 Spacer()
             }
             .padding(.horizontal)
+
+            Text(climateBasisLabel)
+                .font(.dmSans(10))
+                .foregroundStyle(AppTheme.textSecondary)
+                .padding(.horizontal)
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
