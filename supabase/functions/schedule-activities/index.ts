@@ -4,7 +4,7 @@
 // based on the plant's template activities.
 
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
-import { createClient } from "jsr:@supabase/supabase-js@2"
+import { createClient } from "jsr:@supabase/supabase-js@2.119.2"
 
 interface TemplateActivity {
   nome: string
@@ -32,6 +32,9 @@ interface Attivita {
   color: string
   recurrence_days: number | null
 }
+
+const MAX_ACTIVITIES = 50
+const MAX_ROWS = 20000
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -78,6 +81,22 @@ Deno.serve(async (req) => {
     if (!pianta_id || !data_semina || !growth_days || !activities?.length) {
       return new Response(
         JSON.stringify({ error: "Parametri mancanti: pianta_id, data_semina, growth_days, activities" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      )
+    }
+
+    // Bounds: catalog max is growth_days 3650, offset 1095, 4 activities, recurrence >= 2.
+    const isInt = (n: unknown, min: number, max: number) =>
+      typeof n === "number" && Number.isInteger(n) && n >= min && n <= max
+    const validActivities = Array.isArray(activities) && activities.length <= MAX_ACTIVITIES &&
+      activities.every((a) =>
+        typeof a?.nome === "string" && a.nome.length <= 200 &&
+        isInt(a.offset_days, -365, 3650) &&
+        (a.recurrence_days == null || isInt(a.recurrence_days, 0, 3650))
+      )
+    if (!isInt(growth_days, 1, 3650) || isNaN(new Date(data_semina).getTime()) || !validActivities) {
+      return new Response(
+        JSON.stringify({ error: "Parametri non validi" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       )
     }
@@ -161,6 +180,13 @@ Deno.serve(async (req) => {
       }
     }
 
+    if (scheduledActivities.length > MAX_ROWS) {
+      return new Response(
+        JSON.stringify({ error: "Troppe attività generate: riduci la frequenza o la durata" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      )
+    }
+
     // Insert all scheduled activities
     if (scheduledActivities.length === 0) {
       return new Response(
@@ -177,7 +203,7 @@ Deno.serve(async (req) => {
     if (insertError) {
       console.error("Insert error:", insertError)
       return new Response(
-        JSON.stringify({ error: "Errore durante l'inserimento delle attività", details: insertError.message }),
+        JSON.stringify({ error: "Errore durante l'inserimento delle attività" }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       )
     }
@@ -193,7 +219,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     console.error("Unexpected error:", err)
     return new Response(
-      JSON.stringify({ error: "Errore interno del server", details: err.message }),
+      JSON.stringify({ error: "Errore interno del server" }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     )
   }

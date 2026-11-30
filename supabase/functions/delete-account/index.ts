@@ -72,6 +72,6 @@ Deno.serve(async (req: Request) => {
     return json({ ok: true })
   } catch (err) {
     console.error("delete-account error", err)
-    return json({ error: err instanceof Error ? err.message : "Errore interno" }, 500)
+    return json({ error: "Errore interno durante la cancellazione dell'account" }, 500)
   }
 })

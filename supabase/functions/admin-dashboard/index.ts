@@ -60,16 +60,6 @@ label{display:block;font-size:.85rem;color:#888;margin-bottom:4px}
       <input id="li-em" placeholder="Email">
       <input id="li-pw" type="password" placeholder="Password">
       <button class="btn btn-p" style="width:100%" data-act="login">Accedi</button>
-      <p style="text-align:center;margin-top:12px;font-size:.8rem;color:#888"><a href="#" data-act="show-signup" style="color:#4CAF50">Registrati</a></p>
-    </div>
-  </div>
-  <div id="signup" class="h">
-    <div class="card" style="max-width:400px;margin:80px auto">
-      <div id="se" class="m mb h"></div>
-      <input id="su-em" placeholder="Email">
-      <input id="su-pw" type="password" placeholder="Password">
-      <button class="btn btn-p" style="width:100%" data-act="signup">Registrati</button>
-      <p style="text-align:center;margin-top:12px;font-size:.8rem;color:#888"><a href="#" data-act="show-login" style="color:#4CAF50">Hai un account? Accedi</a></p>
     </div>
   </div>
   <div id="dash" class="h">
@@ -106,24 +96,19 @@ label{display:block;font-size:.85rem;color:#888;margin-bottom:4px}
     </div>
   </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.46.1/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.46.1/dist/umd/supabase.min.js" integrity="sha384-f0hTybREi6MIGk1gXyD3UFZAL6sgul9hUVIQHUrByVE26aj5oryZvWtlcda66csi" crossorigin="anonymous"></script>
 <script>
 const U='https://kusprtmfxrsnjycyzlgs.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1c3BydG1meHJzbmp5Y3l6bGdzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk2NTE2OTUsImV4cCI6MjA5NTIyNzY5NX0.Xy9otBRvHYRjOFG7WJmYv-pla6lzIxbL7fF9xXFNZBY',EF=U+'/functions/v1/extract-plant-care',BF=U+'/functions/v1/backfill-plant-photos'
 const sb=supabase.createClient(U,K)
 let user=null
 
-function show(id){['load','login','signup','dash'].forEach(x=>document.getElementById(x).classList.toggle('h',x!==id))}
-function msg(t,ok){const e=document.getElementById('msg');e.innerHTML='<div class="m '+(ok?'mg':'mb')+'">'+t+'</div>';setTimeout(()=>e.innerHTML='',5000)}
+function show(id){['load','login','dash'].forEach(x=>document.getElementById(x).classList.toggle('h',x!==id))}
+function msg(t,ok){const e=document.getElementById('msg');const d=document.createElement('div');d.className='m '+(ok?'mg':'mb');d.textContent=t;e.replaceChildren(d);setTimeout(()=>e.replaceChildren(),5000)}
 
 async function doLogin(){
   const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById('li-em').value,password:document.getElementById('li-pw').value})
   if(error){const e=document.getElementById('le');e.textContent=error.message;e.classList.remove('h');return}
   user=data.user;init()
-}
-async function doSignup(){
-  const {data,error}=await sb.auth.signUp({email:document.getElementById('su-em').value,password:document.getElementById('su-pw').value})
-  if(error){const e=document.getElementById('se');e.textContent=error.message;e.classList.remove('h');return}
-  msg('Registrazione ok! Controlla la email.',true);show('login')
 }
 function doLogout(){sb.auth.signOut();user=null;show('login')}
 
@@ -143,7 +128,7 @@ async function stats(){
 async function wiki(){
   const el=document.getElementById('wl');el.innerHTML='<div class="load"><div class="spin"></div></div>'
   const {data,error}=await sb.from('wiki_notes').select('*').order('created_at',{ascending:false})
-  if(error){el.innerHTML='<p class="m mb">'+error.message+'</p>';return}
+  if(error){el.innerHTML='<p class="m mb">'+esc(error.message)+'</p>';return}
   if(!data||!data.length){el.innerHTML='<p style="color:#888;padding:20px;text-align:center">Nessuna wiki note</p>';return}
   el.innerHTML=data.map(w=>{
     const pre=(w.markdown_content||'').substring(0,120)
@@ -184,7 +169,7 @@ async function doExtract(id){
 async function know(){
   const el=document.getElementById('kl');el.innerHTML='<div class="load"><div class="spin"></div></div>'
   const {data,error}=await sb.from('plant_knowledge').select('*').order('specie_nome',{ascending:true})
-  if(error){el.innerHTML='<p class="m mb">'+error.message+'</p>';return}
+  if(error){el.innerHTML='<p class="m mb">'+esc(error.message)+'</p>';return}
   if(!data||!data.length){el.innerHTML='<p style="color:#888;padding:20px;text-align:center">Knowledge base vuota</p>';return}
   const cl={green:'#4CAF50',blue:'#42A5F5',orange:'#FF9800',red:'#EF5350',gray:'#9E9E9E',purple:'#AB47BC'}
   el.innerHTML=data.map(p=>{
@@ -224,10 +209,7 @@ document.getElementById('app').addEventListener('click', function(e) {
   if(!act) return
   e.preventDefault()
   if(act==='login') doLogin()
-  else if(act==='signup') doSignup()
   else if(act==='logout') doLogout()
-  else if(act==='show-signup') show('signup')
-  else if(act==='show-login') show('login')
   else if(act==='cwn') cwn()
   else if(act==='del-wiki') delWiki(e.target.closest('.card').getAttribute('data-id'))
   else if(act==='extract') {
