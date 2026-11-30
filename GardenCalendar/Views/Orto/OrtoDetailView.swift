@@ -15,6 +15,10 @@ struct OrtoDetailView: View {
     @State private var resolvedLatitude: Double?
     @State private var resolvedLongitude: Double?
     @State private var isGeocoding = false
+    @State private var geocodedLuogo = ""
+    @State private var weatherWarning: String?
+    @State private var pianteToDelete: [PiantaColtivata] = []
+    @State private var showDeletePianteConfirm = false
     @State private var locationHelper = LocationHelper()
     @State private var errorMessage: String?
     @State private var showDeleteOrtoConfirm = false
@@ -76,7 +80,8 @@ struct OrtoDetailView: View {
                         }
                     }
                     .onDelete { indexSet in
-                        deletePiante(at: indexSet)
+                        pianteToDelete = indexSet.map { piante[$0] }
+                        showDeletePianteConfirm = true
                     }
                 }
             } header: {
@@ -102,6 +107,7 @@ struct OrtoDetailView: View {
                 Button(lang.garden.editButton) {
                     editNome = orto.nome
                     editLuogo = orto.luogo ?? ""
+                    geocodedLuogo = editLuogo.trimmingCharacters(in: .whitespaces)
                     editInterno = orto.interno
                     resolvedLatitude = orto.latitudine
                     resolvedLongitude = orto.longitudine
@@ -122,6 +128,23 @@ struct OrtoDetailView: View {
         }
         .task { await loadPiante() }
         .refreshable { await loadPiante() }
+        .alert(lang.delPlantTitleOD, isPresented: $showDeletePianteConfirm) {
+            Button(lang.garden.deleteButton, role: .destructive) {
+                deletePiante(pianteToDelete)
+                pianteToDelete = []
+            }
+            Button(lang.common.cancel, role: .cancel) { pianteToDelete = [] }
+        } message: {
+            Text(String(format: lang.delPlantMsgOD, pianteToDelete.map(\.nomePersonalizzato).joined(separator: ", ")))
+        }
+        .alert(lang.weatherWarnTitleOD, isPresented: Binding(
+            get: { weatherWarning != nil },
+            set: { if !$0 { weatherWarning = nil } }
+        )) {
+            Button(lang.common.ok, role: .cancel) {}
+        } message: {
+            Text(weatherWarning ?? "")
+        }
         .alert(lang.common.error, isPresented: Binding(
             get: { errorMessage != nil },
             set: { if !$0 { errorMessage = nil } }
@@ -256,6 +279,34 @@ struct OrtoDetailView: View {
                 guard let location else { return }
                 Task { await reverseGeocode(location) }
             }
+            .onChange(of: editLuogo) { _, text in
+                // Testo modificato a mano: le coordinate risolte non valgono più
+                if text.trimmingCharacters(in: .whitespaces) != geocodedLuogo {
+                    resolvedLatitude = nil
+                    resolvedLongitude = nil
+                }
+            }
+            .alert(lang.locDeniedTitleOD, isPresented: Binding(
+                get: { locationHelper.permissionDenied },
+                set: { if !$0 { locationHelper.permissionDenied = false } }
+            )) {
+                Button(lang.openSettingsOD) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+                Button(lang.common.cancel, role: .cancel) {}
+            } message: {
+                Text(lang.locDeniedMsgOD)
+            }
+            .alert(lang.common.error, isPresented: Binding(
+                get: { locationHelper.errorMessage != nil },
+                set: { if !$0 { locationHelper.errorMessage = nil } }
+            )) {
+                Button(lang.common.ok, role: .cancel) {}
+            } message: {
+                Text(locationHelper.errorMessage ?? "")
+            }
             .onChange(of: selectedPhotoItem) { _, newItem in
                 guard let newItem else { return }
                 Task { await uploadPhoto(newItem) }
@@ -296,11 +347,18 @@ struct OrtoDetailView: View {
         }
     }
 
-    private func deletePiante(at offsets: IndexSet) {
-        let ids = offsets.map { piante[$0].id }
-        piante.remove(atOffsets: offsets)
+    private func deletePiante(_ daEliminare: [PiantaColtivata]) {
+        let ids = Set(daEliminare.map(\.id))
+        piante.removeAll { ids.contains($0.id) }
         Task {
-            for id in ids { try? await repository.deletePianta(id: id) }
+            var failure: Error?
+            for id in ids {
+                do { try await repository.deletePianta(id: id) } catch { failure = error }
+            }
+            if let failure {
+                await loadPiante()
+                errorMessage = failure.localizedDescription
+            }
         }
     }
 
@@ -344,6 +402,9 @@ struct OrtoDetailView: View {
                     )
                 )
                 orto = updated
+                if !interno && !luogoFinal.isEmpty && lat == nil {
+                    weatherWarning = String(format: lang.weatherWarnMsgOD, luogoFinal)
+                }
             } catch {
                 errorMessage = error.localizedDescription
             }
@@ -381,6 +442,7 @@ struct OrtoDetailView: View {
         defer { isGeocoding = false }
         let placemarks = try? await CLGeocoder().geocodeAddressString(text)
         if let loc = placemarks?.first?.location {
+            geocodedLuogo = text
             resolvedLatitude = loc.coordinate.latitude
             resolvedLongitude = loc.coordinate.longitude
         } else {
@@ -396,7 +458,11 @@ struct OrtoDetailView: View {
         resolvedLongitude = location.coordinate.longitude
         let placemarks = try? await CLGeocoder().reverseGeocodeLocation(location)
         if let placemark = placemarks?.first {
-            editLuogo = placemark.locality ?? placemark.administrativeArea ?? placemark.country ?? ""
+            let name = placemark.locality ?? placemark.administrativeArea ?? placemark.country ?? ""
+            geocodedLuogo = name.trimmingCharacters(in: .whitespaces)
+            editLuogo = name
+        } else {
+            geocodedLuogo = editLuogo.trimmingCharacters(in: .whitespaces)
         }
     }
 }
@@ -448,6 +514,28 @@ struct PiantaRowView: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+private extension LanguageManager {
+    var locDeniedTitleOD: String { language == .it ? "Posizione non autorizzata" : "Location not authorized" }
+    var locDeniedMsgOD: String {
+        language == .it
+            ? "Per usare la posizione attuale abilita l'accesso alla posizione per Garden Calendar nelle Impostazioni."
+            : "To use your current location, enable location access for Garden Calendar in Settings."
+    }
+    var openSettingsOD: String { language == .it ? "Apri Impostazioni" : "Open Settings" }
+    var weatherWarnTitleOD: String { language == .it ? "Città non trovata" : "City not found" }
+    var weatherWarnMsgOD: String {
+        language == .it
+            ? "Non è stato possibile trovare \"%@\". L'orto è stato salvato, ma l'irrigazione basata sulla pioggia resta disattivata finché non correggi la posizione (modifica l'orto)."
+            : "Could not find \"%@\". The garden was saved, but rain-based irrigation stays disabled until you fix the location (edit the garden)."
+    }
+    var delPlantTitleOD: String { language == .it ? "Eliminare la pianta?" : "Delete plant?" }
+    var delPlantMsgOD: String {
+        language == .it
+            ? "Eliminare \"%@\"? Verranno eliminate anche tutte le sue attività e lo storico."
+            : "Delete \"%@\"? Its activities and history will be deleted as well."
     }
 }
 

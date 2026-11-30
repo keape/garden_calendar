@@ -21,11 +21,17 @@ struct OrtoListView: View {
     @State private var resolvedLatitude: Double?
     @State private var resolvedLongitude: Double?
     @State private var isGeocoding = false
+    @State private var geocodedLuogo = ""
+    @State private var hasLoaded = false
+    @State private var weatherWarning: String?
 
     var body: some View {
         NavigationStack {
             Group {
-                if orti.isEmpty {
+                if !hasLoaded {
+                    ProgressView()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if orti.isEmpty {
                     emptyState
                 } else {
                     ScrollView {
@@ -91,6 +97,14 @@ struct OrtoListView: View {
                 Button(lang.common.cancel, role: .cancel) {}
             } message: { orto in
                 Text(String(format: lang.garden.deleteConfirmMsgFormat, orto.nome))
+            }
+            .alert(lang.weatherWarnTitleOL, isPresented: Binding(
+                get: { weatherWarning != nil },
+                set: { if !$0 { weatherWarning = nil } }
+            )) {
+                Button(lang.common.ok, role: .cancel) {}
+            } message: {
+                Text(weatherWarning ?? "")
             }
             .onAppear { showWishlist = false }
             .task { await loadOrti() }
@@ -192,6 +206,34 @@ struct OrtoListView: View {
                 guard let location else { return }
                 Task { await reverseGeocode(location) }
             }
+            .onChange(of: newLuogo) { _, text in
+                // Testo modificato a mano: le coordinate risolte non valgono più
+                if text.trimmingCharacters(in: .whitespaces) != geocodedLuogo {
+                    resolvedLatitude = nil
+                    resolvedLongitude = nil
+                }
+            }
+            .alert(lang.locDeniedTitleOL, isPresented: Binding(
+                get: { locationHelper.permissionDenied },
+                set: { if !$0 { locationHelper.permissionDenied = false } }
+            )) {
+                Button(lang.openSettingsOL) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+                Button(lang.common.cancel, role: .cancel) {}
+            } message: {
+                Text(lang.locDeniedMsgOL)
+            }
+            .alert(lang.common.error, isPresented: Binding(
+                get: { locationHelper.errorMessage != nil },
+                set: { if !$0 { locationHelper.errorMessage = nil } }
+            )) {
+                Button(lang.common.ok, role: .cancel) {}
+            } message: {
+                Text(locationHelper.errorMessage ?? "")
+            }
         }
         .presentationDetents([.medium])
     }
@@ -199,6 +241,7 @@ struct OrtoListView: View {
     // MARK: - Helpers
 
     private func loadOrti() async {
+        defer { hasLoaded = true }
         guard let userId = authManager.user?.id else { return }
         do {
             orti = try await repository.fetchOrti(userId: userId)
@@ -224,6 +267,7 @@ struct OrtoListView: View {
         newInterno = false
         resolvedLatitude = nil
         resolvedLongitude = nil
+        geocodedLuogo = ""
         Task {
             // Geocodifica se l'utente ha scritto la città senza premere Return
             if !interno && lat == nil && !luogoFinal.isEmpty {
@@ -239,6 +283,9 @@ struct OrtoListView: View {
                     orto: Orto.Create(nome: nome, luogo: luogoFinal.isEmpty ? nil : luogoFinal, latitudine: lat, longitudine: lon, interno: interno)
                 )
                 orti.append(nuovo)
+                if !interno && !luogoFinal.isEmpty && lat == nil {
+                    weatherWarning = String(format: lang.weatherWarnMsgOL, luogoFinal)
+                }
             } catch {
                 errorMessage = error.localizedDescription
             }
@@ -252,6 +299,7 @@ struct OrtoListView: View {
         defer { isGeocoding = false }
         let placemarks = try? await CLGeocoder().geocodeAddressString(text)
         if let loc = placemarks?.first?.location {
+            geocodedLuogo = text
             resolvedLatitude = loc.coordinate.latitude
             resolvedLongitude = loc.coordinate.longitude
         } else {
@@ -267,7 +315,11 @@ struct OrtoListView: View {
         resolvedLongitude = location.coordinate.longitude
         let placemarks = try? await CLGeocoder().reverseGeocodeLocation(location)
         if let placemark = placemarks?.first {
-            newLuogo = placemark.locality ?? placemark.administrativeArea ?? placemark.country ?? ""
+            let name = placemark.locality ?? placemark.administrativeArea ?? placemark.country ?? ""
+            geocodedLuogo = name.trimmingCharacters(in: .whitespaces)
+            newLuogo = name
+        } else {
+            geocodedLuogo = newLuogo.trimmingCharacters(in: .whitespaces)
         }
     }
 
@@ -396,6 +448,22 @@ private struct MosaicView: View {
         }
         .frame(width: width, height: height)
         .clipped()
+    }
+}
+
+private extension LanguageManager {
+    var locDeniedTitleOL: String { language == .it ? "Posizione non autorizzata" : "Location not authorized" }
+    var locDeniedMsgOL: String {
+        language == .it
+            ? "Per usare la posizione attuale abilita l'accesso alla posizione per Garden Calendar nelle Impostazioni."
+            : "To use your current location, enable location access for Garden Calendar in Settings."
+    }
+    var openSettingsOL: String { language == .it ? "Apri Impostazioni" : "Open Settings" }
+    var weatherWarnTitleOL: String { language == .it ? "Città non trovata" : "City not found" }
+    var weatherWarnMsgOL: String {
+        language == .it
+            ? "Non è stato possibile trovare \"%@\". L'orto è stato salvato, ma l'irrigazione basata sulla pioggia resta disattivata finché non correggi la posizione (modifica l'orto)."
+            : "Could not find \"%@\". The garden was saved, but rain-based irrigation stays disabled until you fix the location (edit the garden)."
     }
 }
 

@@ -46,14 +46,8 @@ Deno.serve(async (req) => {
       )
     }
 
-    const tokenParts = token.split('.')
-    let isAdmin = false
-    if (tokenParts.length === 3) {
-      try {
-        const payload = JSON.parse(atob(tokenParts[1]))
-        isAdmin = payload?.user_metadata?.is_admin === true || payload?.user_metadata?.is_admin === 'true'
-      } catch { /* ignore decode errors */ }
-    }
+    // Admin flag lives in app_metadata (server-controlled); user_metadata is user-editable
+    const isAdmin = user.app_metadata?.is_admin === true || user.app_metadata?.is_admin === 'true'
     if (!isAdmin) {
       return new Response(
         JSON.stringify({ error: "Solo l'admin può eseguire il backfill" }),

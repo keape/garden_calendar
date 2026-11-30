@@ -14,6 +14,8 @@ final class AuthManager {
     var isAuthenticated: Bool = false
     var isLoading: Bool = true
     var isAdmin: Bool = false
+    /// True quando l'utente arriva dal link di recupero password: mostra il form nuova password.
+    var isPasswordRecovery: Bool = false
 
     private var observationTask: Task<Void, Never>?
 
@@ -30,8 +32,12 @@ final class AuthManager {
                 switch event {
                 case .initialSession, .signedIn, .tokenRefreshed, .userUpdated:
                     self.applySession(session)
+                case .passwordRecovery:
+                    self.applySession(session)
+                    self.isPasswordRecovery = true
                 case .signedOut:
                     self.applySession(nil)
+                    self.isPasswordRecovery = false
                 default:
                     break
                 }
@@ -40,11 +46,18 @@ final class AuthManager {
         }
     }
 
+    /// Legge il flag admin da `app_metadata` (scrivibile solo dal server).
+    private static func adminFlag(_ user: User?) -> Bool {
+        guard let value = user?.appMetadata["is_admin"] else { return false }
+        if let b = value.boolValue { return b }
+        return value.stringValue?.lowercased() == "true"
+    }
+
     private func applySession(_ session: Session?) {
         self.session = session
         self.user = session?.user
         self.isAuthenticated = session != nil
-        self.isAdmin = session?.user.userMetadata["is_admin"]?.boolValue ?? false
+        self.isAdmin = Self.adminFlag(session?.user)
     }
 
     func checkSession() async {
@@ -54,7 +67,7 @@ final class AuthManager {
             self.session = currentSession
             self.user = currentSession.user
             self.isAuthenticated = true
-            self.isAdmin = currentSession.user.userMetadata["is_admin"]?.boolValue ?? false
+            self.isAdmin = Self.adminFlag(currentSession.user)
         } catch {
             session = nil
             user = nil
@@ -69,7 +82,7 @@ final class AuthManager {
         session = result
         user = result.user
         isAuthenticated = true
-        isAdmin = result.user.userMetadata["is_admin"]?.boolValue ?? false
+        isAdmin = Self.adminFlag(result.user)
     }
 
     func signUp(email: String, password: String) async throws {
@@ -82,13 +95,30 @@ final class AuthManager {
             session = s
             user = s.user
             isAuthenticated = true
-            isAdmin = s.user.userMetadata["is_admin"]?.boolValue ?? false
+            isAdmin = Self.adminFlag(s.user)
         }
     }
 
+    /// Chiave UserDefaults: reset password richiesto e link non ancora aperto.
+    /// Serve perché col flusso PKCE (default di supabase-swift) l'evento `.passwordRecovery`
+    /// non viene emesso: il link di recupero torna come `?code=` senza `type=recovery`.
+    private static let pendingRecoveryKey = "pendingPasswordRecoveryAt"
+
     func handleDeepLink(url: URL) async {
-        client.auth.handle(url)
-        await checkSession()
+        do {
+            // Attende lo scambio del codice prima di leggere la sessione (handle(_:) è fire-and-forget).
+            let newSession = try await client.auth.session(from: url)
+            applySession(newSession)
+            isLoading = false
+            let defaults = UserDefaults.standard
+            if let requestedAt = defaults.object(forKey: Self.pendingRecoveryKey) as? Date,
+               Date().timeIntervalSince(requestedAt) < 24 * 3600 {
+                isPasswordRecovery = true
+            }
+            defaults.removeObject(forKey: Self.pendingRecoveryKey)
+        } catch {
+            await checkSession()
+        }
     }
 
     func signInWithApple(idToken: String, nonce: String) async throws {
@@ -96,7 +126,7 @@ final class AuthManager {
         session = result
         user = result.user
         isAuthenticated = true
-        isAdmin = result.user.userMetadata["is_admin"]?.boolValue ?? false
+        isAdmin = Self.adminFlag(result.user)
     }
 
     func signInWithGoogle() async throws {
@@ -112,9 +142,28 @@ final class AuthManager {
         user = nil
         isAuthenticated = false
         isAdmin = false
+        isPasswordRecovery = false
+        NotificationManager.shared.cancelAll()
     }
 
     func resetPassword(email: String) async throws {
-        try await client.auth.resetPasswordForEmail(email)
+        try await client.auth.resetPasswordForEmail(
+            email,
+            redirectTo: URL(string: "garden-calendar://auth-callback")
+        )
+        UserDefaults.standard.set(Date(), forKey: Self.pendingRecoveryKey)
+    }
+
+    /// Imposta una nuova password per l'utente corrente (flusso recupero password).
+    func updatePassword(_ newPassword: String) async throws {
+        _ = try await client.auth.update(user: UserAttributes(password: newPassword))
+        // Il flag isPasswordRecovery viene azzerato dalla sheet alla chiusura (dopo la conferma).
+    }
+
+    /// Elimina definitivamente l'account via edge function, poi pulisce lo stato locale.
+    func deleteAccount() async throws {
+        try await client.functions.invoke("delete-account")
+        NotificationManager.shared.cancelAll()
+        await signOut()
     }
 }

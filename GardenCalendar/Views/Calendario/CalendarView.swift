@@ -120,7 +120,7 @@ struct CalendarGridView: View {
                             .foregroundStyle(AppTheme.textSecondary)
                         Spacer()
                         Button(lang.common.retry) {
-                            Task { await loadMonth() }
+                            Task { await fullRefresh() }
                         }
                         .font(.dmSans(12, weight: .semibold))
                         .foregroundStyle(AppTheme.primaryGreen)
@@ -137,7 +137,7 @@ struct CalendarGridView: View {
                             .foregroundStyle(AppTheme.textSecondary)
                         Spacer()
                         Button(lang.common.retry) {
-                            Task { await loadMonth() }
+                            Task { await fullRefresh() }
                         }
                         .font(.dmSans(12, weight: .semibold))
                         .foregroundStyle(AppTheme.primaryGreen)
@@ -203,11 +203,11 @@ struct CalendarGridView: View {
             }
         }
         .task { await loadFiltersData() }
-        .task { viewMode == .agenda ? await loadAllActivities() : await loadMonth() }
-        .onChange(of: currentMonth) { _, _ in Task { await loadMonth() } }
+        .task { await fullRefresh() }
+        .onChange(of: currentMonth) { _, _ in Task { await fullRefresh() } }
         .onChange(of: viewMode) { _, mode in Task { mode == .agenda ? await loadAllActivities() : await loadMonth() } }
         .onChange(of: showDayDetail) { _, isShowing in
-            if !isShowing { Task { await loadMonth() } }
+            if !isShowing { Task { await fullRefresh() } }
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()
@@ -630,6 +630,7 @@ struct CalendarGridView: View {
                         }
                     }
                     .listStyle(.plain)
+                    .refreshable { await fullRefresh() }
                     .onAppear { agendaScrollProxy = proxy }
                 }
             }
@@ -723,7 +724,8 @@ struct CalendarGridView: View {
         return formatter.string(from: currentMonth).capitalized
     }
 
-    private func applyRainRescheduling() async {
+    /// Meteo del mese visualizzato (solo badge pioggia/gelo del calendario, nessuna scrittura).
+    private func loadMonthWeather() async {
         let cal = Calendar.current
         let components = cal.dateComponents([.year, .month], from: currentMonth)
         guard let monthStart = cal.date(from: components),
@@ -733,46 +735,67 @@ struct CalendarGridView: View {
         var fetched: [String: Double] = [:]
         var frost: [String: Double] = [:]
         for orto in orti {
-            // Giardini interni: nessuna riprogrammazione irrigazione in base alla pioggia
             if orto.interno { continue }
             guard let lat = orto.latitudine, let lon = orto.longitudine else { continue }
             let weather = (try? await OpenMeteoClient.shared.fetchDaily(
-                latitude: lat, longitude: lon, from: from, to: to)) ?? DailyWeather()
+                latitude: lat, longitude: lon, from: from, to: to,
+                rainThreshold: OpenMeteoClient.configuredRainThreshold)) ?? DailyWeather()
             for (k, v) in weather.rainDays { fetched[k] = max(fetched[k] ?? 0, v) }
             for (k, v) in weather.frostDays { frost[k] = min(frost[k] ?? v, v) }
         }
         rainDays = fetched
         frostDays = frost
+    }
 
-        let actions = RainAdjuster.computeRescheduling(activities: activities, rainDays: fetched)
+    /// Assorbimento pioggia su finestra fissa [oggi-7, oggi], indipendente dal mese mostrato.
+    /// Usa solo pioggia osservata (giorni <= oggi). Non scrive se offline.
+    private func applyRainRescheduling() async {
+        guard !isOffline else { return }
+        if orti.isEmpty { await loadFiltersData() }
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: Date())
+        guard let windowStart = cal.date(byAdding: .day, value: -7, to: today),
+              let weatherFrom = cal.date(byAdding: .day, value: -8, to: today) else { return }
+
+        guard let windowActivities = try? await repository.fetchAttivita(from: windowStart, to: today) else { return }
+
+        var observed: [String: Double] = [:]
+        for orto in orti {
+            // Giardini interni: nessuna riprogrammazione irrigazione in base alla pioggia
+            if orto.interno { continue }
+            guard let lat = orto.latitudine, let lon = orto.longitudine else { continue }
+            let weather = (try? await OpenMeteoClient.shared.fetchDaily(
+                latitude: lat, longitude: lon, from: weatherFrom, to: today,
+                rainThreshold: OpenMeteoClient.configuredRainThreshold)) ?? DailyWeather()
+            for (k, v) in weather.rainDays { observed[k] = max(observed[k] ?? 0, v) }
+        }
+
+        let actions = RainAdjuster.computeRescheduling(activities: windowActivities, rainDays: observed)
         guard !actions.isEmpty else { return }
 
-        var successCount = 0
+        // Per serie (pianta + nome) si sposta la serie una sola volta, in base all'occorrenza assorbita più recente.
+        var bySeries: [String: [RescheduleAction]] = [:]
         for action in actions {
-            var nextActivity: Attivita? = activities
-                .filter { !$0.done && $0.piantaId == action.piantaId && $0.nome == action.nome && $0.data > action.absorbedDate }
-                .sorted { $0.data < $1.data }
-                .first
-            if nextActivity == nil {
-                nextActivity = try? await repository.fetchNextIrrigation(
-                    piantaId: action.piantaId, nome: action.nome, after: action.absorbedDate)
-            }
+            bySeries["\(action.piantaId.uuidString)|\(action.nome)", default: []].append(action)
+        }
 
-            var rescheduleOk = true
-            if let next = nextActivity {
-                do { try await repository.rescheduleAttivita(id: next.id, date: action.newDate) }
-                catch { rescheduleOk = false }
-            }
-            if rescheduleOk {
-                try? await repository.markRainAbsorbed(id: action.absorbedId)
-                successCount += 1
+        var successCount = 0
+        for (_, group) in bySeries {
+            let sorted = group.sorted { $0.absorbedDate < $1.absorbedDate }
+            guard let latest = sorted.last else { continue }
+            do {
+                try await repository.shiftSeries(
+                    piantaId: latest.piantaId, nome: latest.nome,
+                    after: latest.absorbedDate, firstNewDate: latest.newDate)
+            } catch { continue }
+            for action in sorted {
+                if (try? await repository.markRainAbsorbed(id: action.absorbedId)) != nil {
+                    successCount += 1
+                }
             }
         }
 
-        if let refreshed = try? await repository.fetchAttivita(date: currentMonth) {
-            activities = refreshed
-            LocalCache.save(refreshed, key: LocalCache.monthKey(for: currentMonth))
-        }
+        await reloadActivitiesForMode()
 
         if successCount > 0 {
             rainRescheduledCount = successCount
@@ -784,11 +807,47 @@ struct CalendarGridView: View {
         }
     }
 
+    /// Ricarica le attività visibili dopo scritture in background (senza rilanciare meteo/promemoria).
+    private func reloadActivitiesForMode() async {
+        if viewMode == .agenda {
+            let today = calendar.startOfDay(for: Date())
+            if let from = calendar.date(byAdding: .day, value: -30, to: today),
+               let to = calendar.date(byAdding: .day, value: 365, to: today),
+               let fresh = try? await repository.fetchAttivita(from: from, to: to) {
+                activities = fresh
+            }
+        } else if let refreshed = try? await repository.fetchAttivita(date: currentMonth) {
+            activities = refreshed
+            LocalCache.save(refreshed, key: LocalCache.monthKey(for: currentMonth))
+        }
+    }
+
+    /// Promemoria (prossimi 7 giorni) e widget, alimentati da una query per intervallo
+    /// indipendente dal mese mostrato. Se la rete manca, si lasciano invariati.
+    private func refreshReminders() async {
+        let today = calendar.startOfDay(for: Date())
+        guard let end = calendar.date(byAdding: .day, value: 7, to: today),
+              let upcoming = try? await repository.fetchAttivita(from: today, to: end) else { return }
+        await NotificationManager.shared.reschedule(activities: upcoming)
+        WidgetDataExporter.export(activities: upcoming, piante: piante)
+    }
+
+    /// Caricamento completo: attività della vista, assorbimento pioggia e promemoria.
+    /// Usato all'apertura del tab e su pull-to-refresh / Riprova (non ad ogni cambio mese).
+    private func fullRefresh() async {
+        if viewMode == .agenda { await loadAllActivities() } else { await loadMonth() }
+        await applyRainRescheduling()
+        await refreshReminders()
+    }
+
     private func loadAllActivities() async {
         isLoading = true
         if orti.isEmpty { await loadFiltersData() }
+        let today = calendar.startOfDay(for: Date())
         do {
-            activities = try await repository.fetchAttivita()
+            guard let from = calendar.date(byAdding: .day, value: -30, to: today),
+                  let to = calendar.date(byAdding: .day, value: 365, to: today) else { throw RepositoryError.invalidDate }
+            activities = try await repository.fetchAttivita(from: from, to: to)
             loadError = nil
             isOffline = false
         } catch {
@@ -832,14 +891,9 @@ struct CalendarGridView: View {
                 isOffline = false
             }
         }
-        await applyRainRescheduling()
+        await loadMonthWeather()
         isLoading = false
-
-        // Aggiorna promemoria e dati widget solo quando guardiamo il mese corrente
-        if calendar.isDate(currentMonth, equalTo: Date(), toGranularity: .month) {
-            await NotificationManager.shared.reschedule(activities: activities)
-            WidgetDataExporter.export(activities: activities, piante: piante)
-        }
+        await refreshReminders()
     }
 }
 

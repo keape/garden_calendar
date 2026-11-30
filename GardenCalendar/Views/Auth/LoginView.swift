@@ -13,6 +13,10 @@ struct LoginView: View {
     @State private var errorMessage: String?
     @State private var showError = false
     @State private var resetSent = false
+    @State private var isSubmitting = false
+    @FocusState private var focusedField: Field?
+
+    private enum Field { case email, password }
 
     var body: some View {
         NavigationStack {
@@ -52,6 +56,9 @@ struct LoginView: View {
                                     .keyboardType(.emailAddress)
                                     .autocapitalization(.none)
                                     .autocorrectionDisabled()
+                                    .focused($focusedField, equals: .email)
+                                    .submitLabel(.next)
+                                    .onSubmit { focusedField = .password }
                                     .padding()
                                     .background(AppTheme.cardBackground)
                                     .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -59,6 +66,9 @@ struct LoginView: View {
 
                                 SecureField("Password", text: $password)
                                     .textContentType(.password)
+                                    .focused($focusedField, equals: .password)
+                                    .submitLabel(.go)
+                                    .onSubmit { if canSubmit { performLogin() } }
                                     .padding()
                                     .background(AppTheme.cardBackground)
                                     .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -68,7 +78,7 @@ struct LoginView: View {
                             // Bottone Login
                             Button(action: performLogin) {
                                 Group {
-                                    if authManager.isLoading {
+                                    if isSubmitting {
                                         ProgressView()
                                             .tint(.white)
                                     } else {
@@ -82,7 +92,7 @@ struct LoginView: View {
                                 .foregroundStyle(.white)
                                 .clipShape(RoundedRectangle(cornerRadius: 28))
                             }
-                            .disabled(authManager.isLoading || email.trimmingCharacters(in: .whitespaces).isEmpty || password.isEmpty)
+                            .disabled(!canSubmit)
 
                             // Link registrati
                             Button(action: { showSignUp = true }) {
@@ -92,7 +102,10 @@ struct LoginView: View {
                             }
 
                             // Link password dimenticata
-                            Button(action: { showResetPassword = true }) {
+                            Button(action: {
+                                resetEmail = email.trimmingCharacters(in: .whitespaces)
+                                showResetPassword = true
+                            }) {
                                 Text(lang.auth.forgotPassword)
                                     .font(.dmSans(14))
                                     .foregroundStyle(AppTheme.textSecondary)
@@ -121,19 +134,6 @@ struct LoginView: View {
                                 .background(.black)
                                 .foregroundStyle(.white)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
-                        }
-                        .padding(.horizontal, 24)
-
-                        // Google Sign-In button
-                        Button(action: performGoogleSignIn) {
-                            Label(lang.auth.googleSignIn, systemImage: "g.circle.fill")
-                                .fontWeight(.semibold)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 14)
-                                .background(AppTheme.cardBackground)
-                                .foregroundStyle(AppTheme.textPrimary)
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
-                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(AppTheme.cardSecondaryWarm, lineWidth: 1))
                         }
                         .padding(.horizontal, 24)
 
@@ -176,14 +176,17 @@ struct LoginView: View {
         }
     }
 
+    private var canSubmit: Bool {
+        !isSubmitting && !email.trimmingCharacters(in: .whitespaces).isEmpty && !password.isEmpty
+    }
+
     private func performLogin() {
-        var actualEmail = email.trimmingCharacters(in: .whitespaces)
-        var actualPassword = password
-        if actualEmail.lowercased() == "demo" && actualPassword == "demo" {
-            actualEmail = "gardencalendar.demo@gmail.com"
-            actualPassword = "GardenDemo2026!"
-        }
+        guard canSubmit else { return }
+        let actualEmail = email.trimmingCharacters(in: .whitespaces)
+        let actualPassword = password
+        isSubmitting = true
         Task {
+            defer { isSubmitting = false }
             do {
                 try await authManager.signIn(email: actualEmail, password: actualPassword)
             } catch {
@@ -200,17 +203,6 @@ struct LoginView: View {
                 try await authManager.signInWithApple(idToken: idToken, nonce: nonce)
             } catch let error as ASAuthorizationError where error.code == .canceled {
                 // Utente annulla il pannello Apple: nessun alert.
-            } catch {
-                errorMessage = error.localizedDescription
-                showError = true
-            }
-        }
-    }
-
-    private func performGoogleSignIn() {
-        Task {
-            do {
-                try await authManager.signInWithGoogle()
             } catch {
                 errorMessage = error.localizedDescription
                 showError = true

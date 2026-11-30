@@ -185,6 +185,41 @@ final class SupabaseRepository {
             .value
     }
 
+    /// Attività con data in [from, to] (giorni inclusi, fuso locale), paginate a blocchi di 1000.
+    func fetchAttivita(from: Date, to: Date) async throws -> [Attivita] {
+        let fromStr = Self.dayString(from, timeZone: .current)
+        let toStr = Self.dayString(to, timeZone: .current)
+        let pageSize = 1000
+        var all: [Attivita] = []
+        var offset = 0
+        while true {
+            let page: [Attivita] = try await client
+                .from("attivita")
+                .select()
+                .gte("data", value: fromStr)
+                .lte("data", value: toStr)
+                .order("data", ascending: true)
+                .order("id", ascending: true)
+                .range(from: offset, to: offset + pageSize - 1)
+                .execute()
+                .value
+            all.append(contentsOf: page)
+            if page.count < pageSize { break }
+            offset += pageSize
+        }
+        return all
+    }
+
+    private static let utc = TimeZone(secondsFromGMT: 0)!
+
+    private static func dayString(_ date: Date, timeZone: TimeZone) -> String {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = timeZone
+        return f.string(from: date)
+    }
+
     func createAttivita(attivita: Attivita.Create) async throws -> Attivita {
         try await client
             .from("attivita")
@@ -239,9 +274,41 @@ final class SupabaseRepository {
               let newDate = Calendar.current.date(byAdding: .day, value: recurrenceDays, to: basis)
         else { return }
 
-        if let next = try await fetchNextIrrigation(piantaId: activity.piantaId, nome: activity.nome, after: activity.data) {
-            try await rescheduleAttivita(id: next.id, date: newDate)
+        try await shiftSeries(piantaId: activity.piantaId, nome: activity.nome, after: activity.data, firstNewDate: newDate)
+    }
+
+    /// Sposta tutte le occorrenze non completate della serie (stessi pianta_id + nome) successive a `after`,
+    /// in modo che la prima cada su `firstNewDate` e le altre mantengano la stessa distanza. Ritorna quante righe ha spostato.
+    /// `after` è una data decodificata dal DB (mezzanotte UTC); `firstNewDate` è un giorno locale.
+    @discardableResult
+    func shiftSeries(piantaId: UUID, nome: String, after: Date, firstNewDate: Date) async throws -> Int {
+        let occurrences: [Attivita] = try await client
+            .from("attivita")
+            .select()
+            .eq("pianta_id", value: piantaId)
+            .eq("nome", value: nome)
+            .gt("data", value: Self.dayString(after, timeZone: Self.utc))
+            .eq("done", value: false)
+            .order("data", ascending: true)
+            .execute()
+            .value
+        guard let first = occurrences.first else { return 0 }
+
+        var utcCal = Calendar(identifier: .gregorian)
+        utcCal.timeZone = Self.utc
+        let oldDay = utcCal.dateComponents([.year, .month, .day], from: first.data)
+        let newDay = Calendar.current.dateComponents([.year, .month, .day], from: firstNewDate)
+        guard let a = utcCal.date(from: oldDay), let b = utcCal.date(from: newDay),
+              let delta = utcCal.dateComponents([.day], from: a, to: b).day, delta != 0 else { return 0 }
+
+        for occ in occurrences {
+            guard let shifted = utcCal.date(byAdding: .day, value: delta, to: occ.data) else { continue }
+            let comps = utcCal.dateComponents([.year, .month, .day], from: shifted)
+            // Giorno locale: l'encoder scrive la data nel fuso locale.
+            guard let target = Calendar.current.date(from: comps) else { continue }
+            try await rescheduleAttivita(id: occ.id, date: target)
         }
+        return occurrences.count
     }
 
     func rescheduleAttivita(id: UUID, date: Date) async throws {

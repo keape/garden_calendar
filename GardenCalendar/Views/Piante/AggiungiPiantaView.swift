@@ -9,7 +9,7 @@ struct AggiungiPiantaView: View {
     let ortoId: UUID?
     /// Orto completo (con coordinate), per calcolare semina/raccolta locali nella scheda pianta.
     var orto: Orto? = nil
-    /// Se valorizzata (es. arrivo dal catalogo tab Piante), precompila e salva subito questa pianta.
+    /// Se valorizzata (es. arrivo dal catalogo tab Piante), precompila i campi e chiede conferma (con data) prima di salvare.
     var initialKnowledge: PlantKnowledge? = nil
 
     @State private var searchText = ""
@@ -34,6 +34,9 @@ struct AggiungiPiantaView: View {
     @State private var alertMessage = ""
     @State private var alertIsSuccess = false
     @State private var isSaving = false
+    @State private var showConfirmSheet = false
+    @State private var confirmAfterDetail = false
+    @State private var selectedSpecieId: UUID? = nil
 
     init(ortoId: UUID? = nil, orto: Orto? = nil, initialKnowledge: PlantKnowledge? = nil) {
         self.ortoId = ortoId
@@ -102,11 +105,22 @@ struct AggiungiPiantaView: View {
                     }
                 )
             }
-            .sheet(item: $detailKnowledge) { knowledge in
+            .sheet(item: $detailKnowledge, onDismiss: {
+                // Il foglio di conferma si presenta solo dopo la chiusura della scheda pianta
+                if confirmAfterDetail {
+                    confirmAfterDetail = false
+                    showConfirmSheet = true
+                }
+            }) { knowledge in
                 PlantDetailSheet(knowledge: knowledge, onAdd: { k in
                     addFromKnowledge(k)
                 }, orto: orto)
                 .environment(lang)
+            }
+            .sheet(isPresented: $showConfirmSheet, onDismiss: {
+                if !isSaving { selectedSpecieId = nil }
+            }) {
+                confirmSheet
             }
             .task(id: searchText) {
                 let trimmed = searchText.trimmingCharacters(in: .whitespaces)
@@ -118,6 +132,8 @@ struct AggiungiPiantaView: View {
             .task {
                 if let initialKnowledge {
                     addFromKnowledge(initialKnowledge)
+                    confirmAfterDetail = false
+                    showConfirmSheet = true
                 }
             }
         }
@@ -302,7 +318,48 @@ struct AggiungiPiantaView: View {
         importedActivities = knowledge.attivitaSuggerite.map {
             TemplateActivity(name: $0.nome, offsetDays: $0.offsetDays, recurrenceDays: $0.recurrenceDays)
         }
-        savePianta()
+        customSeminaDate = Date()
+        selectedSpecieId = catalogService.isExternalSource(knowledge) ? nil : knowledge.id
+        // La conferma (con data) viene mostrata dal chiamante / alla chiusura della scheda pianta
+        confirmAfterDetail = true
+    }
+
+    private var confirmSheet: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Text(customName)
+                        .font(.headline)
+                    DatePicker(
+                        categoria == .raccolto ? lang.sowingDateLabelAP : lang.plantingDateLabelAP,
+                        selection: $customSeminaDate,
+                        in: ...Calendar.current.date(byAdding: .day, value: 365, to: Date())!,
+                        displayedComponents: .date
+                    )
+                }
+                Section {
+                    Button {
+                        showConfirmSheet = false
+                        savePianta()
+                    } label: {
+                        Text(lang.common.save)
+                            .frame(maxWidth: .infinity)
+                            .fontWeight(.semibold)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(AppTheme.primaryGreen)
+                    .disabled(isSaving || !canSave)
+                }
+            }
+            .navigationTitle(lang.confirmTitleAP)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button(lang.common.cancel) { showConfirmSheet = false }
+                }
+            }
+        }
+        .presentationDetents([.medium])
     }
 
     /// Cure ricorrenti (annaffiatura/concimazione) attivate per la modalità ornamentale.
@@ -318,6 +375,7 @@ struct AggiungiPiantaView: View {
     }
 
     private func savePianta() {
+        guard !isSaving else { return }
         guard let ortoId else {
             alertIsSuccess = false
             alertMessage = lang.plants.cannotSaveNoOrto
@@ -335,6 +393,7 @@ struct AggiungiPiantaView: View {
 
         let seminaDate = Calendar.current.startOfDay(for: customSeminaDate)
         isSaving = true
+        let specieId = selectedSpecieId
 
         // Ornamentale: nessun ciclo di crescita (growthDays=0); lo scheduling delle
         // cure ricorrenti usa un orizzonte fisso invece del ciclo verso il raccolto.
@@ -357,7 +416,7 @@ struct AggiungiPiantaView: View {
 
                 let nuovaPianta = try await repository.createPianta(pianta: PiantaColtivata.Create(
                     ortoId: ortoId,
-                    specieId: nil,
+                    specieId: specieId,
                     nomePersonalizzato: nome,
                     dataSemina: seminaDate,
                     growthDays: effectiveGrowthDays,
@@ -403,6 +462,12 @@ struct AggiungiPiantaView: View {
         if lower.contains("concim") || lower.contains("trattam") { return "red" }
         return "purple"
     }
+}
+
+private extension LanguageManager {
+    var sowingDateLabelAP: String { language == .it ? "Data di semina" : "Sowing date" }
+    var plantingDateLabelAP: String { language == .it ? "Data di piantumazione" : "Planting date" }
+    var confirmTitleAP: String { language == .it ? "Aggiungi pianta" : "Add plant" }
 }
 
 // MARK: - Template Activity

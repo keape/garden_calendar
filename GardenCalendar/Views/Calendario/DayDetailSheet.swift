@@ -288,7 +288,8 @@ struct DayDetailView: View {
         for orto in orti {
             guard let lat = orto.latitudine, let lon = orto.longitudine else { continue }
             let weather = (try? await OpenMeteoClient.shared.fetchDaily(
-                latitude: lat, longitude: lon, from: from, to: to)) ?? DailyWeather()
+                latitude: lat, longitude: lon, from: from, to: to,
+                rainThreshold: OpenMeteoClient.configuredRainThreshold)) ?? DailyWeather()
             if let mm = weather.rainDays[dateStr] {
                 mmFound = max(mmFound, mm)
             }
@@ -365,10 +366,10 @@ struct NaturalistaActivityRow: View {
                 } else {
                     try await repository.completeActivity(activity)
                 }
+                onToggle?()
             } catch {
                 onError?()
             }
-            onToggle?()
         }
     }
 

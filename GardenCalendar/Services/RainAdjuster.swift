@@ -22,6 +22,11 @@ actor OpenMeteoClient {
 
     private init() {}
 
+    /// Soglia pioggia (mm) impostata dall'utente nelle impostazioni (default 2.0).
+    nonisolated static var configuredRainThreshold: Double {
+        UserDefaults.standard.object(forKey: "rainThreshold") as? Double ?? 2.0
+    }
+
     /// Fetch daily weather (rain + min temperature) for a location and date range.
     func fetchDaily(latitude: Double, longitude: Double, from: Date, to: Date, rainThreshold: Double = 2.0) async throws -> DailyWeather {
         let clampedTo = min(to, Calendar.current.date(byAdding: .day, value: 16, to: Date()) ?? to)
@@ -138,8 +143,19 @@ struct RainAdjuster {
         let formatter = ISO8601DateFormatter()
         formatter.formatOptions = [.withFullDate]
 
+        // Solo la pioggia osservata (giorni <= oggi) può assorbire un'irrigazione:
+        // le previsioni future non marcano mai nulla in modo permanente.
+        let todayFormatter = DateFormatter()
+        todayFormatter.dateFormat = "yyyy-MM-dd"
+        todayFormatter.locale = Locale(identifier: "en_US_POSIX")
+        todayFormatter.timeZone = calendar.timeZone
+        let todayStr = todayFormatter.string(from: Date())
+        // Il totale di oggi di Open-Meteo include ore ancora in previsione: conta solo i giorni conclusi.
+        let rainDays = rainDays.filter { $0.key < todayStr }
+
         return activities.compactMap { activity in
             guard !activity.userEvent,
+                  !activity.done,
                   !activity.rainAdjusted,       // already processed: markRainAbsorbed sets both flags atomically
                   !activity.rainRescheduled,
                   let recDays = activity.recurrenceDays, recDays > 0,
@@ -147,6 +163,7 @@ struct RainAdjuster {
             else { return nil }
 
             let actStr = formatter.string(from: activity.data)
+            guard actStr <= todayStr else { return nil }
             let dayBefore = calendar.date(byAdding: .day, value: -1, to: activity.data) ?? activity.data
             let dayBeforeStr = formatter.string(from: dayBefore)
 

@@ -331,7 +331,14 @@ struct PiantaDetailView: View {
 
     private func deleteRaccolto(_ raccolto: Raccolto) {
         raccolti.removeAll { $0.id == raccolto.id }
-        Task { try? await repository.deleteRaccolto(id: raccolto.id) }
+        Task {
+            do {
+                try await repository.deleteRaccolto(id: raccolto.id)
+            } catch {
+                photoError = error.localizedDescription
+                await loadData()
+            }
+        }
     }
 
     private func toggleDone(_ att: Attivita) {
@@ -340,10 +347,15 @@ struct PiantaDetailView: View {
             attivita[i].done.toggle()
         }
         Task {
-            if wasDone {
-                try? await repository.setDone(id: att.id, done: false)
-            } else {
-                try? await repository.completeActivity(att)
+            do {
+                if wasDone {
+                    try await repository.setDone(id: att.id, done: false)
+                } else {
+                    try await repository.completeActivity(att)
+                }
+            } catch {
+                photoError = error.localizedDescription
+                await loadData()
             }
         }
     }

@@ -1,7 +1,7 @@
 import SwiftUI
 
 
-/// Impostazioni complete: profilo, orto preferito, meteo, aspetto, info app, eliminazione account.
+/// Impostazioni complete: profilo, meteo, aspetto, info app, eliminazione account.
 struct SettingsView: View {
     @Environment(SupabaseRepository.self) private var repository
     @Environment(AuthManager.self) private var authManager
@@ -13,13 +13,8 @@ struct SettingsView: View {
     @State private var email = ""
     @State private var showLogoutConfirm = false
 
-    // Orto preferito
-    @State private var preferredGarden = ""
-    @State private var gardenOptions: [String] = []
-
-    // Meteo
-    @State private var weatherLocation = ""
-    @State private var rainThreshold: Double = 5.0
+    // Meteo: soglia minima (mm) per considerare l'irrigazione fatta dalla pioggia
+    @AppStorage("rainThreshold") private var rainThreshold: Double = 2.0
 
     // Notifiche
     @State private var notificationsEnabled = NotificationManager.shared.isEnabled
@@ -33,7 +28,9 @@ struct SettingsView: View {
     // Delete account
     @State private var showDeleteConfirm = false
     @State private var deleteConfirmText = ""
-    @State private var showDeleted = false
+    @State private var isDeleting = false
+    @State private var deleteError: String?
+    @State private var showDeleteError = false
 
     var body: some View {
         NavigationStack {
@@ -61,19 +58,6 @@ struct SettingsView: View {
                             .font(.dmSans(15))
                     }
                     .listRowBackground(AppTheme.cardBackground)
-                }
-
-                // MARK: - Orto Preferito
-                Section(header: sectionHeader(lang.settings.preferredGardenSection)) {
-                    Picker(lang.settings.defaultGardenPicker, selection: $preferredGarden) {
-                        ForEach(gardenOptions, id: \.self) { option in
-                            Text(option).tag(option)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .font(.dmSans(15))
-                    .listRowBackground(AppTheme.cardBackground)
-                    .disabled(gardenOptions.isEmpty)
 
                     NavigationLink(destination: ConcimiView()) {
                         Label(lang.settings.concimiSection, systemImage: "leaf.circle")
@@ -85,19 +69,10 @@ struct SettingsView: View {
                 // MARK: - Meteo
                 Section(
                     header: sectionHeader(lang.settings.weatherSection),
-                    footer: Text(lang.settings.rainFooter)
+                    footer: Text(lang.rainThresholdMeaningFooter)
                         .font(.dmSans(12))
                         .foregroundStyle(AppTheme.textSecondary)
                 ) {
-                    HStack {
-                        Image(systemName: "mappin")
-                            .foregroundStyle(AppTheme.textSecondary)
-                        TextField(lang.settings.weatherPlaceholder, text: $weatherLocation)
-                            .autocorrectionDisabled()
-                            .font(.dmSans(15))
-                    }
-                    .listRowBackground(AppTheme.cardBackground)
-
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Image(systemName: "drop.fill")
@@ -244,6 +219,7 @@ struct SettingsView: View {
             }
             .alert(lang.settings.logoutConfirmTitle, isPresented: $showLogoutConfirm) {
                 Button(lang.settings.logoutButton, role: .destructive) {
+                    NotificationManager.shared.cancelAll()
                     Task { await authManager.signOut() }
                 }
                 Button(lang.common.cancel, role: .cancel) {}
@@ -253,7 +229,7 @@ struct SettingsView: View {
             .alert(lang.settings.deleteConfirmTitle, isPresented: $showDeleteConfirm) {
                 TextField(lang.settings.deleteConfirmPlaceholder, text: $deleteConfirmText)
                 Button(lang.settings.deleteConfirmButton, role: .destructive) {
-                    showDeleted = true
+                    performDelete()
                 }
                 .disabled(deleteConfirmText != lang.settings.deleteConfirmKeyword)
                 Button(lang.common.cancel, role: .cancel) {}
@@ -265,16 +241,24 @@ struct SettingsView: View {
             } message: {
                 Text(lang.settings.notifDeniedMsg)
             }
-            .alert(lang.settings.deletedTitle, isPresented: $showDeleted) {
+            .alert(lang.auth.errorTitle, isPresented: $showDeleteError) {
                 Button(lang.common.ok, role: .cancel) {}
             } message: {
-                Text(lang.settings.deletedMsg)
+                Text(deleteError ?? lang.auth.errorUnknown)
+            }
+            .overlay {
+                if isDeleting {
+                    ZStack {
+                        Color.black.opacity(0.3).ignoresSafeArea()
+                        ProgressView().controlSize(.large)
+                            .padding(24)
+                            .background(.regularMaterial)
+                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                    }
+                }
             }
             .onAppear {
                 loadSettings()
-            }
-            .task {
-                await loadOrti()
             }
         }
     }
@@ -296,16 +280,18 @@ struct SettingsView: View {
         }
     }
 
-    private func loadOrti() async {
-        guard let userId = authManager.user?.id else { return }
-        do {
-            let orti = try await repository.fetchOrti(userId: userId)
-            gardenOptions = orti.map(\.nome)
-            if preferredGarden.isEmpty {
-                preferredGarden = gardenOptions.first ?? ""
+    private func performDelete() {
+        guard !isDeleting else { return }
+        isDeleting = true
+        Task {
+            defer { isDeleting = false }
+            do {
+                try await authManager.deleteAccount()
+                // Sessione azzerata: ContentView torna al login.
+            } catch {
+                deleteError = error.localizedDescription
+                showDeleteError = true
             }
-        } catch {
-            // silently ignore: la sezione resta disabilitata se il fetch fallisce
         }
     }
 }
@@ -348,4 +334,12 @@ final class ThemeManager {
         .environment(AuthManager.shared)
         .environment(LanguageManager.shared)
         .environment(ThemeManager.shared)
+}
+
+private extension LanguageManager {
+    var rainThresholdMeaningFooter: String {
+        language == .it
+            ? "Soglia minima di pioggia: sotto questa quantità la pioggia non conta come irrigazione già fatta."
+            : "Minimum rainfall: below this amount, rain does not count as irrigation already done."
+    }
 }

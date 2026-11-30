@@ -5,6 +5,8 @@ final class LocationHelper: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     var location: CLLocation?
     var isLocating = false
+    var permissionDenied = false
+    var errorMessage: String?
 
     override init() {
         super.init()
@@ -14,6 +16,8 @@ final class LocationHelper: NSObject, CLLocationManagerDelegate {
 
     func requestLocation() {
         isLocating = true
+        permissionDenied = false
+        errorMessage = nil
         switch manager.authorizationStatus {
         case .notDetermined:
             manager.requestWhenInUseAuthorization()
@@ -21,6 +25,7 @@ final class LocationHelper: NSObject, CLLocationManagerDelegate {
             manager.requestLocation()
         default:
             isLocating = false
+            permissionDenied = true
         }
     }
 
@@ -31,6 +36,7 @@ final class LocationHelper: NSObject, CLLocationManagerDelegate {
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         isLocating = false
+        errorMessage = error.localizedDescription
     }
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
@@ -38,8 +44,11 @@ final class LocationHelper: NSObject, CLLocationManagerDelegate {
         switch manager.authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
             manager.requestLocation()
+        case .notDetermined:
+            break
         default:
             isLocating = false
+            permissionDenied = true
         }
     }
 }

@@ -12,6 +12,10 @@ struct SignUpView: View {
     @State private var errorMessage: String?
     @State private var showError = false
     @State private var showSuccess = false
+    @State private var isSubmitting = false
+    @FocusState private var focusedField: Field?
+
+    private enum Field { case email, password, confirm }
 
     private var isValidEmail: Bool {
         let emailRegex = "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
@@ -27,7 +31,7 @@ struct SignUpView: View {
     }
 
     private var canSubmit: Bool {
-        isValidEmail && passwordsMatch && passwordValid && !authManager.isLoading
+        isValidEmail && passwordsMatch && passwordValid && !isSubmitting
     }
 
     var body: some View {
@@ -54,6 +58,9 @@ struct SignUpView: View {
                                 .keyboardType(.emailAddress)
                                 .autocapitalization(.none)
                                 .autocorrectionDisabled()
+                                .focused($focusedField, equals: .email)
+                                .submitLabel(.next)
+                                .onSubmit { focusedField = .password }
                                 .padding()
                                 .background(AppTheme.cardBackground)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -70,6 +77,9 @@ struct SignUpView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             SecureField("Password", text: $password)
                                 .textContentType(.newPassword)
+                                .focused($focusedField, equals: .password)
+                                .submitLabel(.next)
+                                .onSubmit { focusedField = .confirm }
                                 .padding()
                                 .background(AppTheme.cardBackground)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -86,6 +96,9 @@ struct SignUpView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             SecureField(lang.auth.confirmPasswordPlaceholder, text: $confirmPassword)
                                 .textContentType(.newPassword)
+                                .focused($focusedField, equals: .confirm)
+                                .submitLabel(.go)
+                                .onSubmit { if canSubmit { performSignUp() } }
                                 .padding()
                                 .background(AppTheme.cardBackground)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -102,7 +115,7 @@ struct SignUpView: View {
 
                     Button(action: performSignUp) {
                         Group {
-                            if authManager.isLoading {
+                            if isSubmitting {
                                 ProgressView()
                                     .tint(.white)
                             } else {
@@ -144,7 +157,10 @@ struct SignUpView: View {
     }
 
     private func performSignUp() {
+        guard canSubmit else { return }
+        isSubmitting = true
         Task {
+            defer { isSubmitting = false }
             do {
                 try await authManager.signUp(email: email.trimmingCharacters(in: .whitespaces), password: password)
                 showSuccess = true
