@@ -129,10 +129,15 @@ final class AuthManager {
         isAdmin = Self.adminFlag(result.user)
     }
 
-    /// Accesso con Google: idToken nativo (SDK GoogleSignIn) + nonce grezzo, verificati da Supabase.
+    /// Accesso con Google, come Budget 365: il server verifica il token Google (audience,
+    /// email verificata, nonce) e restituisce un token monouso; il client apre la sessione con esso.
     func signInWithGoogle(idToken: String, nonce: String) async throws {
-        let result = try await client.auth.signInWithIdToken(credentials: .init(provider: .google, idToken: idToken, nonce: nonce))
-        session = result
+        let response: GoogleSocialLoginResponse = try await client.functions.invoke(
+            "social-login",
+            options: FunctionInvokeOptions(body: GoogleSocialLoginRequest(idToken: idToken, nonce: nonce))
+        )
+        let result = try await client.auth.verifyOTP(tokenHash: response.tokenHash, type: .magiclink)
+        session = result.session
         user = result.user
         isAuthenticated = true
         isAdmin = Self.adminFlag(result.user)
@@ -168,5 +173,22 @@ final class AuthManager {
         try await client.functions.invoke("delete-account")
         NotificationManager.shared.cancelAll()
         await signOut()
+    }
+}
+
+/// Corpo inviato alla edge function `social-login` (replica di Budget 365).
+struct GoogleSocialLoginRequest: Encodable {
+    let idToken: String
+    let nonce: String
+}
+
+/// Risposta della edge function: token monouso per aprire la sessione.
+struct GoogleSocialLoginResponse: Decodable {
+    let tokenHash: String
+    let email: String
+
+    enum CodingKeys: String, CodingKey {
+        case tokenHash = "token_hash"
+        case email
     }
 }
