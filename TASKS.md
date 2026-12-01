@@ -5,8 +5,8 @@
 - [ ] **Controllo performance Xcode post-migrazione SSD**
   Verificare performance Xcode dopo trasferimento su nuovo modello di archiviazione (nuovo SSD). Analizzare tempi di build, indicizzazione, DerivedData, eventuali regressioni.
 
-- [ ] **Autenticazione via Google**
-  Aggiungere Sign in with Google al flow di autenticazione. Includere setup Google Cloud Console, GoogleSignIn SDK, gestione token e integrazione con sistema auth esistente.
+- [~] **Autenticazione via Google** (implementata e compilata; resta il test di login end-to-end e la pubblicazione)
+  Fatto: progetto Google Cloud `garden-calendar-516410`, client iOS per `com.gardencalendar.app`, client Web, provider Google su Supabase con i client ID aggiunti, SDK GoogleSignIn-iOS 10.1.0 con token nativo verso `signInWithIdToken`, bottone in `LoginView`. Restano: login reale con un account Google di prova; pagina pubblica di privacy e home per portare il consenso da "Test" a "In produzione".
 
 - [x] **Verificare che non ci siano errori in fase di creazione nuovo orto**
   Fix `OrtoListView`: `saveNewOrto` e `loadOrti` avevano `catch {}` silenzioso → aggiunto alert errori. Aggiunto `LocationHelper.swift` (CLLocationManager one-shot), campo città con geocoding (`CLGeocoder`), bottone GPS con reverse geocode. `Orto` model + `Orto.Create` aggiornati con `latitudine`/`longitudine`. Migration SQL eseguita su Supabase via CLI.

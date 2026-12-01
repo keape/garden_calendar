@@ -64,6 +64,8 @@
 		D110008 /* PerenualAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D220008 /* PerenualAPIClient.swift */; };
 		D110009 /* PlantDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D220009 /* PlantDetailSheet.swift */; };
 		D1527B8C88D61183DA8396AE /* Concime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75F0B4F37254DBEC03DA69B7 /* Concime.swift */; };
+		DAF30ADB171C8121495CF9C4 /* GoogleSignInCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 997838D15319C7B8DB6C2437 /* GoogleSignInCoordinator.swift */; };
+		DDCA0A82804D8CA52D825A42 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 969F5B0391A5D9CE15B70FB5 /* GoogleSignIn */; };
 		E10001 /* GardenCalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20001 /* GardenCalendarWidget.swift */; };
 		E10002 /* LocalCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20001 /* LocalCache.swift */; };
 		E10003 /* WidgetActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20004 /* WidgetActivity.swift */; };
@@ -101,6 +103,7 @@
 		53D95104383FD531BAAB9D08 /* WishlistView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistView.swift; sourceTree = "<group>"; };
 		75F0B4F37254DBEC03DA69B7 /* Concime.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Concime.swift; sourceTree = "<group>"; };
 		9403325FD1C8C73DCEF86EA8 /* ConcimiView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConcimiView.swift; sourceTree = "<group>"; };
+		997838D15319C7B8DB6C2437 /* GoogleSignInCoordinator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GoogleSignInCoordinator.swift; sourceTree = "<group>"; };
 		A20001 /* GardenCalendarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenCalendarApp.swift; sourceTree = "<group>"; };
 		A20014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A20015 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -170,6 +173,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DDCA0A82804D8CA52D825A42 /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -262,6 +266,7 @@
 				B20010 /* SupabaseRepository.swift */,
 				D20004 /* WidgetActivity.swift */,
 				D20003 /* WidgetDataExporter.swift */,
+				997838D15319C7B8DB6C2437 /* GoogleSignInCoordinator.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -429,6 +434,7 @@
 			name = GardenCalendar;
 			packageProductDependencies = (
 				C10001 /* Supabase */,
+				969F5B0391A5D9CE15B70FB5 /* GoogleSignIn */,
 			);
 			productName = GardenCalendar;
 			productReference = A20017 /* GardenCalendar.app */;
@@ -481,6 +487,7 @@
 			mainGroup = A40001;
 			packageReferences = (
 				C20001 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				A4E5DBDE779EF32F94909FAF /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 			);
 			productRefGroup = A40003 /* Products */;
 			projectDirPath = "";
@@ -573,6 +580,7 @@
 				A81218755CE9655649D7A770 /* WishlistView.swift in Sources */,
 				D1527B8C88D61183DA8396AE /* Concime.swift in Sources */,
 				BB66D185B78DDD9B03220A7E /* ConcimiView.swift in Sources */,
+				DAF30ADB171C8121495CF9C4 /* GoogleSignInCoordinator.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -881,6 +889,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		A4E5DBDE779EF32F94909FAF /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.1.0;
+			};
+		};
 		C20001 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/supabase/supabase-swift.git";
@@ -892,6 +908,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		969F5B0391A5D9CE15B70FB5 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A4E5DBDE779EF32F94909FAF /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
 		C10001 /* Supabase */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = C20001 /* XCRemoteSwiftPackageReference "supabase-swift" */;

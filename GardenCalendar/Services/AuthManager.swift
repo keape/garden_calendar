@@ -129,15 +129,18 @@ final class AuthManager {
         isAdmin = Self.adminFlag(result.user)
     }
 
-    func signInWithGoogle() async throws {
-        try await client.auth.signInWithOAuth(
-            provider: .google,
-            redirectTo: URL(string: "garden-calendar://auth-callback")
-        )
+    /// Accesso con Google: idToken nativo (SDK GoogleSignIn) + nonce grezzo, verificati da Supabase.
+    func signInWithGoogle(idToken: String, nonce: String) async throws {
+        let result = try await client.auth.signInWithIdToken(credentials: .init(provider: .google, idToken: idToken, nonce: nonce))
+        session = result
+        user = result.user
+        isAuthenticated = true
+        isAdmin = Self.adminFlag(result.user)
     }
 
     func signOut() async {
         try? await client.auth.signOut()
+        GoogleSignInCoordinator.signOut()
         session = nil
         user = nil
         isAuthenticated = false

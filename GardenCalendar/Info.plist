@@ -63,6 +63,12 @@
 				<string>garden-calendar</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.819496491414-8e56r6idajcf3v4tqqr6nnci44bmmfhl</string>
+			</array>
+		</dict>
 	</array>
 </dict>
 </plist>

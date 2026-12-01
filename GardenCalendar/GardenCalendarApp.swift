@@ -21,6 +21,8 @@ struct GardenCalendarApp: App {
                     authManager.startObserving()
                 }
                 .onOpenURL { url in
+                    // Ritorno dal pannello Google: se l'SDK lo riconosce, non è un deep link di Supabase.
+                    if GoogleSignInCoordinator.handle(url: url) { return }
                     Task {
                         await authManager.handleDeepLink(url: url)
                     }
