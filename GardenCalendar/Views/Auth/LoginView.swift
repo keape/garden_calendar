@@ -137,6 +137,19 @@ struct LoginView: View {
                         }
                         .padding(.horizontal, 24)
 
+                        // Google Sign-In button
+                        Button(action: performGoogleSignIn) {
+                            Label(lang.auth.googleSignIn, systemImage: "g.circle.fill")
+                                .fontWeight(.semibold)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 14)
+                                .background(AppTheme.cardBackground)
+                                .foregroundStyle(AppTheme.textPrimary)
+                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(AppTheme.cardSecondaryWarm, lineWidth: 1))
+                        }
+                        .padding(.horizontal, 24)
+
                         Spacer().frame(height: 40)
                     }
                 }
@@ -189,6 +202,20 @@ struct LoginView: View {
             defer { isSubmitting = false }
             do {
                 try await authManager.signIn(email: actualEmail, password: actualPassword)
+            } catch {
+                errorMessage = error.localizedDescription
+                showError = true
+            }
+        }
+    }
+
+    private func performGoogleSignIn() {
+        Task {
+            do {
+                guard let (idToken, nonce) = try await GoogleSignInCoordinator.signIn() else {
+                    return // utente ha annullato: nessun alert
+                }
+                try await authManager.signInWithGoogle(idToken: idToken, nonce: nonce)
             } catch {
                 errorMessage = error.localizedDescription
                 showError = true
