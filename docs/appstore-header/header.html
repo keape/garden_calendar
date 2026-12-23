@@ -1,0 +1,156 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Header App Store</title>
+<style>
+@font-face { font-family: Lora; src: url("../../GardenCalendar/Resources/Fonts/Lora-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: DMSans; src: url("../../GardenCalendar/Resources/Fonts/DMSans-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: DMSans; src: url("../../GardenCalendar/Resources/Fonts/DMSans-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: DMSans; src: url("../../GardenCalendar/Resources/Fonts/DMSans-SemiBold.ttf"); font-weight: 600; }
+:root {
+  --green: #2E8C47; --forest: #1A3A1A; --olive: #47512E; --cream: #F8F2E8; --sand: #EDE8DC;
+  --amber: #FFC208; --a-green: #2E9E4C; --a-orange: #FF8C26; --a-blue: #1F82D6;
+  --a-red: #D12E2E; --a-purple: #8C4DCC; --rain: #3378BA;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100vw; height: 100vh; overflow: hidden; }
+body {
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 50%, #FBF7EF 0%, var(--cream) 55%, #EFE5D2 100%);
+  font-family: DMSans, sans-serif; color: var(--forest);
+  position: relative;
+}
+/* unità basata sul lato corto: tutto scala con l'altezza */
+.u { --u: 1vh; }
+.leaf { position: absolute; opacity: .9; }
+.stage {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: flex; align-items: center; gap: 7vh;
+  width: max-content;
+}
+.copy { width: 62vh; }
+.brand { display: flex; align-items: center; gap: 2.2vh; margin-bottom: 4vh; }
+.brand img { width: 11vh; height: 11vh; border-radius: 2.6vh; box-shadow: 0 1vh 3vh rgba(26,58,26,.25); }
+.brand span { font-family: Lora; font-size: 4.4vh; color: var(--forest); }
+h1 { font-family: Lora; font-weight: 700; font-size: 7.6vh; line-height: 1.08; letter-spacing: -.02em; color: var(--forest); }
+h1 em { font-style: normal; color: var(--green); }
+p.sub { margin-top: 3.2vh; font-size: 3vh; line-height: 1.45; color: var(--olive); }
+.card {
+  width: 58vh; background: #fff; border-radius: 4vh; padding: 3.6vh 3.6vh 3vh;
+  box-shadow: 0 3vh 8vh rgba(26,58,26,.18), 0 .5vh 1.5vh rgba(26,58,26,.08);
+  position: relative;
+}
+.card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2.4vh; }
+.card-head .m { font-family: Lora; font-size: 3.6vh; }
+.card-head .t { font-size: 2vh; font-weight: 600; color: var(--green); }
+.dow, .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .9vh; }
+.dow div { text-align: center; font-size: 1.6vh; font-weight: 600; color: #8C8C94; padding-bottom: 1vh; }
+.day {
+  height: 6.4vh; border-radius: 1.4vh; background: var(--cream);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: .7vh 0 .8vh; font-size: 1.9vh; font-weight: 500; position: relative;
+}
+.day.out { background: transparent; color: #C9C2B3; }
+.day.today { background: var(--green); color: #fff; }
+.dots { display: flex; gap: .45vh; }
+.dots i { width: .9vh; height: .9vh; border-radius: 50%; display: block; }
+.g { background: var(--a-green); } .o { background: var(--a-orange); } .b { background: var(--a-blue); }
+.r { background: var(--a-red); } .p { background: var(--a-purple); }
+.today .dots i { box-shadow: 0 0 0 .25vh #fff; }
+.rainday { background: #E4EEF8; }
+.rainday { color: var(--rain); }
+.rainday .mm { font-size: 1.35vh; font-weight: 600; color: var(--rain); white-space: nowrap; line-height: 1; }
+.moved .dots i.b { background: transparent; box-shadow: inset 0 0 0 .22vh var(--a-blue); }
+.toast {
+  position: absolute; left: 50%; bottom: -4.2vh; transform: translateX(-50%);
+  background: var(--forest); color: #fff; border-radius: 5vh; padding: 1.6vh 2.8vh;
+  display: flex; align-items: center; gap: 1.4vh; font-size: 2.1vh; font-weight: 500; white-space: nowrap;
+  box-shadow: 0 1.5vh 4vh rgba(26,58,26,.3);
+}
+.toast svg { width: 2.8vh; height: 2.8vh; }
+.chips { display: flex; flex-direction: column; gap: 1.6vh; margin-left: -2vh; }
+.chip {
+  background: #fff; border-radius: 2.2vh; padding: 1.6vh 2.2vh; display: flex; align-items: center; gap: 1.4vh;
+  font-size: 2.1vh; font-weight: 500; box-shadow: 0 1.2vh 3vh rgba(26,58,26,.12); white-space: nowrap;
+}
+.chip i { width: 1.4vh; height: 1.4vh; border-radius: 50%; display: block; }
+.chip small { color: #8C8C94; font-size: 1.7vh; margin-left: .6vh; }
+.chip.done { opacity: .6; text-decoration: line-through; }
+.search .chips { display: none; }
+.search .copy { width: 56vh; }
+.search h1 { font-size: 8.4vh; }
+</style>
+</head>
+<body>
+<!-- foglie decorative ai bordi: possono essere tagliate senza danno -->
+<svg class="leaf" style="left:-10vh; bottom:-16vh; width:34vh; transform:rotate(28deg)" viewBox="0 0 200 200"><path d="M100 190 C40 150 20 80 60 20 C110 50 140 120 100 190Z" fill="#3DB369" opacity=".55"/><path d="M100 190 C150 150 185 100 170 40 C120 60 95 120 100 190Z" fill="#2E8C47" opacity=".7"/><path d="M100 190 Q90 110 62 28 M100 190 Q120 120 168 44" stroke="#1A3A1A" stroke-width="2" fill="none" opacity=".35"/></svg>
+<svg class="leaf" style="right:-8vh; top:-10vh; width:52vh; transform:rotate(200deg)" viewBox="0 0 200 200"><path d="M100 190 C40 150 20 80 60 20 C110 50 140 120 100 190Z" fill="#3DB369" opacity=".45"/><path d="M100 190 C150 150 185 100 170 40 C120 60 95 120 100 190Z" fill="#2E8C47" opacity=".6"/></svg>
+<svg class="leaf" style="right:4vh; bottom:-12vh; width:30vh; transform:rotate(-24deg)" viewBox="0 0 200 200"><path d="M100 190 C40 150 20 80 60 20 C110 50 140 120 100 190Z" fill="#8FA870" opacity=".55"/></svg>
+<svg class="leaf" style="left:6vh; top:-9vh; width:26vh; transform:rotate(150deg)" viewBox="0 0 200 200"><path d="M100 190 C150 150 185 100 170 40 C120 60 95 120 100 190Z" fill="#8FA870" opacity=".5"/></svg>
+
+<div class="stage">
+  <div class="copy">
+    <div class="brand"><img src="../../GardenCalendar/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt=""><span>Garden Calendar</span></div>
+    <h1 id="h1"></h1>
+    <p class="sub" id="sub"></p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><span class="m" id="month"></span><span class="t" id="todayLbl"></span></div>
+    <div class="dow" id="dow"></div>
+    <div class="grid" id="grid"></div>
+    <div class="toast"><svg viewBox="0 0 24 24" fill="none"><path d="M7 15a4 4 0 0 1 .5-7.97A5.5 5.5 0 0 1 18 8.5a3.5 3.5 0 0 1-.5 6.97" stroke="#9CC7EE" stroke-width="2" stroke-linecap="round"/><path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5" stroke="#9CC7EE" stroke-width="2" stroke-linecap="round"/></svg><span id="toast"></span></div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+</div>
+
+<script>
+const qs = new URLSearchParams(location.search);
+const lang = qs.get('lang') || 'it';
+if (qs.get('layout') === 'search') document.body.classList.add('search');
+const T = {
+  it: {
+    h1: "L'orto, <em>al giorno giusto.</em>",
+    sub: "Semine, irrigazioni e raccolti pianificati per ogni pianta. Se piove, l'annaffiatura si sposta da sola.",
+    month: "Maggio", today: "Oggi", dow: ["L","M","M","G","V","S","D"],
+    toast: "Pioggia: 2 irrigazioni spostate",
+    chips: [["g","Semina","Basilico"],["b","Irrigazione","Pomodoro"],["o","Raccolta","Lattuga"],["r","Concimazione","Zucchina"]]
+  },
+  en: {
+    h1: "Your garden, <em>right on time.</em>",
+    sub: "Sowing, watering and harvests planned for every plant. When it rains, watering reschedules itself.",
+    month: "May", today: "Today", dow: ["M","T","W","T","F","S","S"],
+    toast: "Rain: 2 waterings moved",
+    chips: [["g","Sowing","Basil"],["b","Watering","Tomato"],["o","Harvest","Lettuce"],["r","Fertilizing","Zucchini"]]
+  }
+}[lang];
+document.getElementById('h1').innerHTML = T.h1;
+document.getElementById('sub').textContent = T.sub;
+document.getElementById('month').textContent = T.month;
+document.getElementById('todayLbl').textContent = T.today;
+document.getElementById('toast').textContent = T.toast;
+document.getElementById('dow').innerHTML = T.dow.map(d => `<div>${d}</div>`).join('');
+// maggio con inizio di venerdì: 4 celle vuote prima del giorno 1
+const dots = {1:"g",3:"b",6:"b p",8:"r",10:"b",13:"g b",14:"b",17:"o",18:"b",21:"b r",24:"o",25:"b",28:"g",29:"b",31:"o"};
+let html = '';
+for (let i = 0; i < 4; i++) html += `<div class="day out">${27 + i}</div>`;
+for (let d = 1; d <= 31; d++) {
+  const cls = ['day'];
+  if (d === 14) cls.push('today');
+  if (d === 13) cls.push('rainday');
+  if (d === 14) cls.push('moved');
+  const ds = (dots[d] || '').split(' ').filter(Boolean).map(c => `<i class="${c}"></i>`).join('');
+  html += `<div class="${cls.join(' ')}">${d}${d === 13 ? '<span class="mm">☁ 8 mm</span>' : `<span class="dots">${ds}</span>`}</div>`;
+}
+document.getElementById('grid').innerHTML = html;
+// adatta il blocco centrale all'area sicura (82% larghezza, 72% altezza)
+const stage = document.querySelector('.stage');
+const k = Math.min(1, innerWidth * 0.82 / stage.offsetWidth, innerHeight * 0.72 / stage.offsetHeight);
+stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+document.getElementById('chips').innerHTML = T.chips.map(([c, a, p], i) =>
+  `<div class="chip${i === 0 ? ' done' : ''}"><i class="${c}"></i>${a}<small>${p}</small></div>`).join('');
+</script>
+</body>
+</html>

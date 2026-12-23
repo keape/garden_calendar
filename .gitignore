@@ -64,6 +64,7 @@ Package.resolved
 .env
 .env.local
 .env.*.local
+.mcp.json
 
 ## macOS
 .DS_Store
@@ -80,3 +81,6 @@ supabase/.temp/
 
 ## graphify generated knowledge graph (regenerable, slow to track on iCloud)
 graphify-out/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
